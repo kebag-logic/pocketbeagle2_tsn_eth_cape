@@ -1,12 +1,12 @@
-# PocketBeagle 2 Ethernet Cap
+# PocketBeagle 2 TSN Ethernet cape
 
-Ethernet cap for the PocketBeagle 2, exposing the TSN features of the AM62x through a
+TSN Ethernet cape for the PocketBeagle 2, exposing the TSN features of the AM62x through a
 DP83867IRPAPR gigabit PHY (RGMII), with full IO pass-through headers for stacking additional modules.
 
 ## Getting started
 
 ```sh
-git clone <this repo>
+git clone https://github.com/kebag-logic/pocketbeagle2_tsn_eth_cape.git
 git submodule update --init     # pulls kebag_logic_kicad_library
 ```
 
@@ -87,12 +87,3 @@ Layout and 3D views:
 ![Rev B 3D front](res/images/pocketbeagle2_revB_20261007_font_angled_PCB.png)
 ![Rev B 3D side](res/images/pocketbeagle2_revB_20261007_side_PCB.png)
 ![Rev B 3D bottom](res/images/pocketbeagle2_revB_20261007_bot_PCB.png)
-
-### Rev A
-
-The **rev A** routed board is preserved at git tag `revA-routed` (flight-time matching on the RGMII was
-still open there).
-
-![PCB layout](res/images/pocketbeagle2_revA_241205_PCB.png)
-![3D front](res/images/pocketbeagle2_revA_241205.png)
-![3D back](res/images/pocketbeagle2_revA_241205_back.png)
