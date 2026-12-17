@@ -1985,7 +1985,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R61C105KA12D"
+		(property "MPN" "CL05A105KA5NQNC"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -1996,7 +1996,7 @@
 				)
 			)
 		)
-		(property "Mouser" "81-GRM155R61C105KA12D"
+		(property "Mouser" "N/A"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -2007,7 +2007,7 @@
 				)
 			)
 		)
-		(property "Digikey" "490-10694-1-ND"
+		(property "Digikey" "N/A"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -2018,7 +2018,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C77006"
+		(property "LCSC" "C52923"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -2239,7 +2239,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R61C105KA12D"
+		(property "MPN" "CL05A105KA5NQNC"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -2250,7 +2250,7 @@
 				)
 			)
 		)
-		(property "Mouser" "81-GRM155R61C105KA12D"
+		(property "Mouser" "N/A"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -2261,7 +2261,7 @@
 				)
 			)
 		)
-		(property "Digikey" "490-10694-1-ND"
+		(property "Digikey" "N/A"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -2272,7 +2272,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C77006"
+		(property "LCSC" "C52923"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
