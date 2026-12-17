@@ -1,7 +1,7 @@
 # PocketBeagle 2 Ethernet Cap
 
 Ethernet cap for the PocketBeagle 2, exposing the TSN features of the AM62x through a
-DP83867IRPAPR gigabit PHY (RGMII), with full IO pass-through headers for stacking additional modules.
+DP83867 gigabit PHY (RGMII), with full IO pass-through headers for stacking additional modules.
 
 ## Getting started
 
@@ -21,11 +21,11 @@ submodule — no global library setup needed.
 pocketbeagle2_ethernet_cap.kicad_sch   root: pure block diagram (sheet symbols only)
 ├── io.kicad_sch                       U1 PocketBeagle 2 + J2/J3 IO pass-through headers
 ├── network.kicad_sch                  network domain top
-│   ├── phy.kicad_sch                  U2 DP83867 PHY, straps, decoupling, status LEDs
-│   ├── rj45_connector_port0.kicad_sch J1 RJ45 magjack (integrated magnetics)
-│   └── oscillator.kicad_sch           Y1 25 MHz HCMOS oscillator + clock conditioning
-├── ldo_2v5.kicad_sch                  U4 TPS7A2025 -> VDD_2V5
-└── ldo_1v1.kicad_sch                  U3 TPS7A2011 -> VDD_1V1
+│   ├── phy.kicad_sch                  U2 DP83867 PHY, straps, decoupling, LED resistors
+│   ├── rj45_connector_port0.kicad_sch J1 RJ45 magjack (integrated magnetics and LEDs)
+│   └── oscillator.kicad_sch           X1 25 MHz crystal + load capacitors
+├── ldo_2v5.kicad_sch                  U4 TLV73325 -> VDD_2V5
+└── ldo_1v1.kicad_sch                  U3 TLV73311 -> VDD_1V1
 ```
 
 The design is fully hierarchical (shish-lan house style): **no global labels**. `GND`
@@ -46,10 +46,21 @@ only the 17 cap-used signals leave the sheet as ports.
   awaiting user review after the restructure
 - [documentation/library_additions.md](documentation/library_additions.md) — every
   part added to the KL library for this design (review checkpoint)
-- [documentation/U2-DP83867IRPAPR_pin_out.md](documentation/U2-DP83867IRPAPR_pin_out.md)
+- [documentation/revc_respin.md](documentation/revc_respin.md) — rev C cost-down: cost
+  table, changes against rev B, decisions and open questions awaiting review
+- [documentation/U2-DP83867CRRGZR_pin_out.md](documentation/U2-DP83867CRRGZR_pin_out.md)
+  (rev C, VQFN-48) and
+  [documentation/U2-DP83867IRPAPR_pin_out.md](documentation/U2-DP83867IRPAPR_pin_out.md)
+  (rev B, HTQFP-64)
 - [documentation/current_consumption.md](documentation/current_consumption.md)
 
 ## Board state
+
+**Rev C** (branch `revc-respin`, in progress) is a cost-down respin: target below $15 per unit at
+10 units, against about $32 for rev B. DP83867CRRGZR (QFN-48), HanRun HR911130A magjack whose two LEDs
+are driven by the PHY, 25 MHz crystal, JLCPCB basic passives. **The schematic is done (ERC clean); the
+PCB on this branch is still the rev B layout and does not match the schematic yet.** Details and the
+points awaiting review: [documentation/revc_respin.md](documentation/revc_respin.md).
 
 **Rev B** (branch `revb-respin`) is manufactured and assembled by JLCPCB. All SMD parts are on the
 top side; the RJ45 magjack J1 (TE 5-2301994-7, pin 1 left unsoldered) is hand-soldered on the bottom
