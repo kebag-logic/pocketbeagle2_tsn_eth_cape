@@ -24,7 +24,12 @@ estimate, not a JLCPCB quote.
 | Parts per board | about $20 for PHY, jack, oscillator and 2.5 V LDO alone | **$6.66** for everything |
 | Extended part types | 19 | **9** |
 | JLC solders the SMD parts, you solder jack and headers | — | **$12.09** |
-| JLC solders everything | about $32 | **$13.89** |
+| JLC solders everything | about $32 | about **$19.50**, plus a panel |
+
+Correction: an earlier version said $13.89 for the last line. That used Economic fees, but the headers are on the back and JLCPCB
+does double-sided boards only with Standard assembly: setup $51.12, stencil $16.42, $1.53 per part type, and at least
+70 × 70 mm, so a panel. To stay below $15, solder the jack and the headers by hand. What to select on the order form:
+[README](../README.md#ordering-rev-c-at-jlcpcb-what-to-select).
 
 Where the money went:
 
