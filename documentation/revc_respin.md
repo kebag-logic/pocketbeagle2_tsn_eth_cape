@@ -165,7 +165,7 @@ Layout decisions to review:
 | 25 | RGMII vias: RX none, TD0–TD3 and TX_CLK one each, TX_CTRL two | you asked for none. TD1–TD3 go to the west header and must cross the RX lines |
 | 26 | MDI pair 1 stays on the front without vias: N goes round jack pin 6 to pin 7, P gets the same extra length below pin 4 | your instruction. The HR911130A wraps pins 4/7 around 5/6, so one wire has to go round. About 9 mm of each wire runs uncoupled, against about 5 mm with vias |
 | 27 | Pairs 0, 2 and 3 meander to the length of pair 1, all four 15.57 mm | your instruction. Both reviewers would leave them unmatched: the PHY aligns the pairs itself (datasheet 7.3.2.1) and 42 ps is far below what it corrects. Cost: pairs 0.45 mm apart instead of 0.73, about 3 dB more crosstalk (estimated -53 dB; the jack guarantees -24 dB). Commit 961bdf4 holds the unmatched version |
-| 28 | Every PHY supply pin has a 100 nF at the pin | TI layout guide |
+| 28 | Every PHY supply pin has a capacitor at the pin: 100 nF, except C1 (pin 3) and C5 (pin 9), which are 1 µF | TI asks for both values at each pin. Pins 3 and 9 have no room for a second capacitor, and their other 1 µF are 13 to 17 mm away. You approved the change; recommended by the Fable review |
 
 Cannot be met with these parts, or only in part:
 
@@ -177,15 +177,20 @@ Cannot be met with these parts, or only in part:
 `/io/VOUT` (J2.24 to J3.13) is not joined on the cape, as on rev B. It is the only DRC error.
 
 A second reviewer (Codex, gpt-6.3-astra, 2026-12-17) also found no must-fix fault. Its points were checked by Fable and
-measured again. Fixed: chassis to ground (0.494 mm) is back to 0.50 mm, and the drill file lists every hole once. Open: the 1 µF
-of PHY pins 3 and 9 (suggestion: fit C1 and C5 as 1 µF instead of 100 nF, same package; needs your approval), and the jack's common
-centre tap (decision 10), which only a gigabit test on hardware can settle.
+measured again. Fixed: chassis to ground (0.494 mm) is back to 0.50 mm, and the drill file lists every hole once. C1 and C5 are now
+1 µF (decision 28). Open: the jack's common centre tap (decision 10), which only a gigabit test on hardware can settle.
+
+Codex also reviewed the PHY-to-jack connection alone: wiring, polarity, terminations and chassis network are correct, and it
+expects a reliable 1 Gb/s link over normal Cat5e, with fairly high confidence. Its reservations: the common centre tap may add
+emissions or cost noise margin on long cables (keep C4 at 100 nF), pair 1's loop round jack pin 6 is the weakest part of the
+routing, and there is no ESD protection on the MDI lines, acceptable for indoor use only. First-board test: negotiate gigabit with
+several switches over short and 100 m Cat5e, run traffic both ways, and watch CRC errors, PHY register 0x15 and link drops.
 
 An independent review of the saved board (Fable, 2026-12-17) found no must-fix fault. Applied from it: 0.25 mm thermal gap on the inner
 ground planes, so that the header pins no longer break the plane under five RGMII lanes; the 3V3 via beside RX_CTRL
 moved away; second ground via for C36 and for C6/C10/C20/C21; chassis to ground now at least 0.50 mm on all four layers
 (1 mm moat on rev B, 0.5 mm guideline). Accepted as they are: seven supply vias sit 0.25 to 0.45 mm from RGMII lanes (target 0.45 mm), RX_CLK passes 0.63 mm from the crystal pad, lanes are 0.35 mm apart for up to 8 mm
-near the PHY, and the 1 µF capacitors of PHY pins 3 and 9 are 13 to 17 mm away (their 100 nF are at the pins).
+near the PHY, and the separate 1 µF capacitors of PHY pins 3 and 9 are 13 to 17 mm away.
 
 ## 7. Remaining work
 
