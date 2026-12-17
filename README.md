@@ -97,6 +97,58 @@ One folder per revision, see [build/README.md](build/README.md):
 
 `python tools/make_build.py` rebuilds the rev C folder, `python tools/make_pictures.py revC <date>` its pictures.
 
+### Ordering rev C at JLCPCB: what to select
+
+Names on the order form can differ slightly. Leave everything not listed at its default.
+
+**1. PCB.** Upload `build/rev.C/fabrication/pocketbeagle2_ethernet_cap_gerber.zip`.
+
+| Option | Select |
+|---|---|
+| Base material / layers | FR-4, **4 layers** |
+| Dimensions | 35.3 × 55.3 mm (read from the Gerbers) |
+| PCB quantity | 10 |
+| Delivery format | Single PCB |
+| PCB thickness | **1.6 mm** |
+| PCB color / silkscreen | Green / white |
+| Surface finish | **ENIG** (flat pads for the 0.5 mm pitch PHY) |
+| Outer / inner copper | 1 oz / 0.5 oz |
+| Impedance control | **Yes**, stackup **JLC04161H-3313** |
+| Via covering | Tented |
+| Min via hole size / diameter | **0.2 mm / 0.45 mm** |
+| Castellated holes, gold fingers, edge plating | No |
+| Electrical test | Flying probe, fully tested |
+| Mark on PCB | Remove mark |
+| Confirm production file | **Yes** |
+
+PCB remark to paste:
+
+> Impedance control, F.Cu and B.Cu, reference planes In1/In2 (GND): 0.15 mm tracks = 50 ohm single-ended.
+> F.Cu only: 0.13 mm tracks with 0.2 mm gap = 100 ohm differential. Please adjust the track widths to your stackup and send the production file for approval.
+
+**2. Assembly (PCBA).** Upload `*_bom_jlcpcb.csv` and `*_cpl_jlcpcb.csv` from `build/rev.C/assembly/`.
+
+| Option | Select |
+|---|---|
+| PCBA type | **Economic** |
+| Assembly side | **Top side** |
+| PCBA quantity | 10 |
+| Tooling holes | Added by JLCPCB |
+| Confirm parts placement | **Yes** |
+| J2, J3 in the parts list | **Do not place**, solder them by hand on the back |
+| J1 (RJ45, HanRun HR911130A, C54408) | not in the files: buy it separately, solder it by hand on the front |
+
+- **Why not let JLC solder the headers?** They are on the back, which makes the order double-sided. That needs Standard assembly: about
+  $5.60 more per board, plus a panel, because Standard takes nothing smaller than 70 × 70 mm.
+- **If the form refuses Economic together with the 3313 stackup**, ask JLCPCB. Economic allows "standard" stackups only, and their
+  pages don't say whether 3313 counts. Don't switch to another stackup: the impedances would be wrong.
+
+**3. Before paying**
+
+- In the placement preview, check pin 1 of **U2** and the rotation of **X1** (new on rev C), then U3 and U4.
+- Check that U2 (DP83867CRRGZR, C544766) is in stock for all 10 boards.
+- In the production file, check that the board outline, the holes and the 0.13 mm pairs between U2 and J1 are still there.
+
 ### Rev C pictures
 
 3D views (the jack is a simplified model) and routing, front copper left, back copper right, both seen from the front:

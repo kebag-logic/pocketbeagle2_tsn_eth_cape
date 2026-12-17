@@ -28,6 +28,8 @@ build/rev.C/
 
 ## PCB order (JLCPCB)
 
+The options to select, step by step: [main README](../../README.md#ordering-rev-c-at-jlcpcb-what-to-select).
+
 - **4 layers, 1.6 mm, JLC04161H-3313 stackup.**
   - Layers: F / 0.1 mm prepreg / In1 GND / core / In2 GND / 0.1 mm prepreg / B.
   - Board size: 35.3 × 55.3 mm, with rounded corners.
@@ -45,8 +47,8 @@ build/rev.C/
 ## Assembly (JLCPCB)
 
 - **Every SMD part, the RJ45 and the test pads are on the front.** The back has only the headers J2/J3.
-- J2/J3 (HC-PZ254-11.5L-2x18PZ, C41376109) are in the BOM and CPL as through-hole parts **on the back**. Check whether
-  JLC fits them there, and at what price. Otherwise remove both lines and solder them by hand.
+- J2/J3 (HC-PZ254-11.5L-2x18PZ, C41376109) are in the BOM and CPL as through-hole parts **on the back**. Economic assembly
+  is single-sided, so set both to "do not place" and solder them by hand. JLC fits them only with Standard assembly.
 - **Not in the JLC BOM/CPL** (all are in `bom_full.csv`):
   - U1: the PocketBeagle 2 plugs onto J2/J3 from behind.
   - J1: HanRun HR911130A (C54408), through-hole, hand-soldered on the front.
