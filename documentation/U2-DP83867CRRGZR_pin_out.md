@@ -51,7 +51,7 @@ symbol; the last column is the rev C connection, checked against the exported ne
 | 44 | INT_PWDN | bidirectional | INT_PWDN_N_CPU_PHY, R24 2K2 pull-up |
 | 45 | LED_2 | bidirectional | LED2_PHY -> R27 470R -> jack yellow LED (activity) |
 | 46 | LED_1 | bidirectional | open |
-| 47 | LED_0 | bidirectional | LED0_PHY -> R23 470R -> jack green LED (link); strap mode 3 (R31 5K76 up, R32 2K49 down) = mirror mode |
+| 47 | LED_0 | bidirectional | LED0_PHY -> R23 470R -> jack green LED (link); strap open = mode 1, mirror mode off |
 | 48 | VDDA1P8 | power_in | open (two-supply mode) |
 | 49 | GND | power_in | GND (exposed pad) |
 

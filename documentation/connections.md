@@ -28,15 +28,15 @@ clocking, strap/LED and power sections were rewritten on 2026-12-17; the reasons
 - `MDI0..3_PHY_RJ45_P/_N` — four differential pairs, connected **directly** from the
   PHY to J1 (HanRun HR911130A): the magnetics and the 4 × 75R + 1 nF / 2 kV termination
   are inside the jack.
-- J1 is on the bottom side, so its pin row is mirrored. The pairs are wired A↔D, B↔C
-  with P and N swapped; the PHY's RJ45 mirror mode and polarity correction undo it:
+- J1 is on the front side with the PHY (the PocketBeagle headers are on the back), so
+  the pairs are wired straight and the PHY's RJ45 mirror mode is off:
 
   | PHY pair | Net | J1 pins (P, N) | Jack pair |
   |---|---|---|---|
-  | A (U2.1, U2.2) | MDI0 | 9, 8 | MD3 |
-  | B (U2.4, U2.5) | MDI1 | 6, 5 | MD2 |
-  | C (U2.7, U2.8) | MDI2 | 7, 4 | MD1 |
-  | D (U2.10, U2.11) | MDI3 | 3, 2 | MD0 |
+  | A (U2.1, U2.2) | MDI0 | 2, 3 | MD0 |
+  | B (U2.4, U2.5) | MDI1 | 4, 7 | MD1 |
+  | C (U2.7, U2.8) | MDI2 | 5, 6 | MD2 |
+  | D (U2.10, U2.11) | MDI3 | 8, 9 | MD3 |
 
 - J1 pin 1 is the common centre tap of the four PHY-side windings: C4 (100n) to GND.
 - J1 pin 10 (internal termination) and both shield tabs are on the sheet-local net
@@ -63,8 +63,7 @@ clocking, strap/LED and power sections were rewritten on 2026-12-17; the reasons
   protocol, so participants are listed without direction. Pull-up R24 (2.2K).
 - `STRAP_RX_CTRL_PHY` (U2.38): R30 5K76 to `VDD_3V3`, R7 2K49 to GND = strap mode 3
   (auto-negotiation on). R12 is the RGMII series resistor on the same pin.
-- `LED0_PHY` (U2.47): R31 5K76 to `VDD_3V3`, R32 2K49 to GND = strap mode 3 (RJ45
-  mirror mode on).
+- `LED0_PHY` (U2.47): no strap resistor = mode 1 (RJ45 mirror mode off).
 - All other strap pins are open (mode 1): PHY address 0, 2.0 ns internal RGMII delay on
   TX and RX. The VQFN-48 package has no RX_D7 strap.
 - `RBIAS` (U2.12): R22 = 11K 1% to GND.

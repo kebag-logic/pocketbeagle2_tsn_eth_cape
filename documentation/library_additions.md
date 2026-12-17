@@ -247,8 +247,8 @@ on the JLCPCB-only parts and `TBD` where not looked up.
 | 0402WGF4700TCE (UniOhm) | C25117 | basic | R23, R27 |
 | 1206W4F1004T5E (UniOhm) | C17927 | basic | R29 |
 | 0402WGF1102TCE (UniOhm) | C25749 | extended | R22 |
-| 0402WGF2491TCE (UniOhm) | C25884 | extended | R7, R32 |
-| 0402WGF5761TCE (UniOhm) | C25910 | extended | R30, R31 |
+| 0402WGF2491TCE (UniOhm) | C25884 | extended | R7 |
+| 0402WGF5761TCE (UniOhm) | C25910 | extended | R30 |
 | HC-PZ254-11.5L-2x18PZ | C41376109 | extended | J2, J3 (unchanged) |
 
 The 10 µF capacitor is still a 6.3 V part on the 3V3 rail (same remark as above).
