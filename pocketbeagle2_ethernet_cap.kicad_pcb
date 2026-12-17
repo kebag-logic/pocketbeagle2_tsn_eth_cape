@@ -5478,7 +5478,7 @@
 				)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "1u"
 			(at 0 1.159999 270)
 			(unlocked yes)
 			(layer "F.SilkS")
@@ -8654,7 +8654,7 @@
 				)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "1u"
 			(at 0 1.16 270)
 			(unlocked yes)
 			(layer "F.SilkS")

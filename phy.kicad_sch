@@ -11403,7 +11403,7 @@
 		)
 	)
 	(symbol
-		(lib_id "KL_C:C_100n_35V_10pct_X7R_0402")
+		(lib_id "KL_C:C_1u_16V_10pct_X5R_0402")
 		(at 21.59 153.67 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -11423,7 +11423,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "1u"
 			(at 25.4 154.9399 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11445,7 +11445,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL05B104KB54PNC_C307331.pdf"
+		(property "Datasheet" "https://www.murata.com/en-global/products/productdetail?partno=GRM155R61C105KA12%23"
 			(at 21.59 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -11467,7 +11467,7 @@
 				)
 			)
 		)
-		(property "Voltage_in_V" "50"
+		(property "Voltage_in_V" "16"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -11489,7 +11489,7 @@
 				)
 			)
 		)
-		(property "Dielectric" "X7R"
+		(property "Dielectric" "X5R"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -11511,7 +11511,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL05B104KB54PNC"
+		(property "MPN" "CL05A105KA5NQNC"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -11522,7 +11522,7 @@
 				)
 			)
 		)
-		(property "Mouser" ""
+		(property "Mouser" "N/A"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -11533,7 +11533,7 @@
 				)
 			)
 		)
-		(property "Digikey" ""
+		(property "Digikey" "N/A"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -11544,7 +11544,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C307331"
+		(property "LCSC" "C52923"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -15092,7 +15092,7 @@
 		)
 	)
 	(symbol
-		(lib_id "KL_C:C_100n_35V_10pct_X7R_0402")
+		(lib_id "KL_C:C_1u_16V_10pct_X5R_0402")
 		(at 34.29 153.67 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -15112,7 +15112,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "1u"
 			(at 38.1 154.9399 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15134,7 +15134,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL05B104KB54PNC_C307331.pdf"
+		(property "Datasheet" "https://www.murata.com/en-global/products/productdetail?partno=GRM155R61C105KA12%23"
 			(at 34.29 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -15156,7 +15156,7 @@
 				)
 			)
 		)
-		(property "Voltage_in_V" "50"
+		(property "Voltage_in_V" "16"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -15178,7 +15178,7 @@
 				)
 			)
 		)
-		(property "Dielectric" "X7R"
+		(property "Dielectric" "X5R"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -15200,7 +15200,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL05B104KB54PNC"
+		(property "MPN" "CL05A105KA5NQNC"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -15211,7 +15211,7 @@
 				)
 			)
 		)
-		(property "Mouser" ""
+		(property "Mouser" "N/A"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -15222,7 +15222,7 @@
 				)
 			)
 		)
-		(property "Digikey" ""
+		(property "Digikey" "N/A"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -15233,7 +15233,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C307331"
+		(property "LCSC" "C52923"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
