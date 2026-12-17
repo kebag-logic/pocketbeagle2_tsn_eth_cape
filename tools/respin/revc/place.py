@@ -1,45 +1,45 @@
-"""Rev C placement v2: every part on F.Cu, headers on B.Cu, PHY at rot 0 (MDI pins west). Offline what-if + checks + picture."""
+"""Rev C placement v3: every part on F.Cu, headers on B.Cu, PHY above the jack with its MDI pins facing it (rot 90),
+every supply pin with its 100n beside it. Offline what-if + checks + picture."""
 import sys, json, math, subprocess
 sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 import geo
 from shapely.geometry import box, Point, Polygon
 from shapely import affinity
-CX, CY = 196.56, 75.0
+CX, CY = 196.56, 85.8
+# 0402 pad 1 sits west at rot 0, south at 90, east at 180, north at 270
 P = {
- 'U2': (CX, CY, 0),
- # west side: supply-pin caps between the MDI pairs (pad 1 = rail, east)
- 'C1': (191.5, 73.25, 180), 'C7': (191.5, 74.75, 180), 'C5': (191.5, 76.25, 180),
- 'R22': (191.45, 77.9, 180),
- # crystal south of the PHY
- 'X1': (194.56, 82.4, 180), 'C14': (198.0, 81.45, 0), 'C18': (191.55, 83.2, 270),
- 'C2': (198.3, 79.9, 0),
- # RX series resistors (pad 2 = PHY side): RD1..RD3 loop north, RD0 / RX_CLK go straight east
- 'R19': (200.9, 69.9, 270), 'R18': (201.85, 69.9, 270), 'R17': (202.8, 69.9, 270),
- 'R16': (203.9, 73.3, 180), 'R15': (203.9, 74.3, 180), 'C6': (201.6, 75.2, 0),
- # TX series resistors, south-east pocket (pad 2 = PHY side, north), one via each to B.Cu
- 'R11': (200.6, 80.1, 90), 'R10': (201.55, 80.1, 90), 'R9': (202.5, 80.1, 90), 'R8': (203.45, 80.1, 90),
- 'R14': (204.4, 80.1, 90),
- # 3V3 bulk, south-east pocket: two columns, GND pads facing each other
- 'C22': (201.6, 83.3, 0), 'C12': (201.6, 84.25, 0), 'C20': (201.6, 85.2, 0),
- 'C24': (203.5, 83.3, 180), 'C16': (203.5, 84.25, 180), 'C37': (203.5, 85.2, 180),
- # north escapes: LEDs, INT pull-up, pin 41 cap, RX_CTRL series R + straps, TX_CTRL series R
- 'R23': (193.7, 69.9, 90), 'R27': (194.65, 69.9, 90), 'R24': (195.6, 69.9, 270),
- 'C9': (197.8, 70.3, 0), 'R12': (198.81, 68.0, 270), 'R30': (197.35, 68.71, 180), 'R7': (197.35, 67.76, 0),
- 'R13': (199.6, 69.9, 270),
- # chassis network next to the jack
- 'C36': (202.6, 91.3, 0), 'R29': (202.6, 88.5, 0), 'C4': (188.3, 92.0, 0),
+ 'U2': (CX, CY, 90),            # MDI pins 1-12 face the jack (south), RGMII north, crystal pins south-east
+ # south: 100n of pins 3 / 6 / 9 between the MDI pairs (pad 1 = pin side, north)
+ 'C1': (194.81, 90.86, 270), 'C7': (196.31, 90.86, 270), 'C5': (197.81, 90.86, 270),
+ # RBIAS resistor on pin 12, east of pair 3; 1u of pin 6 on the 1V1 bar
+ 'R22': (199.92, 91.08, 270), 'C25': (201.9, 92.4, 0),
+ # west column, one part per pin: TX_CTRL, (RX_CTRL passes), pin 41, pin 42, INT pull-up, LED_2, LED_0
+ 'R13': (191.45, 82.8, 0), 'C9': (191.5, 84.7, 180), 'C13': (191.5, 85.65, 180), 'R24': (191.0, 58.2, 0),
+ 'R27': (191.45, 87.55, 180), 'R23': (191.45, 88.5, 180),
+ # RX_CTRL series resistor with its two strap resistors on the pin side
+ 'R12': (190.2, 81.38, 270), 'R30': (189.35, 83.55, 180), 'R7': (189.35, 84.5, 0),
+ # west: 2V5 bulk on the trunk from U4, 1u of pin 42, 3V3 bulk next to header pin J3.23
+ 'C8': (187.5, 81.9, 0), 'C11': (187.5, 82.85, 0), 'C15': (187.5, 83.8, 0), 'C19': (187.5, 84.75, 0), 'C17': (191.5, 86.6, 180),
+ 'C16': (187.5, 86.65, 180), 'C22': (187.5, 87.57, 180), 'C24': (189.32, 87.6, 0),
+ # jack: chassis capacitor across the moat at the tip of the chassis tab, centre-tap capacitor at pin 1,
+ # bleed resistor across the moat at the other shield tab
+ 'C36': (188.9, 90.85, 270), 'C4': (191.0, 92.2, 270), 'R29': (208.1, 106.65, 180),
+ # north: 100n + 1u of pins 31 / 30 in two columns between the RX and the TX resistor rows
+ 'C10': (196.09, 80.64, 90), 'C6': (197.03, 80.64, 90), 'C21': (196.09, 78.5, 270), 'C20': (197.03, 78.5, 270),
+ 'R19': (191.35, 78.7, 270), 'R18': (192.3, 78.7, 270), 'R17': (193.25, 78.7, 270), 'R16': (194.2, 78.7, 270), 'R15': (195.15, 78.7, 270),
+ 'R14': (197.97, 78.7, 270), 'R8': (198.92, 78.7, 270), 'R9': (199.87, 78.7, 270), 'R10': (200.82, 78.7, 270), 'R11': (201.77, 78.7, 270),
+ # east: pin 24 and pin 19 capacitors, crystal with its load capacitors
+ 'C3': (201.62, 83.05, 0), 'C23': (201.62, 82.1, 0), 'C2': (201.62, 85.55, 0), 'C12': (201.62, 84.6, 0),
+ 'X1': (203.2, 88.55, 270), 'C14': (203.0, 85.1, 90), 'C18': (203.75, 91.55, 0),
  # 1V1 LDO block, north centre
  'U3': (195.9, 62.7, 0),
  'C34': (193.3, 61.75, 90), 'C30': (193.3, 63.7, 270), 'C31': (198.7, 61.75, 270), 'C26': (198.7, 63.7, 90),
- 'C21': (194.4, 65.35, 0), 'C23': (196.3, 65.35, 0), 'C25': (198.2, 65.35, 0),
- 'C3': (194.4, 66.3, 0), 'C10': (196.3, 66.3, 0), 'C38': (198.2, 66.3, 0),
- 'C17': (194.4, 60.0, 0), 'C27': (196.3, 60.0, 0), 'C13': (198.2, 60.0, 0),
+ 'C38': (198.2, 65.35, 180), 'C27': (195.2, 65.35, 0),
  'TP8': (196.3, 57.9, 0), 'TP5': (193.6, 57.9, 0),
  # 2V5 LDO block, north-west
  'U4': (189.2, 67.9, 270),
  'C35': (187.45, 65.2, 0), 'C32': (189.35, 65.2, 0), 'C33': (191.5, 68.6, 90),
- 'C8': (187.45, 70.9, 180), 'C11': (189.35, 70.9, 0), 'C39': (191.25, 70.9, 180),
- 'C40': (191.85, 66.9, 0), 'C15': (191.85, 65.95, 0), 'C19': (191.85, 65.0, 0),
+ 'C39': (191.25, 70.9, 180), 'C40': (191.85, 66.9, 0), 'C37': (189.35, 70.9, 0),
  'TP1': (191.8, 63.4, 0), 'TP6': (189.7, 63.0, 0), 'TP7': (190.6, 60.3, 0),
  # MDIO pull-ups at the header
  'R20': (187.7, 61.12, 0), 'R21': (187.7, 63.66, 0),
