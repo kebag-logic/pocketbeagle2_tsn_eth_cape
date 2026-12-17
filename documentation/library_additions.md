@@ -193,7 +193,7 @@ created with the Konnect library tools. **Please review before the submodule is 
 | Footprint | Used by | Source | Notes |
 |---|---|---|---|
 | `VQFN-48_7x7mm_P0.5mm` | U2 DP83867CRRGZR | pad geometry of KiCad official `VQFN-48-1EP_7x7mm_P0.5mm_EP4.1x4.1mm_ThermalVias` (CC-BY-SA-4.0 with exception, same basis as `SOT-23-5`) | 48 pads 0.875 × 0.25 mm, exposed pad "49" 4.1 × 4.1 mm, 16 thermal vias Ø0.5 / 0.2 mm drill, 9 paste apertures 1.1 mm. The bottom-side copper pad of the KiCad footprint is left out. 3D model copied from KiCad into `3dmodels/Package_DFN_QFN.3dshapes/`. The Value text on F.Fab is visible (other KL footprints hide it) |
-| `HanRun_HR911130A` | J1 | **drawn from the HanRun datasheet drawing** (LCSC C54408); no file content copied | pins 1–10 on a 1.27 mm stagger, drill 0.89 mm; LED pins 11–14 drill 1.02 mm; shield tabs S1/S2 drill 1.63 mm; two unplated pegs Ø3.25 mm, 11.43 mm apart. Pin 1 is the rectangular pad. Compared with KiCad `RJ45_Hanrun_HR911105A_Horizontal` (same LED and shield positions) and with `BEL_1840888-1` (same signal, peg and shield pattern). **No 3D model. Not checked against a physical part** |
+| `HanRun_HR911130A` | J1 | **drawn from the HanRun datasheet drawing** (LCSC C54408); no file content copied | pins 1–10 on a 1.27 mm stagger, drill 0.89 mm; LED pins 11–14 drill 1.02 mm; shield tabs S1/S2 drill 1.63 mm; two unplated pegs Ø3.25 mm, 11.43 mm apart. Pin 1 is the rectangular pad. Compared with KiCad `RJ45_Hanrun_HR911105A_Horizontal` (same LED and shield positions) and with `BEL_1840888-1` (same signal, peg and shield pattern). 3D model: own simplified one, `3dmodels/Connector_HanRun.3dshapes/HR911130A_simplified.step`. **Not checked against a physical part** |
 
 ### Symbols
 
