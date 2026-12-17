@@ -12,7 +12,7 @@ P = {
  # south: 100n of pins 3 / 6 / 9 between the MDI pairs (pad 1 = pin side, north)
  'C1': (194.81, 90.86, 270), 'C7': (196.31, 90.86, 270), 'C5': (197.81, 90.86, 270),
  # RBIAS resistor on pin 12, east of pair 3; 1u of pin 6 on the 1V1 bar
- 'R22': (199.92, 91.08, 270), 'C25': (201.9, 92.4, 0),
+ 'R22': (199.92, 90.86, 270), 'C25': (201.9, 92.0, 0),
  # west column, one part per pin: TX_CTRL, (RX_CTRL passes), pin 41, pin 42, INT pull-up, LED_2, LED_0
  'R13': (191.45, 82.8, 0), 'C9': (191.5, 84.7, 180), 'C13': (191.5, 85.65, 180), 'R24': (191.0, 58.2, 0),
  'R27': (191.45, 87.55, 180), 'R23': (191.45, 88.5, 180),

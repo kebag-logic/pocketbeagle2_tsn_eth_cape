@@ -10,7 +10,7 @@ from route import CHASSIS
 plan = json.load(open(sys.argv[1]))
 FULL = Polygon([(178.5, 54.5), (214.7, 54.5), (214.7, 110.8), (178.5, 110.8)])
 NOTCH = Polygon([(186.95, 111), (186.95, 91.2), (190.76, 91.2), (190.76, 93.64), (203.9, 93.64), (203.9, 98.9), (206.2, 98.9),
-                 (206.2, 105.15), (207.85, 105.15), (207.85, 111)])
+                 (206.2, 105.12), (207.85, 105.12), (207.85, 111)])
 
 
 def mdi(layer):
@@ -21,7 +21,7 @@ def mdi(layer):
                 g.append(Point(i['x'], i['y']).buffer(0.225 + 0.45, 8))
             elif i['layer'] == layer:
                 a, b = i['a'], i['b']
-                if max(a[1], b[1]) > 90.3:                     # between the capacitors the pads set the spacing
+                if max(a[1], b[1]) > 90.0:                     # between the capacitors the pads set the spacing
                     g.append(LineString([a, b]).buffer(i['w'] / 2 + 0.65, 4))
     return unary_union(g)
 

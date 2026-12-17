@@ -88,72 +88,15 @@ VOID_Y = 93.64                # no plane south of this line under the jack (zone
 
 
 def mdi():
-    """PHY pins 1-11 face the jack. All four pairs stay on F.Cu without vias. Jack pins 4 / 7 straddle pair 2, so the N
-    leg of pair 1 goes round pin 6. Hook depths are solved so that P and N are the same length."""
-    PY = C('U2', 1)[1]
-    c = 0.25
-
-    def neck(pin, x):
-        px = C('U2', pin)[0]
-        return [(px, PY), (px, PY + 0.5725), (x, PY + 0.5725 + abs(px - x))]
-
-    out = {}
-    # pair 0 (west) and pair 3 (east): diagonal to the jack channel, P straight to the far-row pin, N hooks
-    for k, pp, pn, xc, yd, xch, jp, jn in ((0, 1, 2, 194.06, 90.1, 192.282, 2, 3), (3, 10, 11, 198.56, 92.1, 199.902, 8, 9)):
-        netp, netn = NET('U2', pp), NET('U2', pn)
-        (xp, yp), (xn, yn) = C('J1', jp), C('J1', jn)
-
-        def legs(ys):
-            ctr = [(xc, PY + 0.66), (xc, yd), (xch, yd + abs(xch - xc)), (xch, ys)]
-            P = neck(pp, xc - HP) + offset(ctr, -HP)[1:] + [(xp, yp)]
-            N = neck(pn, xc + HP) + offset(ctr, +HP)[1:]
-            x = N[-1][0]
-            N += [(x + c, ys + c), (xn - c, ys + c), (xn, ys), (xn, yn)]
-            return P, N
-        ys = bisect(lambda v: length(legs(v)[0]) - length(legs(v)[1]), 95.5, 96.4, 0.0)
-        P, N = legs(ys)
-        seg(netp, F, P, WM); seg(netn, F, N, WM)
-        out[k] = ys
-    # pair 2: straight down between C7 and C5, N to the far-row pin 6, P hooks into pin 5
-    netp, netn = NET('U2', 7), NET('U2', 8)
-    (xp, yp), (xn, yn) = C('J1', 5), C('J1', 6)
-    xc, xch, yj = 197.06, 197.032, 92.3
-
-    def legs2(ys):
-        d = xc - xch
-        ctr = [(xc, PY + 0.66), (xc, yj), (xch, yj + d), (xch, ys)]
-        P = neck(7, xc - HP) + offset(ctr, -HP)[1:]
-        N = neck(8, xc + HP) + offset(ctr, +HP)[1:] + [(xn, yn)]
-        x = P[-1][0]
-        P += [(x - c, ys + c), (xp + c, ys + c), (xp, ys), (xp, yp)]
-        return P, N
-    ys = bisect(lambda v: length(legs2(v)[0]) - length(legs2(v)[1]), 95.4, 96.4, 0.0)
-    P, N = legs2(ys)
-    seg(netp, F, P, WM); seg(netn, F, N, WM)
-    out[2] = ys
-    # pair 1: all on F.Cu, down together between pins 3 and 5. N goes round the south of pin 6 up to pin 7, P round the
-    # west of pin 4 with a hairpin below it, its depth solved so that P and N are the same length
-    netp, netn = NET('U2', 4), NET('U2', 5)
-    (xp, yp), (xn, yn) = C('J1', 4), C('J1', 7)
-    xc, xch = 195.56, 194.657
-    ctr = [(xc, PY + 0.66), (xc, 92.3), (xch, 92.3 + xc - xch), (xch, 95.96)]
-    N = neck(5, xc + HP) + offset(ctr, +HP)[1:]
-    x, y = N[-1]
-    xw, ys = 196.132, 98.765
-    N += [(xw, y + xw - x), (xw, ys - 0.623863), (xw + 0.623863, ys), (xn - (ys - 97.936137), ys), (xn, 97.936137), (xn, yn)]
-    c1 = 0.15
-
-    def legP(xe):
-        P = neck(4, xc - HP) + offset(ctr, -HP)[1:]
-        x, y = P[-1]
-        return P + [(193.2, y + x - 193.2), (193.2, 99.12 - c1), (193.2 + c1, 99.12), (xe - c1, 99.12), (xe, 99.12 - c1),
-                    (xe, 98.72 + c1), (xe - c1, 98.72), (xp + c1, 98.72), (xp, 98.72 - c1), (xp, yp)]
-    xe = bisect(lambda v: length(legP(v)) - length(N), 195.2, 196.4, 0.0)
-    seg(netp, F, legP(xe), WM); seg(netn, F, N, WM)
-    for k, pp, pn in ((0, 1, 2), (1, 4, 5), (2, 7, 8), (3, 10, 11)):
+    """PHY pins 1-11 face the jack. All four pairs stay on F.Cu without vias and have the same length (mdi_route.py)."""
+    from mdi_route import MDI
+    for k, pp, pn, jp, jn in ((0, 1, 2, 2, 3), (1, 4, 5, 4, 7), (2, 7, 8, 6, 5), (3, 10, 11, 8, 9)):
+        for pin, j in ((pp, jp), (pn, jn)) if k != 2 else ((pp, jn), (pn, jp)):
+            q = MDI[NET('U2', pin)]
+            assert NET('J1', j) == NET('U2', pin) and math.dist(q[0], C('U2', pin)) < 0.01 and math.dist(q[-1], C('J1', j)) < 0.01, (pin, j)
+            seg(NET('U2', pin), F, q, WM)
         a, b = LEN[NET('U2', pp)], LEN[NET('U2', pn)]
         print(f"MDI{k}: P {a:.3f}  N {b:.3f}  skew {a - b:+.4f}")
-    print('  hook depths', {k: round(v, 3) for k, v in out.items()}, ' pair 1 hairpin x', round(xe, 3))
 
 
 # ---------------------------------------------------------------- PHY pin escapes (F.Cu)
@@ -597,9 +540,10 @@ def trunks():
     # ground vias of the capacitors between the pairs
     for r in ('C1', 'C7', 'C5'):
         g = C(r, 2)
-        seg('GND', F, [g, (g[0], 92.05)], W); via('GND', g[0], 92.05)
+        y = 91.95 if r == 'C5' else 92.05                  # pair 2 passes south of C5
+        seg('GND', F, [g, (g[0], y)], W); via('GND', g[0], y)
     g = C('R22', 2)
-    seg('GND', F, [g, (g[0] + 0.5, g[1] + 0.5)], W); via('GND', g[0] + 0.5, g[1] + 0.5)
+    seg('GND', F, [g, (g[0], 91.59), (g[0] + 0.5, 92.09)], W); via('GND', g[0] + 0.5, 92.09)
     # 1u of pin 30 on the ring
     n30 = NET('U2', 30); c20, r30 = C('C20', 1), RING[30]
     vd = (197.3, 77.05)
