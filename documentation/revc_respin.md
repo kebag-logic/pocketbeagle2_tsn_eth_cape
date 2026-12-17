@@ -152,7 +152,7 @@ Lengths in mm: cape copper + PocketBeagle module (mils table in
 | MDI pair | Length | P/N difference | Vias per wire |
 |---|---|---|---|
 | 0 | 9.23 | 0.00 | 0 |
-| 1 | 11.49 | 0.00 | 1 |
+| 1 | 15.57 | 0.00 | 0 |
 | 2 | 8.51 | 0.00 | 0 |
 | 3 | 9.05 | 0.00 | 0 |
 
@@ -163,8 +163,9 @@ Layout decisions to review:
 | 23 | No copper plane on any layer under the jack's signal pins; ground ends 1.52 mm before the first pin row | your instruction, same distance as rev B |
 | 24 | Chassis copper under the jack body only, on all four layers, with a tab to C36 (west) and R29 (south-east corner) | TI: shell separate from ground, bridged by 1 MΩ and a capacitor |
 | 25 | RGMII vias: RX none, TD0–TD3 and TX_CLK one each, TX_CTRL two | you asked for none. TD1–TD3 go to the west header and must cross the RX lines |
-| 26 | MDI pair 1 keeps one via per wire, with ground vias beside them | the HR911130A wraps pins 4/7 around 5/6. Without vias one wire needs a 6.6 mm detour on its own. The back-side part has In2 as its ground; under the jack it runs 1.4 mm below pair 2 with no plane between |
-| 27 | Every PHY supply pin has a 100 nF at the pin | TI layout guide |
+| 26 | MDI pair 1 stays on the front without vias: N goes round jack pin 6 to pin 7, P gets the same extra length below pin 4 | your instruction. The HR911130A wraps pins 4/7 around 5/6, so one wire has to go round. About 9 mm of each wire runs uncoupled, against about 5 mm with vias |
+| 27 | The four MDI pairs are not equalised: 8.5 to 15.6 mm, 7.1 mm (about 42 ps) apart | you asked to try. Lengthening pairs 0, 2 and 3 only reduces it to 6.3 mm, because pair 2 has no room, and adds bends to three clean pairs. The PHY aligns the pairs itself (datasheet 7.3.2.1) |
+| 28 | Every PHY supply pin has a 100 nF at the pin | TI layout guide |
 
 Cannot be met with these parts, or only in part:
 
