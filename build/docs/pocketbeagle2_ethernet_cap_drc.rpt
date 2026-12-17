@@ -1,5 +1,5 @@
 ** Drc report for pocketbeagle2_ethernet_cap.kicad_pcb **
-** Created on 2026-12-17T14:52:28 **
+** Created on 2026-12-17T15:13:06 **
 ** Report includes: Errors, Warnings, Exclusions **
 
 ** Found 86 DRC violations **
@@ -342,7 +342,7 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(185.1300 mm, 76.3600 mm): PTH pad 49 [/io/VOUT] of U1
-    @(207.9900 mm, 89.0600 mm): PTH pad 24 [/io/VOUT] of U1
+    @(207.9900 mm, 89.0600 mm): PTH pad 24 [/io/VOUT] of J2
 
 ** Found 72 Footprint errors **
 [footprint_symbol_field_mismatch]: Missing symbol field 'Voltage_in_V' in footprint
@@ -410,7 +410,7 @@
     @(189.3200 mm, 87.6000 mm): Footprint C24
 [footprint_symbol_field_mismatch]: Missing symbol field 'Voltage_in_V' in footprint
     Local override; warning
-    @(201.9000 mm, 92.4000 mm): Footprint C25
+    @(201.9000 mm, 92.0000 mm): Footprint C25
 [footprint_symbol_field_mismatch]: Missing symbol field 'Voltage_in_V' in footprint
     Local override; warning
     @(198.7000 mm, 63.7000 mm): Footprint C26
@@ -476,7 +476,7 @@
     @(187.7000 mm, 63.6600 mm): Footprint R21
 [footprint_symbol_field_mismatch]: Missing symbol field 'Power_in_W' in footprint
     Local override; warning
-    @(199.9200 mm, 91.0800 mm): Footprint R22
+    @(199.9200 mm, 90.8600 mm): Footprint R22
 [footprint_symbol_field_mismatch]: Missing symbol field 'Digikey' in footprint
     Local override; warning
     @(191.4500 mm, 88.5000 mm): Footprint R23

@@ -40,7 +40,7 @@ build/
   - Copper to edge ≥ 0.5 mm.
   - Legend text 1.0 mm high with a 0.15 mm stroke.
 - J1 (the magjack) overhangs the south board edge by about 5 mm, by design.
-- The drill file lists the 72 header holes twice (U1 and J2/J3 share them, same 1.0 mm size), as on rev B.
+- The drill file lists every hole once. KiCad repeats the 72 header holes (U1 and J2/J3 share them); `make_build.py` removes the repeats.
 
 ## Assembly (JLCPCB)
 

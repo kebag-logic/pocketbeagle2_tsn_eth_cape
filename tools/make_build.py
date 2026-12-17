@@ -50,6 +50,22 @@ def restore_pro(before):
         open(PRO, "wb").write(before)
 
 
+def single_holes(path):
+    """U1 (the PocketBeagle) and the headers J2/J3 share their 72 holes, KiCad lists them twice: keep the first of each"""
+    tool, seen, out, n = None, set(), [], 0
+    for line in open(path):
+        if re.match(r"T\d+\s*$", line):
+            tool = line.strip()
+        elif re.match(r"X-?[\d.]+Y-?[\d.]+\s*$", line):
+            if (tool, line.strip()) in seen:
+                n += 1
+                continue
+            seen.add((tool, line.strip()))
+        out.append(line)
+    open(path, "w").writelines(out)
+    return n
+
+
 def fabrication():
     g = os.path.join(FAB, "gerber")
     shutil.rmtree(g, ignore_errors=True); os.makedirs(g)
@@ -57,6 +73,7 @@ def fabrication():
         "--no-netlist", *KL, "-o", g + "/", PCB)
     run("kicad-cli", "pcb", "export", "drill", "--format", "excellon", "--excellon-separate-th", "--generate-map",
         "--map-format", "gerberx2", "-u", "mm", "-o", g + "/", PCB)
+    print("drill: repeated holes removed:", single_holes(os.path.join(g, f"{NAME}-PTH.drl")))
     z = os.path.join(FAB, f"{NAME}_gerber.zip")
     with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as f:
         for n in sorted(os.listdir(g)):
