@@ -4,7 +4,7 @@
   build/assembly     JLCPCB BOM (LCSC #), CPL (pick & place), full BOM with all distributors, assembly drawing
   build/docs         schematic PDF, 3D STEP of the assembled cape, DRC report
 
-Needs kicad-cli (KiCad 10); the assembly drawing also needs Python with shapely + matplotlib.
+Needs kicad-cli (KiCad 10); the assembly drawing also needs shapely and rsvg-convert.
 Usage: python tools/make_build.py [--no-step]"""
 import csv, os, re, shutil, subprocess, sys, zipfile, collections
 
@@ -12,17 +12,19 @@ PRJ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NAME = "pocketbeagle2_ethernet_cap"
 PCB = os.path.join(PRJ, f"{NAME}.kicad_pcb")
 SCH = os.path.join(PRJ, f"{NAME}.kicad_sch")
+PRO = os.path.join(PRJ, f"{NAME}.kicad_pro")
 OUT = os.environ.get("BUILD_OUT", os.path.join(PRJ, "build"))
 FAB, ASM, DOC = (os.path.join(OUT, d) for d in ("fabrication", "assembly", "docs"))
 KL = ["-D", f"KL_LIB={PRJ}/kebag_logic_kicad_library"]
-NOT_ASSEMBLED = {"U1", "J1"}   # PB2 module plugs onto J2/J3; J1 magjack is not stocked at LCSC: hand-solder
+NOT_ASSEMBLED = {"U1", "J1"}   # PB2 module plugs onto J2/J3; J1 magjack: hand-solder (cheaper)
 # JLCPCB rotation corrections per footprint (their part model orientation differs from the KiCad footprint),
 # degrees CCW, checked against the JLC placement preview (pin-1 dot / cathode bar vs the board's pin-1 marks)
 ROT_FIX = [
     (r"^18x02_2\.54mm_Header", 90),     # HC-PZ254-11.5L-2x18PZ model drawn horizontal, headers run vertical
     (r"^HTQFP-", 270),                  # U2 DP83867: JLC pin 1 one corner clockwise of KiCad's
     (r"^SOT-23", 180),                  # Q1-Q3 (SOT-23), U3/U4 (SOT-23-5)
-    (r"^ECS-2520MV", 270),              # Y1 oscillator
+    (r"^ECS-2520MV", 270),              # Y1 oscillator (rev B)
+    # rev C, not checked yet in the JLC preview: VQFN-48 (U2), VXM7 (X1), and J2/J3 now on the back
 ]
 
 
@@ -42,11 +44,10 @@ def run(*a):
     return r.stdout
 
 
-def restore_pro():
-    """kicad-cli must not leave the project file modified"""
-    r = subprocess.run(["git", "-C", PRJ, "status", "--short", f"{NAME}.kicad_pro"], capture_output=True, text=True)
-    if r.stdout.strip():
-        subprocess.run(["git", "-C", PRJ, "checkout", "--", f"{NAME}.kicad_pro"])
+def restore_pro(before):
+    """kicad-cli must not leave the project file modified: put back what was there before the build"""
+    if open(PRO, "rb").read() != before:
+        open(PRO, "wb").write(before)
 
 
 def fabrication():
@@ -160,12 +161,13 @@ def docs(step=True):
     if step:
         # the assembled cape without the PocketBeagle 2 module (U1) on top
         run("kicad-cli", "pcb", "export", "step", "--force", "--subst-models", *KL,
-            "--component-filter", "C*,R*,D*,Q*,U2,U3,U4,Y1,J*",
+            "--component-filter", "C*,R*,D*,Q*,U2,U3,U4,X1,J*",
             "-o", os.path.join(DOC, f"{NAME}_cape.step"), PCB)
     print("docs: schematic PDF, DRC report" + (", STEP" if step else ""))
 
 
 if __name__ == "__main__":
+    pro = open(PRO, "rb").read()
     for d in (FAB, ASM, DOC):
         os.makedirs(d, exist_ok=True)
     try:
@@ -174,4 +176,4 @@ if __name__ == "__main__":
         drawing()
         docs(step="--no-step" not in sys.argv)
     finally:
-        restore_pro()
+        restore_pro(pro)

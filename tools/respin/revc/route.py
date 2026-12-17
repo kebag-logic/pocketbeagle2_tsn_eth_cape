@@ -611,7 +611,10 @@ def trunks():
     n30 = NET('U2', 30); c20, r30 = C('C20', 1), RING[30]
     vd = (197.3, 77.05)
     seg(n30, F, [c20, (vd[0], c20[1] - (vd[0] - c20[0])), vd], W); via(n30, *vd)
-    seg(n30, B, [vd, (vd[0], r30[1] - 0.4), r30], W)
+    xd = 197.75
+    seg(n30, B, [vd, (xd, vd[1] + xd - vd[0]), (xd, r30[1] - (xd - r30[0])), r30], W)
+    g20 = C('C20', 2)                                       # second ground via for the four capacitors north of the PHY
+    seg('GND', F, [g20, (197.1, g20[1] + 197.1 - g20[0]), (197.1, 79.56)], W); via('GND', 197.1, 79.56)
     # 3V3 from header pin J3.23 up the west edge on the front
     n3 = NET('C35', 1); j, c35, c16 = C('J3', 23), C('C35', 1), C('C16', 1)
     xl = 186.36
@@ -669,7 +672,7 @@ def stitch():
     """ground of the jack's LED pins, then ground vias wherever there is free room: 0.45 mm from the RGMII lanes, 1.3 mm from
     the MDI pairs, none under the connector or near the chassis copper"""
     a, b, c = C('J1', 12), C('J1', 13), C('R29', 1)
-    seg('GND', F, [a, b, (b[0] + 1.3, b[1] - 1.3), (204.3, b[1] - 1.3), (204.8, 108.15), (c[0] - 1.5, 108.15), c], 0.3)
+    seg('GND', F, [a, b, (b[0] + 1.3, b[1] - 1.3), (204.3, b[1] - 1.3), (204.85, 108.2), (c[0] - (108.2 - c[1]), 108.2), c], 0.3)
     from shapely.geometry import Polygon
     from model import outline
     W = [(i['layers'], i['net'], i['geom']) for i in plan.items] + [(list(p.layers), p.net, p.poly) for p in pads]
@@ -690,6 +693,8 @@ def stitch():
             if free.contains(q) and all(q.distance(h) > 2.6 for h in have):
                 have.append(q); via('GND', q.x, q.y, tag='stitch'); n += 1
     print('  stitching vias:', n)
+    g, q = C('C36', 1), min((i for i in plan.items if i['kind'] == 'via' and i['net'] == 'GND'), key=lambda i: math.dist((i['x'], i['y']), (C('C24', 2)[0], 88.2)))
+    seg('GND', F, [(q['x'], q['y']), (q['x'], g[1])], 0.3)   # C36 shares the neighbour's ground via as a second one
     # shell copper: solid links inside the island to C36, J1.10 and R29
     ch = NET('J1', 'S1'); s1, s2, p10, c36, r29 = C('J1', 'S1'), C('J1', 'S2'), C('J1', 10), C('C36', 2), C('R29', 2)
     seg(ch, F, [c36, (c36[0], s1[1])], 0.6)

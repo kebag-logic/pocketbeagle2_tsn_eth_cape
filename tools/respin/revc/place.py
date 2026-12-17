@@ -23,7 +23,7 @@ P = {
  'C16': (187.5, 86.65, 180), 'C22': (187.5, 87.57, 180), 'C24': (189.32, 87.6, 0),
  # jack: chassis capacitor across the moat at the tip of the chassis tab, centre-tap capacitor at pin 1,
  # bleed resistor across the moat at the other shield tab
- 'C36': (188.9, 90.85, 270), 'C4': (191.0, 92.2, 270), 'R29': (208.1, 106.65, 180),
+ 'C36': (188.9, 90.85, 270), 'C4': (191.08, 92.2, 270), 'R29': (208.1, 106.65, 180),
  # north: 100n + 1u of pins 31 / 30 in two columns between the RX and the TX resistor rows
  'C10': (196.09, 80.64, 90), 'C6': (197.03, 80.64, 90), 'C21': (196.09, 78.5, 270), 'C20': (197.03, 78.5, 270),
  'R19': (191.35, 78.7, 270), 'R18': (192.3, 78.7, 270), 'R17': (193.25, 78.7, 270), 'R16': (194.2, 78.7, 270), 'R15': (195.15, 78.7, 270),

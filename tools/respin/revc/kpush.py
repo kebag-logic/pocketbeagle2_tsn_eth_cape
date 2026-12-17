@@ -55,7 +55,10 @@ if __name__ == '__main__':
         want = {key(i['net'], i['layer'], i['a'], i['b']) for i in plan['items'] if i['kind'] == 'seg'}
         old = [t for t in b.get_tracks() if key(t.net.name, LN.get(t.layer), mm(t.start), mm(t.end)) not in want]
         wv = {(i['net'], round(i['x'], 3), round(i['y'], 3)) for i in plan['items'] if i['kind'] == 'via'}
-        print('vias on the board that the plan does not hold:', sorted(hv - wv))
+        gone = [v for v in b.get_vias() if (v.net.name, round(v.position.x / 1e6, 3), round(v.position.y / 1e6, 3)) not in wv]
+        if gone:                                # Konnect has no tool to delete a via: KiCad API, one undo step
+            c = b.begin_commit(); b.remove_items(gone); b.push_commit(c, 'Rev C: vias no longer in the plan')
+        print(len(gone), 'old vias deleted (KiCad API)')
         for t in old:
             k.call('delete_trace', board=BOARD, uuid=t.id.value)
         print(len(old), 'old tracks deleted')

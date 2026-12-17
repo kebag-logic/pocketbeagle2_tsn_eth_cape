@@ -10,7 +10,7 @@ from route import CHASSIS
 plan = json.load(open(sys.argv[1]))
 FULL = Polygon([(178.5, 54.5), (214.7, 54.5), (214.7, 110.8), (178.5, 110.8)])
 NOTCH = Polygon([(186.95, 111), (186.95, 91.2), (190.76, 91.2), (190.76, 93.64), (203.9, 93.64), (203.9, 98.9), (206.2, 98.9),
-                 (206.2, 105.3), (207.75, 105.3), (207.75, 111)])
+                 (206.2, 105.15), (207.85, 105.15), (207.85, 111)])
 
 
 def mdi(layer):
@@ -42,8 +42,23 @@ Z += [(f'CHASSIS_{n}', '/network/rj45_connector_port0/CHASSIS', l, Polygon(CHASS
 for name, net, layer, p, clr in Z:
     print(name, len(p.exterior.coords) - 1, 'points', round(p.area, 1), 'mm2')
 if '--write' in sys.argv:
+    from kipy import KiCad                      # deleting a pour and setting its thermal gap have no Konnect tool
+    b = KiCad(socket_path='ipc:///tmp/kicad/api.sock').get_board()
+    names = {q[0] for q in Z}
+    old = [q for q in b.get_zones() if q.name in names]
+    if old:
+        c = b.begin_commit(); b.remove_items(old); b.push_commit(c, 'Rev C: old pours removed')
+    print(len(old), 'old pours removed (KiCad API)')
     k = Konnect(); k.call('load_toolset', name=['pcb_board'])
     for name, net, layer, p, clr in Z:
         t = k.call('add_zone', board=BOARD, net_name=net, layer=layer, name=name, clearance=clr, min_width=0.2,
                    points=[dict(x=round(x, 3), y=round(y, 3)) for x, y in list(p.exterior.coords)[:-1]])
         print(name, t[:200])
+    # inner ground: 0.25 mm thermal gap, or the gaps of the header pins join up and break the plane under the RGMII lanes
+    inner = [q for q in b.get_zones() if q.name in ('GND_In1', 'GND_In2')]
+    assert len(inner) == 2
+    for q in inner:
+        q.proto.copper_settings.connection.thermal_spokes.gap.value_nm = 250000
+    c = b.begin_commit(); b.update_items(inner); b.push_commit(c, 'Rev C: inner ground thermal gap 0.25 mm')
+    for q in b.get_zones():
+        print(q.name, 'thermal gap', q.proto.copper_settings.connection.thermal_spokes.gap.value_nm / 1e6)
