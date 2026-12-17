@@ -2123,15 +2123,15 @@
 		)
 		(uuid "39081997-ec40-4f06-9acd-d98dfc72cb05")
 	)
-	(text "J1 is mounted on B.Cu (bottom), so its pin row is mirrored.\nMDI pairs are mapped A<->D, B<->C with P/N swapped ON PURPOSE:\nthe DP83867 RJ45 mirror mode (LED_0 strap mode 3, R31/R32 on the\nPHY sheet; datasheet 7.4.6.6) undoes it inside the PHY.\nDo not \"fix\" this mapping without removing the strap."
-		(at 132.08 45.72 0)
+	(text "Rev C: J1 = HanRun HR911130A (same hole pattern as rev B jack + 4 LED pins).\nP1  = common centre tap of all four PHY-side windings -> one 100n (C4) to GND.\nP10 = internal 4x75R + 1nF/2kV Bob-Smith termination -> CHASSIS.\nLEDs driven straight from the PHY (active high): green = link, yellow = activity."
+		(at 132.08 124.46 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "9cb7a89f-0b4e-4b6d-8d2b-a13988f13917")
+		(uuid "bfaf2fc9-dae0-4a39-9f3a-e8fe0bf4e386")
 	)
 	(label "CHASSIS"
 		(at 137.16 93.98 0)
@@ -2142,94 +2142,6 @@
 			(justify left bottom)
 		)
 		(uuid "9b30432b-ab90-4670-8238-64c47cd4ceba")
-	)
-	(hierarchical_label "MDI3_PHY_RJ45_N"
-		(shape bidirectional)
-		(at 133.35 63.5 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "f9964ebd-c497-4bcc-bb14-b2867d4071b5")
-	)
-	(hierarchical_label "MDI3_PHY_RJ45_P"
-		(shape bidirectional)
-		(at 133.35 66.04 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "9b9e03b0-dd78-47f5-af2b-823bf5806286")
-	)
-	(hierarchical_label "MDI2_PHY_RJ45_N"
-		(shape bidirectional)
-		(at 133.35 71.12 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "cf7f20d7-5a52-4ad7-a699-fdd27ad975b6")
-	)
-	(hierarchical_label "MDI2_PHY_RJ45_P"
-		(shape bidirectional)
-		(at 133.35 73.66 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "eb9469d5-40ed-481a-a1ff-413bcc0e5263")
-	)
-	(hierarchical_label "MDI1_PHY_RJ45_N"
-		(shape bidirectional)
-		(at 133.35 78.74 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "39dd7f52-488b-49a2-846b-4410eca632e1")
-	)
-	(hierarchical_label "MDI1_PHY_RJ45_P"
-		(shape bidirectional)
-		(at 133.35 81.28 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "af7f43ac-1d31-4d6c-a34b-8e494ef25cb1")
-	)
-	(hierarchical_label "MDI0_PHY_RJ45_N"
-		(shape bidirectional)
-		(at 133.35 86.36 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "56c37a5b-816e-4bc6-8ad5-baa3c5f60b1a")
-	)
-	(hierarchical_label "MDI0_PHY_RJ45_P"
-		(shape bidirectional)
-		(at 133.35 88.9 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "5914f0a6-1ab4-4328-a77e-6f3fed241f44")
 	)
 	(hierarchical_label "LED_LINK_PHY_to_RJ45"
 		(shape input)
@@ -2253,10 +2165,98 @@
 		)
 		(uuid "4f562030-2ab6-4959-a7ae-0f88a92543b9")
 	)
-  (text "Rev C: J1 = HanRun HR911130A (same hole pattern as rev B jack + 4 LED pins).\nP1  = common centre tap of all four PHY-side windings -> one 100n (C4) to GND.\nP10 = internal 4x75R + 1nF/2kV Bob-Smith termination -> CHASSIS.\nLEDs driven straight from the PHY (active high): green = link, yellow = activity."
-    (at 132.08 124.46 0)
+	(hierarchical_label "MDI0_PHY_RJ45_P"
+		(shape bidirectional)
+		(at 133.35 63.5 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c7e68df4-7986-4034-893e-48aed1009fa3")
+	)
+	(hierarchical_label "MDI0_PHY_RJ45_N"
+		(shape bidirectional)
+		(at 133.35 66.04 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "caf8cd8d-84be-4de1-be1e-8e2e903a1f49")
+	)
+	(hierarchical_label "MDI1_PHY_RJ45_P"
+		(shape bidirectional)
+		(at 133.35 71.12 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "2bc5c542-d048-4d75-bc19-ea53f49f31d0")
+	)
+	(hierarchical_label "MDI1_PHY_RJ45_N"
+		(shape bidirectional)
+		(at 133.35 73.66 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "8d5f71f6-f68b-4457-9712-396dabfcca82")
+	)
+	(hierarchical_label "MDI2_PHY_RJ45_P"
+		(shape bidirectional)
+		(at 133.35 78.74 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "b0a397b2-3a52-4ae0-ae4d-844d30d7edb0")
+	)
+	(hierarchical_label "MDI2_PHY_RJ45_N"
+		(shape bidirectional)
+		(at 133.35 81.28 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "74653452-5306-4ed4-a495-d88ba527e073")
+	)
+	(hierarchical_label "MDI3_PHY_RJ45_P"
+		(shape bidirectional)
+		(at 133.35 86.36 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "76c1ebad-6594-4309-9606-d98a4344c7f3")
+	)
+	(hierarchical_label "MDI3_PHY_RJ45_N"
+		(shape bidirectional)
+		(at 133.35 88.9 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "64af3342-15c6-475a-b2fc-dc82bfa224f7")
+	)
+  (text "J1 is mounted on F.Cu with the PHY (the PocketBeagle headers are on B.Cu).\nMDI pairs are wired straight: MDI0..3 = MD0..3, P to +, N to -.\nDP83867 RJ45 mirror mode is off (LED_0 strap open, PHY sheet).\nThe jack nests MD1 (pins 4/7) around MD2 (pins 5/6)."
+    (at 132.08 45.72 0)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid "bfaf2fc9-dae0-4a39-9f3a-e8fe0bf4e386")
+    (uuid "0e97edf8-e90f-4bfc-b49a-d28fb339f05f")
   )
 	(symbol
 		(lib_id "power:GND")
@@ -2976,15 +2976,6 @@
 				)
 			)
 		)
-		(instances
-			(project "pocketbeagle2_ethernet_cap"
-				(path "/82320ebb-b624-4fc9-8d5a-3bc164182d09/1a5f5f50-6711-4dc3-8e4f-1634784841ca/6786a9e9-fc1f-412e-8bde-ca5bbe700e5d"
-					(reference "C4")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "Dielectric" "X7R"
 			(at 143.51 58.42 0)
 			(hide yes)
@@ -3056,7 +3047,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "pocketbeagle2_ethernet_cap"
+				(path "/82320ebb-b624-4fc9-8d5a-3bc164182d09/1a5f5f50-6711-4dc3-8e4f-1634784841ca/6786a9e9-fc1f-412e-8bde-ca5bbe700e5d"
+					(reference "C4")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "power:GND")
 		(at 137.16 58.42 0)
