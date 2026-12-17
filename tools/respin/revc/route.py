@@ -85,13 +85,11 @@ def bisect(fn, lo, hi, target, tol=1e-4):
 # ---------------------------------------------------------------- MDI pairs
 WM, HP = 0.13, 0.165          # 0.13 mm tracks, 0.2 mm gap
 VOID_Y = 93.64                # no plane south of this line under the jack (zones.py)
-MD1_VIA = ((195.16, 92.75), (195.96, 92.75))
 
 
 def mdi():
-    """PHY pins 1-11 face the jack. Pairs 0, 2, 3 stay on F.Cu; pair 1 (jack pins 4 / 7 straddle pair 2) takes one
-    via per leg and crosses under pair 2 on B.Cu. The leg that ends on the near pin row hooks back into its pin,
-    hook depth solved so that P and N are the same length."""
+    """PHY pins 1-11 face the jack. All four pairs stay on F.Cu without vias. Jack pins 4 / 7 straddle pair 2, so the N
+    leg of pair 1 goes round pin 6. Hook depths are solved so that P and N are the same length."""
     PY = C('U2', 1)[1]
     c = 0.25
 
@@ -133,34 +131,29 @@ def mdi():
     P, N = legs2(ys)
     seg(netp, F, P, WM); seg(netn, F, N, WM)
     out[2] = ys
-    # pair 1: F.Cu between C1 and C7, via pair south of their ground vias, B.Cu through the gap between pins 5 and 7
+    # pair 1: all on F.Cu, down together between pins 3 and 5. N goes round the south of pin 6 up to pin 7, P round the
+    # west of pin 4 with a hairpin below it, its depth solved so that P and N are the same length
     netp, netn = NET('U2', 4), NET('U2', 5)
-    vp, vn = MD1_VIA
-    xc = 195.56
-    P = neck(4, xc - HP) + [(xc - HP, 92.3), (vp[0], 92.3 + (xc - HP - vp[0])), vp]
-    N = neck(5, xc + HP) + [(xc + HP, 92.3), (vn[0], 92.3 + (vn[0] - xc - HP)), vn]
-    seg(netp, F, P, WM); seg(netn, F, N, WM)
-    via(netp, *vp); via(netn, *vn)
-    bc = [(196.1, 93.035), (196.6, 93.035), (197.197, 93.632), (197.197, 95.95)]
     (xp, yp), (xn, yn) = C('J1', 4), C('J1', 7)
+    xc, xch = 195.56, 194.657
+    ctr = [(xc, PY + 0.66), (xc, 92.3), (xch, 92.3 + xc - xch), (xch, 95.96)]
+    N = neck(5, xc + HP) + offset(ctr, +HP)[1:]
+    x, y = N[-1]
+    xw, ys = 196.132, 98.765
+    N += [(xw, y + xw - x), (xw, ys - 0.623863), (xw + 0.623863, ys), (xn - (ys - 97.936137), ys), (xn, 97.936137), (xn, yn)]
+    c1 = 0.15
 
-    def legs1(xe):
-        Pb = [vp, (vp[0] + 0.57, 93.32), (vn[0] + 0.22, 93.32), (vn[0] + 0.34, 93.2)] + offset(bc, -HP)[1:]
-        Nb = [vn, (vn[0] + 0.12, 92.87)] + offset(bc, +HP)
-        x, y = Pb[-1]
-        Pb += [(x, 96.18), (x - 0.25, 96.43), (xp + 1.27, 96.43), (xp, yp)]
-        x, y = Nb[-1]
-        # N wraps round the east side of pin 7: makes up for the longer P run to pin 4
-        Nb += [(x, 96.1), (x + 0.33, 96.43), (xe - 0.4, 96.43), (xe, 96.03), (xe, yn + 0.39), (xe - 0.39, yn), (xn, yn)]
-        return Pb, Nb
-    f0 = length(P) - length(N)
-    xe = bisect(lambda v: f0 + length(legs1(v)[0]) - length(legs1(v)[1]), 199.0, 199.6, 0.0)
-    Pb, Nb = legs1(xe)
-    seg(netp, B, Pb, WM); seg(netn, B, Nb, WM)
+    def legP(xe):
+        P = neck(4, xc - HP) + offset(ctr, -HP)[1:]
+        x, y = P[-1]
+        return P + [(193.2, y + x - 193.2), (193.2, 99.12 - c1), (193.2 + c1, 99.12), (xe - c1, 99.12), (xe, 99.12 - c1),
+                    (xe, 98.72 + c1), (xe - c1, 98.72), (xp + c1, 98.72), (xp, 98.72 - c1), (xp, yp)]
+    xe = bisect(lambda v: length(legP(v)) - length(N), 195.2, 196.4, 0.0)
+    seg(netp, F, legP(xe), WM); seg(netn, F, N, WM)
     for k, pp, pn in ((0, 1, 2), (1, 4, 5), (2, 7, 8), (3, 10, 11)):
         a, b = LEN[NET('U2', pp)], LEN[NET('U2', pn)]
         print(f"MDI{k}: P {a:.3f}  N {b:.3f}  skew {a - b:+.4f}")
-    print('  hook depths', {k: round(v, 3) for k, v in out.items()}, ' pair 1 wrap x', round(xe, 3))
+    print('  hook depths', {k: round(v, 3) for k, v in out.items()}, ' pair 1 hairpin x', round(xe, 3))
 
 
 # ---------------------------------------------------------------- PHY pin escapes (F.Cu)
@@ -601,7 +594,7 @@ def trunks():
     # 2V5: pins 3 and 9 joined on the back, south of the 1V1 ring via
     a, b = RING[3], RING[9]
     seg(n2, B, [a, (a[0], 88.65), (a[0] + 0.3, 88.95), (b[0] - 0.3, 88.95), (b[0], 88.65), b], W)
-    # ground vias of the capacitors between the pairs; two of them flank the pair 1 via pair
+    # ground vias of the capacitors between the pairs
     for r in ('C1', 'C7', 'C5'):
         g = C(r, 2)
         seg('GND', F, [g, (g[0], 92.05)], W); via('GND', g[0], 92.05)
