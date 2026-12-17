@@ -1,12 +1,13 @@
-# PocketBeagle 2 Ethernet Cap
+# PocketBeagle 2 TSN Ethernet cape
 
-Ethernet cap for the PocketBeagle 2, exposing the TSN features of the AM62x through a
+TSN Ethernet cape for the PocketBeagle 2, exposing the TSN features of the AM62x through a
 DP83867 gigabit PHY (RGMII), with full IO pass-through headers for stacking additional modules.
 
 ## Getting started
 
 ```sh
-git clone <this repo>
+git clone https://github.com/kebag-logic/pocketbeagle2_tsn_eth_cape.git
+cd pocketbeagle2_tsn_eth_cape
 git submodule update --init     # pulls kebag_logic_kicad_library
 ```
 
@@ -34,7 +35,7 @@ is distributed via `power:GND` symbols; every other inter-sheet net crosses thro
 The root is a block diagram: `io` sources the RGMII/MDIO/reset/interrupt signals and
 `VDD_3V3`, `network` consumes them, and the `ldo_*` sheets feed `VDD_2V5`/`VDD_1V1`.
 Inside `io`, the PocketBeagle IOs fan out to the stacking headers as sheet-local nets;
-only the 17 cap-used signals leave the sheet as ports.
+only the 17 signals the cape uses leave the sheet as ports.
 
 ## Documentation
 
@@ -56,7 +57,7 @@ only the 17 cap-used signals leave the sheet as ports.
 
 ## Board state
 
-**Rev C** (branch `revc-respin`, not ordered yet) is a cost-down respin: target below $15 per unit at
+**Rev C** (not ordered yet) is a cost-down respin: target below $15 per unit at
 10 units, against about $32 for rev B. DP83867CRRGZR (QFN-48), HanRun HR911130A magjack whose two LEDs
 are driven by the PHY, 25 MHz crystal, JLCPCB basic passives. **Schematic and PCB are done** (ERC clean; the only
 DRC error is VOUT, left open on purpose). All SMD parts, the RJ45 and the test pads are on the front; the headers are on the
