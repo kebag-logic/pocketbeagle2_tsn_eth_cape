@@ -5,13 +5,13 @@
       "Application": "Pcbnew",
       "Version": "10.0.9"
     },
-    "CreationDate": "2026-12-17T16:15:21+01:00"
+    "CreationDate": "2026-12-17T16:53:52+01:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
       "Name": "pocketbeagle2_ethernet_cap",
       "GUID": "706f636b-6574-4626-9561-676c65325f65",
-      "Revision": "rev?"
+      "Revision": "REV.C"
     },
     "Size": {
       "X": 35.3424,
