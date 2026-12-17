@@ -59,8 +59,10 @@ only the 17 cap-used signals leave the sheet as ports.
 **Rev C** (branch `revc-respin`, not ordered yet) is a cost-down respin: target below $15 per unit at
 10 units, against about $32 for rev B. DP83867CRRGZR (QFN-48), HanRun HR911130A magjack whose two LEDs
 are driven by the PHY, 25 MHz crystal, JLCPCB basic passives. **Schematic and PCB are done** (ERC clean; the only
-DRC error is VOUT, left open on purpose); the manufacturing files are in [build/](build/README.md). Details and the
-points awaiting review: [documentation/revc_respin.md](documentation/revc_respin.md).
+DRC error is VOUT, left open on purpose). All SMD parts, the RJ45 and the test pads are on the front; the headers are on the
+back, so the PocketBeagle 2 plugs in from behind. The four MDI pairs are 15.57 mm each, on the front, without vias; the RGMII
+groups are matched including the PocketBeagle 2 side. Details and the points awaiting review:
+[documentation/revc_respin.md](documentation/revc_respin.md).
 
 **Rev B** (branch `revb-respin`) is manufactured and assembled by JLCPCB. All SMD parts are on the
 top side; the RJ45 magjack J1 (TE 5-2301994-7, pin 1 left unsoldered) is hand-soldered on the bottom
@@ -83,6 +85,27 @@ Bring-up status (2026-10-07):
 A Linux image for the PocketBeagle 2 with this cape is built from the
 [ti-sitara-am65x-bsp](https://github.com/kebag-logic/ti-sitara-am65x-bsp). The device tree needs the PHY at `reg = <0>` and
 `phy-mode = "rgmii-rxid"` (start with a 1.75 ns RX delay); see section 2.4 of the handover.
+
+### Manufacturing files
+
+One folder per revision, see [build/README.md](build/README.md):
+
+| Revision | Folder | State |
+|---|---|---|
+| Rev B | [build/rev.B/](build/rev.B/README.md) | ordered and built, files unchanged since the order |
+| Rev C | [build/rev.C/](build/rev.C/README.md) | ready for review, not ordered |
+
+`python tools/make_build.py` rebuilds the rev C folder, `python tools/make_pictures.py revC <date>` its pictures.
+
+### Rev C pictures
+
+3D views (the jack is a simplified model) and routing, front copper left, back copper right, both seen from the front:
+
+![Rev C 3D angled](res/images/pocketbeagle2_revC_20261217_front_angled_PCB.png)
+![Rev C 3D side](res/images/pocketbeagle2_revC_20261217_side_PCB.png)
+![Rev C 3D front](res/images/pocketbeagle2_revC_20261217_front_PCB.png)
+![Rev C 3D back, PocketBeagle 2](res/images/pocketbeagle2_revC_20261217_back_PCB.png)
+![Rev C routing](res/images/pocketbeagle2_revC_20261217_route_PCB.png)
 
 ### Rev B pictures
 
