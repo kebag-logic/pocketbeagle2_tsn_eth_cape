@@ -47,16 +47,17 @@ The options to select, step by step: [main README](../../README.md#ordering-rev-
 ## Assembly (JLCPCB)
 
 - **Every SMD part, the RJ45 and the test pads are on the front.** The back has only the headers J2/J3.
-- J2/J3 (HC-PZ254-11.5L-2x18PZ, C41376109) are in the BOM and CPL as through-hole parts **on the back**. Economic assembly
-  is single-sided, so set both to "do not place" and solder them by hand. JLC fits them only with Standard assembly.
+- J1 (HanRun HR911130A, C54408) is in the BOM and CPL: JLC solders it on the front. Their part page allows it in Economic assembly.
+  If you have to solder it yourself, do it **before** the headers (J3 ends up about 1.2 mm from the shield pin) and don't scrape the
+  solder mask at pins 11–13, a track passes there.
 - **Not in the JLC BOM/CPL** (all are in `bom_full.csv`):
   - U1: the PocketBeagle 2 plugs onto J2/J3 from behind.
-  - J1: HanRun HR911130A (C54408), through-hole, fitted on the front and soldered by hand from the back. Solder it **before** the
-    headers: J3 ends up about 1.2 mm from the shield pin. Don't scrape the solder mask at pins 11–13, a track passes there.
+  - J2/J3: HC-PZ254-11.5L-2x18PZ (C41376109), through-hole, soldered by hand **on the back**. Having JLC fit them makes the order
+    double-sided, which needs Standard assembly.
   - TP1, TP5–TP8: test pads only.
 - Check LCSC stock again before ordering, above all U2 DP83867CRRGZR (C544766).
-- **Check rotations in JLC's placement preview.** U2 (VQFN-48), X1 and the back-side headers J2/J3 are new on rev C and
-  their rotation in the CPL is not confirmed. U3/U4 use the correction that worked on rev B.
+- **Check rotations in JLC's placement preview.** U2 (VQFN-48), X1 and J1 are new on rev C and their rotation in
+  the CPL is not confirmed (J1's is derived from LCSC's footprint: plug opening over the board edge). U3/U4 use the correction that worked on rev B.
 
 ## Silkscreen
 

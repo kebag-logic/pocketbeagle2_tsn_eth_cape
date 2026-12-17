@@ -17,7 +17,8 @@ REV = "rev.C"              # folder of the revision on this branch; the folders 
 OUT = os.environ.get("BUILD_OUT", os.path.join(PRJ, "build", REV))
 FAB, ASM, DOC = (os.path.join(OUT, d) for d in ("fabrication", "assembly", "docs"))
 KL = ["-D", f"KL_LIB={PRJ}/kebag_logic_kicad_library"]
-NOT_ASSEMBLED = {"U1", "J1"}   # PB2 module plugs onto J2/J3; J1 magjack: hand-solder (cheaper)
+NOT_ASSEMBLED = {"U1", "J2", "J3"}   # PB2 module plugs onto J2/J3; the headers sit on the back: hand-solder, or the order
+                                     # becomes double-sided (Standard assembly). J1 is on the front, JLC fits it
 # JLCPCB rotation corrections per footprint (their part model orientation differs from the KiCad footprint),
 # degrees CCW, checked against the JLC placement preview (pin-1 dot / cathode bar vs the board's pin-1 marks)
 ROT_FIX = [
@@ -25,7 +26,8 @@ ROT_FIX = [
     (r"^HTQFP-", 270),                  # U2 DP83867: JLC pin 1 one corner clockwise of KiCad's
     (r"^SOT-23", 180),                  # Q1-Q3 (SOT-23), U3/U4 (SOT-23-5)
     (r"^ECS-2520MV", 270),              # Y1 oscillator (rev B)
-    # rev C, not checked yet in the JLC preview: VQFN-48 (U2), VXM7 (X1), and J2/J3 now on the back
+    (r"^HanRun_HR911130A", 180),       # J1: LCSC's footprint has the plug opening up, ours has it down
+    # rev C, not checked yet in the JLC preview: VQFN-48 (U2), VXM7 (X1), J1
 ]
 
 

@@ -135,8 +135,8 @@ PCB remark to paste:
 | PCBA quantity | 10 |
 | Tooling holes | Added by JLCPCB |
 | Confirm parts placement | **Yes** |
-| J2, J3 in the parts list | **Do not place**, solder them by hand on the back |
-| J1 (RJ45, HanRun HR911130A, C54408) | not in the files: buy it separately, solder it by hand on the front |
+| J1 (RJ45 jack, C54408) | in the files, JLCPCB solders it on the front |
+| J2, J3 (headers, C41376109) | not in the files: buy them separately and solder them by hand on the back |
 
 - **Why not let JLC solder the headers?** They are on the back, which makes the order double-sided. That needs Standard assembly: about
   $5.60 more per board, plus a panel, because Standard takes nothing smaller than 70 × 70 mm.
@@ -146,7 +146,9 @@ PCB remark to paste:
 **3. Before paying**
 
 - In the placement preview, check pin 1 of **U2** and the rotation of **X1** (new on rev C), then U3 and U4.
-- Check that U2 (DP83867CRRGZR, C544766) is in stock for all 10 boards.
+- In the same preview, check that **J1** has its plug opening over the board edge, away from U2. It sticks out 4.6 mm past the edge;
+  if JLCPCB objects, set it to "do not place" and solder it by hand, before the headers.
+- Check that U2 (DP83867CRRGZR, C544766) and J1 (HR911130A, C54408) are in stock for all 10 boards.
 - In the production file, check that the board outline, the holes and the 0.13 mm pairs between U2 and J1 are still there.
 
 ### Rev C pictures
