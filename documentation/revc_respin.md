@@ -108,19 +108,23 @@ engineering choices made while drawing; **please confirm or correct each one.**
 1. **"All components on the same side."** Settled by you on 2026-12-17: everything on
    the front, headers on the back (decision 20). The stack is physically the rev B one
    (PocketBeagle on one face, jack on the other), only the SMD parts changed face.
-2. **Temperature range.** DP83867CR and HR911130A are both 0–70 °C parts. Rev B used the
+2. **Temperature range.** Settled: 0–70 °C is enough (your answer, 2026-12-17). Rev B used the
    industrial PHY (−40–85 °C).
-3. **Centre tap** (decision 10): acceptable, or do you want a jack with separate taps?
+3. **Centre tap** (decision 10). Accepted by you on 2026-12-17. TI's rule is strict (datasheet figure 9-2, note A: the
+   taps "must be isolated from one another"), and TI's forum answers don't support joined taps with the DP83867. Rev B's
+   jack (TE 5-2301994-7) joins them too, on its pin 1, and rev B has been used and extensively tested. Difference: the TE
+   jack has 4 × 0.1 µF inside, rev C has one (C4). Test gigabit on the first board, also over a long cable.
 4. **TLV733 on VDDA2P5.** Its supply-noise rejection is lower than the TPS7A20's. The
    1.1 V rail already uses the same family on rev B, and that board links at 1 Gb/s.
 5. **Library conventions.** The new symbols are standalone (not derived from the
    template with `extends`) and carry only Reference, Value and Datasheet; the crystal
    uses the prefix `X`. Details in [library_additions.md](library_additions.md).
 6. **Enclosure.** The HR911130A has only a simplified 3D model (own work, from the drawing), and its body is not
-   the rev B jack's. The enclosure in `mechanical/` must be checked again.
+   the rev B jack's. The enclosure in `mechanical/` was made for rev B and does not fit rev C: its light pipes start at
+   D1 and D2, which are gone, and the jack sits 1.5 mm further in, where it meets the rib in the base.
 7. **Title blocks** still say "REV.A" / "V0.1" on some sheets (already wrong on rev B).
-8. Rev B was never validated under Linux (RGMII data path, delays). Rev C keeps the same
-   RGMII circuit, so a rev B test before ordering rev C would remove that risk.
+8. **Rev B test.** Settled: rev B has been used and extensively tested (your answer, 2026-12-17). Rev C keeps the same
+   RGMII circuit.
 
 ## 5. Checks run on the schematic
 
@@ -137,8 +141,11 @@ engineering choices made while drawing; **please confirm or correct each one.**
 | Netlist: crystal, LEDs, chassis, centre tap, straps | as described in section 3 |
 | New footprints and symbols load in `kicad-cli` | yes |
 
-Not checked: the HR911130A footprint against a physical part (drawn from the datasheet
-drawing and compared with KiCad's `RJ45_Hanrun_HR911105A_Horizontal`).
+Jack footprint, checked on 2026-12-17 against HanRun's drawing, by me and independently by Codex (gpt-6.3-astra) and Fable.
+Result: it fits. All 18 holes in the fab drill file have the drawing's position and diameter (error 0.000 mm); LCSC's own footprint
+agrees within 0.104 mm. Orientation, pin numbers, pair polarity and LED polarity are correct. The body clears the nearest pad
+(C4) by 0.69 mm, and the face overhangs the board edge by 4.58 mm. Only a physical part can still show the real pin and peg
+sizes: in its bottom view, HanRun draws pin 10 0.40 mm and pins 12/13 0.27 mm away from its own hole pattern.
 
 ## 6. Layout
 
@@ -203,5 +210,5 @@ near the PHY, and the separate 1 µF capacitors of PHY pins 3 and 9 are 13 to 17
 1. Your review of sections 3, 4 and 6.
 2. Before ordering: the JLC points in [build/rev.C/README.md](../build/rev.C/README.md) (rotations, headers on the back, stock,
    impedance control).
-3. The jack footprint against a physical HR911130A, and the enclosure against the new jack.
+3. Optional: try a physical HR911130A on a 1:1 print. The enclosure needs a rev C version.
 4. Rev D (later): audio codec with microphone and stereo output.

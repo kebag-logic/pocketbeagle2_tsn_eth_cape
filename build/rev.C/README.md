@@ -51,7 +51,8 @@ The options to select, step by step: [main README](../../README.md#ordering-rev-
   is single-sided, so set both to "do not place" and solder them by hand. JLC fits them only with Standard assembly.
 - **Not in the JLC BOM/CPL** (all are in `bom_full.csv`):
   - U1: the PocketBeagle 2 plugs onto J2/J3 from behind.
-  - J1: HanRun HR911130A (C54408), through-hole, hand-soldered on the front.
+  - J1: HanRun HR911130A (C54408), through-hole, fitted on the front and soldered by hand from the back. Solder it **before** the
+    headers: J3 ends up about 1.2 mm from the shield pin. Don't scrape the solder mask at pins 11–13, a track passes there.
   - TP1, TP5–TP8: test pads only.
 - Check LCSC stock again before ordering, above all U2 DP83867CRRGZR (C544766).
 - **Check rotations in JLC's placement preview.** U2 (VQFN-48), X1 and the back-side headers J2/J3 are new on rev C and

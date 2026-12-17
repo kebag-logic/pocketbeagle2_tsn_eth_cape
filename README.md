@@ -78,7 +78,7 @@ Bring-up status (2026-10-07):
 | PocketBeagle 2 on USB-C, no SD card: rails | OK |
 | Ethernet link LED on cable plug/unplug (PHY out of reset, auto-negotiation) | OK |
 | Link speed on the switch side: 1000 Mb/s (all 4 pairs and mirror mode work) | OK |
-| Linux: PHY detected over MDIO, 1000/Full, iperf3, RGMII delay tuning | to do (needs SD card) |
+| In use, extensively tested (reported 2026-12-17) | OK |
 
 ### Software
 
