@@ -151,10 +151,10 @@ Lengths in mm: cape copper + PocketBeagle module (mils table in
 
 | MDI pair | Length | P/N difference | Vias per wire |
 |---|---|---|---|
-| 0 | 9.23 | 0.00 | 0 |
+| 0 | 15.57 | 0.00 | 0 |
 | 1 | 15.57 | 0.00 | 0 |
-| 2 | 8.51 | 0.00 | 0 |
-| 3 | 9.05 | 0.00 | 0 |
+| 2 | 15.57 | 0.00 | 0 |
+| 3 | 15.57 | 0.00 | 0 |
 
 Layout decisions to review:
 
@@ -164,7 +164,7 @@ Layout decisions to review:
 | 24 | Chassis copper under the jack body only, on all four layers, with a tab to C36 (west) and R29 (south-east corner) | TI: shell separate from ground, bridged by 1 MΩ and a capacitor |
 | 25 | RGMII vias: RX none, TD0–TD3 and TX_CLK one each, TX_CTRL two | you asked for none. TD1–TD3 go to the west header and must cross the RX lines |
 | 26 | MDI pair 1 stays on the front without vias: N goes round jack pin 6 to pin 7, P gets the same extra length below pin 4 | your instruction. The HR911130A wraps pins 4/7 around 5/6, so one wire has to go round. About 9 mm of each wire runs uncoupled, against about 5 mm with vias |
-| 27 | The four MDI pairs are not equalised: 8.5 to 15.6 mm, 7.1 mm (about 42 ps) apart | you asked to try. Lengthening pairs 0, 2 and 3 only reduces it to 6.3 mm, because pair 2 has no room, and adds bends to three clean pairs. The PHY aligns the pairs itself (datasheet 7.3.2.1) |
+| 27 | Pairs 0, 2 and 3 meander to the length of pair 1, all four 15.57 mm | your instruction. Both reviewers would leave them unmatched: the PHY aligns the pairs itself (datasheet 7.3.2.1) and 42 ps is far below what it corrects. Cost: pairs 0.45 mm apart instead of 0.73, about 3 dB more crosstalk (estimated -53 dB; the jack guarantees -24 dB). Commit 961bdf4 holds the unmatched version |
 | 28 | Every PHY supply pin has a 100 nF at the pin | TI layout guide |
 
 Cannot be met with these parts, or only in part:
@@ -175,6 +175,11 @@ Cannot be met with these parts, or only in part:
 - 50 Ω and 100 Ω are formula values; they were not checked against the fab's stack-up. No EMI test or simulation was run.
 
 `/io/VOUT` (J2.24 to J3.13) is not joined on the cape, as on rev B. It is the only DRC error.
+
+A second reviewer (Codex, gpt-6.3-astra, 2026-12-17) also found no must-fix fault. Its points were checked by Fable and
+measured again. Fixed: chassis to ground (0.494 mm) is back to 0.50 mm, and the drill file lists every hole once. Open: the 1 µF
+of PHY pins 3 and 9 (suggestion: fit C1 and C5 as 1 µF instead of 100 nF, same package; needs your approval), and the jack's common
+centre tap (decision 10), which only a gigabit test on hardware can settle.
 
 An independent review of the saved board (Fable, 2026-12-17) found no must-fix fault. Applied from it: 0.25 mm thermal gap on the inner
 ground planes, so that the header pins no longer break the plane under five RGMII lanes; the 3V3 via beside RX_CTRL
