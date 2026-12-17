@@ -56,10 +56,10 @@ only the 17 cap-used signals leave the sheet as ports.
 
 ## Board state
 
-**Rev C** (branch `revc-respin`, in progress) is a cost-down respin: target below $15 per unit at
+**Rev C** (branch `revc-respin`, not ordered yet) is a cost-down respin: target below $15 per unit at
 10 units, against about $32 for rev B. DP83867CRRGZR (QFN-48), HanRun HR911130A magjack whose two LEDs
-are driven by the PHY, 25 MHz crystal, JLCPCB basic passives. **The schematic is done (ERC clean); the
-PCB on this branch is still the rev B layout and does not match the schematic yet.** Details and the
+are driven by the PHY, 25 MHz crystal, JLCPCB basic passives. **Schematic and PCB are done** (ERC clean; the only
+DRC error is VOUT, left open on purpose); the manufacturing files are in [build/](build/README.md). Details and the
 points awaiting review: [documentation/revc_respin.md](documentation/revc_respin.md).
 
 **Rev B** (branch `revb-respin`) is manufactured and assembled by JLCPCB. All SMD parts are on the

@@ -3,9 +3,8 @@
 Branch `revc-respin`, started 2026-12-17. Goal set by the user: **the finished cap must
 cost less than $15 per unit at 10 units.** Rev B costs about $32.
 
-State: **schematic done and verified; PCB re-layout in progress** (rev B copper removed,
-jack, headers and PHY placed, nothing routed). Everything in section 3 is a decision that
-needs your review.
+State: **schematic done and verified; PCB placed, routed and poured** (section 6). The decisions
+in sections 3 and 6 need your review.
 
 On 2026-12-17 you changed the arrangement: **every part, including the RJ45, sits on the
 front (F.Cu), with the jack at the south edge; the two 2 x 18 headers are on the back
@@ -136,12 +135,56 @@ engineering choices made while drawing; **please confirm or correct each one.**
 Not checked: the HR911130A footprint against a physical part (drawn from the datasheet
 drawing and compared with KiCad's `RJ45_Hanrun_HR911105A_Horizontal`).
 
-## 6. Remaining work
+## 6. Layout
 
-1. Your review of sections 3 and 4.
-2. PCB: place the remaining parts on the front and route. Rules kept from rev B: 45°
-   corners, In1 and In2 both GND, GND pours last, RGMII length-matched including the
-   PocketBeagle side. One MDI pair (MDI1, jack pins 4 and 7) straddles another at the
-   jack and needs one via pair. This needs KiCad running with the IPC API enabled.
-3. DRC, then regenerate `build/` with `tools/make_build.py`.
+PHY directly above the jack with its MDI pins facing it, all parts on the front, RX on F.Cu, TX on B.Cu, In1 and
+In2 both ground. The scripts are in `tools/respin/revc/`: `place.py` (positions), `route.py` (routes and length
+solver), `kpush.py` and `kzones.py` (write to the board through Konnect).
+
+Lengths in mm: cape copper + PocketBeagle module (mils table in
+[handover_revb_respin.md](handover_revb_respin.md), confirmed by you on 2026-12-17) + 1.6 per via + 1.02 per resistor.
+
+| Group | Lines | Total | Clock |
+|---|---|---|---|
+| RX | RD0–RD3, RX_CTRL | 86.28 | RX_CLK 100.37 (+14.09, as on rev B) |
+| TX | TD0–TD3, TX_CTRL | 113.19 | TX_CLK 113.19 |
+
+| MDI pair | Length | P/N difference | Vias per wire |
+|---|---|---|---|
+| 0 | 9.23 | 0.00 | 0 |
+| 1 | 11.49 | 0.00 | 1 |
+| 2 | 8.51 | 0.00 | 0 |
+| 3 | 9.05 | 0.00 | 0 |
+
+Layout decisions to review:
+
+| # | Decision | Basis |
+|---|---|---|
+| 23 | No copper plane on any layer under the jack's signal pins; ground ends 1.52 mm before the first pin row | your instruction, same distance as rev B |
+| 24 | Chassis copper under the jack body only, on all four layers, with a tab to C36 (west) and R29 (south-east corner) | TI: shell separate from ground, bridged by 1 MΩ and a capacitor |
+| 25 | RGMII vias: RX none, TD0–TD3 and TX_CLK one each, TX_CTRL two | you asked for none. TD1–TD3 go to the west header and must cross the RX lines |
+| 26 | MDI pair 1 keeps one via per wire, with ground vias beside them | the HR911130A wraps pins 4/7 around 5/6. Without vias one wire needs a 6.6 mm detour on its own. The back-side part has In2 as its ground; under the jack it runs 1.4 mm below pair 2 with no plane between |
+| 27 | Every PHY supply pin has a 100 nF at the pin | TI layout guide |
+
+Cannot be met with these parts, or only in part:
+
+- TI's recommended RGMII length (under 2 in): the PocketBeagle alone uses up to 74 mm. The 6 in limit is met.
+- TI's 5 × track-width spacing: met only where there is room, not between the header pads or at the PHY pins.
+- One common centre tap in the jack (decision 10), and LEDs inside the jack, which TI advises against for EMI.
+- 50 Ω and 100 Ω are formula values; they were not checked against the fab's stack-up. No EMI test or simulation was run.
+
+`/io/VOUT` (J2.24 to J3.13) is not joined on the cape, as on rev B. It is the only DRC error.
+
+An independent review of the saved board (Fable, 2026-12-17) found no must-fix fault. Applied from it: 0.25 mm thermal gap on the inner
+ground planes, so that the header pins no longer break the plane under five RGMII lanes; the 3V3 via beside RX_CTRL
+moved away; second ground via for C36 and for C6/C10/C20/C21; chassis to ground now at least 0.50 mm on all four layers
+(1 mm moat on rev B, 0.5 mm guideline). Accepted as they are: seven supply vias sit 0.25 to 0.45 mm from RGMII lanes (target 0.45 mm), RX_CLK passes 0.63 mm from the crystal pad, lanes are 0.35 mm apart for up to 8 mm
+near the PHY, and the 1 µF capacitors of PHY pins 3 and 9 are 13 to 17 mm away (their 100 nF are at the pins).
+
+## 7. Remaining work
+
+1. Your review of sections 3, 4 and 6.
+2. Before ordering: the JLC points in [build/README.md](../build/README.md) (rotations, headers on the back, stock,
+   impedance control).
+3. The jack footprint against a physical HR911130A, and the enclosure against the new jack.
 4. Rev D (later): audio codec with microphone and stereo output.
