@@ -1,8 +1,8 @@
-"""Build every manufacturing output into build/ from the committed schematic and board.
+"""Build every manufacturing output into build/<revision>/ from the committed schematic and board.
 
-  build/fabrication  Gerbers + Excellon drill (and the zip to upload to JLCPCB), IPC-D-356 netlist
-  build/assembly     JLCPCB BOM (LCSC #), CPL (pick & place), full BOM with all distributors, assembly drawing
-  build/docs         schematic PDF, 3D STEP of the assembled cape, DRC report
+  fabrication  Gerbers + Excellon drill (and the zip to upload to JLCPCB), IPC-D-356 netlist
+  assembly     JLCPCB BOM (LCSC #), CPL (pick & place), full BOM with all distributors, assembly drawing
+  docs         schematic PDF, 3D STEP of the assembled cape, DRC report
 
 Needs kicad-cli (KiCad 10); the assembly drawing also needs shapely and rsvg-convert.
 Usage: python tools/make_build.py [--no-step]"""
@@ -13,7 +13,8 @@ NAME = "pocketbeagle2_ethernet_cap"
 PCB = os.path.join(PRJ, f"{NAME}.kicad_pcb")
 SCH = os.path.join(PRJ, f"{NAME}.kicad_sch")
 PRO = os.path.join(PRJ, f"{NAME}.kicad_pro")
-OUT = os.environ.get("BUILD_OUT", os.path.join(PRJ, "build"))
+REV = "rev.C"              # folder of the revision on this branch; the folders of older revisions are never rewritten
+OUT = os.environ.get("BUILD_OUT", os.path.join(PRJ, "build", REV))
 FAB, ASM, DOC = (os.path.join(OUT, d) for d in ("fabrication", "assembly", "docs"))
 KL = ["-D", f"KL_LIB={PRJ}/kebag_logic_kicad_library"]
 NOT_ASSEMBLED = {"U1", "J1"}   # PB2 module plugs onto J2/J3; J1 magjack: hand-solder (cheaper)

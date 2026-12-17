@@ -1,8 +1,8 @@
 ** Drc report for pocketbeagle2_ethernet_cap.kicad_pcb **
-** Created on 2026-12-17T15:22:15 **
+** Created on 2026-12-17T15:29:50 **
 ** Report includes: Errors, Warnings, Exclusions **
 
-** Found 86 DRC violations **
+** Found 79 DRC violations **
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
     @(190.8470 mm, 93.2500 mm): Polygon of J1 on F.Silkscreen
@@ -11,33 +11,12 @@
     Local override; warning
     @(190.7100 mm, 66.4500 mm): Polygon of U4 on F.Silkscreen
     @(191.3700 mm, 66.9000 mm): Pad 1 [/VDD_2V5] of C40 on F.Cu
-[lib_footprint_mismatch]: Footprint 'R_0402' does not match copy in library 'KL_Footprints'
-    Local override; warning
-    @(191.4500 mm, 87.5500 mm): Footprint R27
-[lib_footprint_mismatch]: Footprint 'R_0402' does not match copy in library 'KL_Footprints'
-    Local override; warning
-    @(191.4500 mm, 82.8000 mm): Footprint R13
-[lib_footprint_mismatch]: Footprint 'C_0402' does not match copy in library 'KL_Footprints'
-    Local override; warning
-    @(203.7500 mm, 91.5500 mm): Footprint C18
-[lib_footprint_mismatch]: Footprint 'C_0402' does not match copy in library 'KL_Footprints'
-    Local override; warning
-    @(203.0000 mm, 85.1000 mm): Footprint C14
 [lib_footprint_mismatch]: Footprint 'VQFN-48_7x7mm_P0.5mm' does not match copy in library 'KL_Footprints'
     Local override; warning
     @(196.5600 mm, 85.8000 mm): Footprint U2
-[lib_footprint_mismatch]: Footprint 'HanRun_HR911130A' does not match copy in library 'KL_Footprints'
-    Local override; warning
-    @(196.5620 mm, 104.0500 mm): Footprint J1
-[lib_footprint_mismatch]: Footprint 'R_0402' does not match copy in library 'KL_Footprints'
-    Local override; warning
-    @(191.4500 mm, 88.5000 mm): Footprint R23
 [lib_footprint_mismatch]: Footprint 'VXM7' does not match copy in library 'KL_Footprints'
     Local override; warning
     @(203.2000 mm, 88.5500 mm): Footprint X1
-[lib_footprint_mismatch]: Footprint 'C_0402' does not match copy in library 'KL_Footprints'
-    Local override; warning
-    @(191.0800 mm, 92.2000 mm): Footprint C4
 [lib_footprint_mismatch]: Footprint 'BeagleBoard_PocketBeagle' does not match copy in library 'KL_Footprints'
     Local override; warning
     @(210.5300 mm, 61.1200 mm): Footprint U1
@@ -341,7 +320,7 @@
 ** Found 1 unconnected pads **
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(185.1300 mm, 76.3600 mm): PTH pad 49 [/io/VOUT] of U1
+    @(185.1300 mm, 76.3600 mm): PTH pad 13 [/io/VOUT] of J3
     @(207.9900 mm, 89.0600 mm): PTH pad 24 [/io/VOUT] of J2
 
 ** Found 72 Footprint errors **

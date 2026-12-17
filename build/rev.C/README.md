@@ -10,7 +10,7 @@ python tools/make_build.py --no-step  # skip the 3D STEP export
 Regenerate after every design change. Don't edit these files by hand.
 
 ```
-build/
+build/rev.C/
 ├── fabrication/
 │   ├── pocketbeagle2_ethernet_cap_gerber.zip   ← upload this to JLCPCB (PCB order)
 │   ├── gerber/                                 Gerber X2 layers + Excellon PTH/NPTH drill + drill maps + job file
@@ -63,5 +63,5 @@ build/
 
 - 1 error: VOUT is not connected on the cape, because the PocketBeagle 2 joins U1.24/U1.49 internally.
 - 72 co-located holes: J2/J3 share the PocketBeagle 2 (U1) holes by design.
-- 72 symbol/footprint field mismatches, 10 library mismatches: text fields and library copies, no copper.
+- 72 symbol/footprint field mismatches, 3 library mismatches (U1, U2, X1): text fields and library copies, no copper.
 - 4 silkscreen notices: J1 legend past the board edge (the overhang) and clipped by solder mask.

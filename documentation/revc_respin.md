@@ -111,7 +111,7 @@ engineering choices made while drawing; **please confirm or correct each one.**
 5. **Library conventions.** The new symbols are standalone (not derived from the
    template with `extends`) and carry only Reference, Value and Datasheet; the crystal
    uses the prefix `X`. Details in [library_additions.md](library_additions.md).
-6. **Enclosure.** The HR911130A footprint has no 3D model yet, and its body is not
+6. **Enclosure.** The HR911130A has only a simplified 3D model (own work, from the drawing), and its body is not
    the rev B jack's. The enclosure in `mechanical/` must be checked again.
 7. **Title blocks** still say "REV.A" / "V0.1" on some sheets (already wrong on rev B).
 8. Rev B was never validated under Linux (RGMII data path, delays). Rev C keeps the same
@@ -195,7 +195,7 @@ near the PHY, and the separate 1 µF capacitors of PHY pins 3 and 9 are 13 to 17
 ## 7. Remaining work
 
 1. Your review of sections 3, 4 and 6.
-2. Before ordering: the JLC points in [build/README.md](../build/README.md) (rotations, headers on the back, stock,
+2. Before ordering: the JLC points in [build/rev.C/README.md](../build/rev.C/README.md) (rotations, headers on the back, stock,
    impedance control).
 3. The jack footprint against a physical HR911130A, and the enclosure against the new jack.
 4. Rev D (later): audio codec with microphone and stereo output.
