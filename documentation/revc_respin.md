@@ -123,7 +123,8 @@ engineering choices made while drawing; **please confirm or correct each one.**
 6. **Enclosure.** The HR911130A has only a simplified 3D model (own work, from the drawing), and its body is not
    the rev B jack's. The enclosure in `mechanical/` was made for rev B and does not fit rev C: its light pipes start at
    D1 and D2, which are gone, and the jack sits 1.5 mm further in, where it meets the rib in the base.
-7. **Title blocks** still say "REV.A" / "V0.1" on some sheets (already wrong on rev B).
+7. **Title blocks.** Settled: all 8 sheets say "REV.C" since 2026-12-17. Konnect has no tool for this, so the revision
+   lines were edited directly, with your permission; netlist and ERC are unchanged.
 8. **Rev B test.** Settled: rev B has been used and extensively tested (your answer, 2026-12-17). Rev C keeps the same
    RGMII circuit.
 
