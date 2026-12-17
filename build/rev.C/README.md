@@ -56,8 +56,8 @@ The options to select, step by step: [main README](../../README.md#ordering-rev-
     double-sided, which needs Standard assembly.
   - TP1, TP5–TP8: test pads only.
 - Check LCSC stock again before ordering, above all U2 DP83867CRRGZR (C544766).
-- **Check rotations in JLC's placement preview.** U2 (VQFN-48), X1 and J1 are new on rev C and their rotation in
-  the CPL is not confirmed (J1's is derived from LCSC's footprint: plug opening over the board edge). U3/U4 use the correction that worked on rev B.
+- **Check rotations in JLC's placement preview.** On 2026-12-17 the preview showed U2 a quarter turn off; the CPL now has it at 0°.
+  U2, X1, U3, U4 and J1 were then compared pin by pin with LCSC's own footprints and match.
 
 ## Silkscreen
 

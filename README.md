@@ -146,7 +146,8 @@ PCB remark to paste:
 
 **3. Before paying**
 
-- In the placement preview, check pin 1 of **U2** and the rotation of **X1** (new on rev C), then U3 and U4.
+- In the placement preview, pin 1 (the dot) of **U2** must be at the bottom left, next to C7. Then check X1, U3 and U4: the dot
+  belongs at the small triangle.
 - In the same preview, check that **J1** has its plug opening over the board edge, away from U2. It sticks out 4.6 mm past the edge;
   if JLCPCB objects, set it to "do not place" and solder it by hand, before the headers.
 - Check that U2 (DP83867CRRGZR, C544766) and J1 (HR911130A, C54408) are in stock for all 10 boards.

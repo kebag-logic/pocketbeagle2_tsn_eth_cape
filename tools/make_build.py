@@ -27,7 +27,8 @@ ROT_FIX = [
     (r"^SOT-23", 180),                  # Q1-Q3 (SOT-23), U3/U4 (SOT-23-5)
     (r"^ECS-2520MV", 270),              # Y1 oscillator (rev B)
     (r"^HanRun_HR911130A", 180),       # J1: LCSC's footprint has the plug opening up, ours has it down
-    # rev C, not checked yet in the JLC preview: VQFN-48 (U2), VXM7 (X1), J1
+    (r"^VQFN-48", 270),                 # U2 on rev C: JLC preview showed pin 1 one corner off (2026-12-17)
+    # U2, U3, U4, X1 and J1 compared pin by pin with LCSC's own footprints on 2026-12-17
 ]
 
 
