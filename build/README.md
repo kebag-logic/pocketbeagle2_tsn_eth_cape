@@ -1,9 +1,9 @@
-# Build outputs: PocketBeagle 2 Ethernet cape, rev B
+# Build outputs: PocketBeagle 2 Ethernet cape, rev C
 
 Everything needed to fabricate and assemble the board, generated from the committed schematic and PCB with:
 
 ```
-python tools/make_build.py            # needs kicad-cli (KiCad 10); drawing needs shapely + matplotlib
+python tools/make_build.py            # needs kicad-cli (KiCad 10); drawing needs shapely + rsvg-convert
 python tools/make_build.py --no-step  # skip the 3D STEP export
 ```
 
@@ -23,7 +23,7 @@ build/
 └── docs/
     ├── pocketbeagle2_ethernet_cap_schematic.pdf
     ├── pocketbeagle2_ethernet_cap_cape.step        3D of the assembled cape (without the PocketBeagle 2)
-    └── pocketbeagle2_ethernet_cap_drc.rpt          DRC report: 0 errors, warnings listed below
+    └── pocketbeagle2_ethernet_cap_drc.rpt          DRC report: 1 expected error (VOUT), warnings listed below
 ```
 
 ## PCB order (JLCPCB)
@@ -39,32 +39,29 @@ build/
   - Vias 0.45 mm with a 0.2 mm drill (0.125 mm ring).
   - Copper to edge ≥ 0.5 mm.
   - Legend text 1.0 mm high with a 0.15 mm stroke.
-- J1 (the magjack) overhangs the bottom board edge by design.
+- J1 (the magjack) overhangs the south board edge by about 5 mm, by design.
+- The drill file lists the 72 header holes twice (U1 and J2/J3 share them, same 1.0 mm size), as on rev B.
 
-## Assembly (JLCPCB, single-sided top)
+## Assembly (JLCPCB)
 
-- **Every SMD part is on the top side.**
-- The bottom has only J1 and the test pads TP1/2/4/6/8, which get no part.
-- J2/J3 (HC-PZ254-11.5L-2x18PZ, C41376109) are THT on the top. JLC fits them as through-hole assembly.
+- **Every SMD part, the RJ45 and the test pads are on the front.** The back has only the headers J2/J3.
+- J2/J3 (HC-PZ254-11.5L-2x18PZ, C41376109) are in the BOM and CPL as through-hole parts **on the back**. Check whether
+  JLC fits them there, and at what price. Otherwise remove both lines and solder them by hand.
 - **Not in the JLC BOM/CPL** (all are in `bom_full.csv`):
-  - U1: the PocketBeagle 2 plugs onto J2/J3.
-  - J1: magjack, THT on the bottom, hand-soldered. The schematic says Bel 1840888-1, which has no stock anywhere. Fit the drop-in **TE 5-2301994-7** instead (DigiKey). Leave pin 1 unsoldered. See handover 2.4.
-  - TP1–TP8: test pads only.
-- Every LCSC number was in stock when the files were generated. Low stock to watch:
-  - U2 DP83867IRPAPR (C477933)
-  - C36 (C2167834)
-  - U4 TPS7A2025PDBVR (C2869949)
-- **Check rotations in JLC's placement preview**, especially Q1–Q3 (SOT-23), U3/U4 (SOT-23-5), U2 (HTQFP-64) and the LEDs D1–D3. JLC's package origins can differ from KiCad's.
+  - U1: the PocketBeagle 2 plugs onto J2/J3 from behind.
+  - J1: HanRun HR911130A (C54408), through-hole, hand-soldered on the front.
+  - TP1, TP5–TP8: test pads only.
+- Check LCSC stock again before ordering, above all U2 DP83867CRRGZR (C544766).
+- **Check rotations in JLC's placement preview.** U2 (VQFN-48), X1 and the back-side headers J2/J3 are new on rev C and
+  their rotation in the CPL is not confirmed. U3/U4 use the correction that worked on rev B.
 
 ## Silkscreen
 
-- 64 of 81 references are printed at 1.0 mm (0.65 mm character width).
-- 17 densely packed 0402 parts have no room for a legible reference. Use the assembly drawing for those.
+- 21 references on densely packed parts are hidden for lack of room. Use the assembly drawing for those.
 
-## DRC warnings (expected)
+## DRC result (expected)
 
-- J2/J3 share the PocketBeagle 2 (U1) holes by design.
-- 4 library-mismatch notices.
-- U4 legend clipped at J1.1 (an unused pad).
-- J1 back-side legend past the edge (the overhang).
-- VOUT is not connected on the cape, because the PocketBeagle 2 joins U1.24/U1.49 internally.
+- 1 error: VOUT is not connected on the cape, because the PocketBeagle 2 joins U1.24/U1.49 internally.
+- 72 co-located holes: J2/J3 share the PocketBeagle 2 (U1) holes by design.
+- 72 symbol/footprint field mismatches, 10 library mismatches: text fields and library copies, no copper.
+- 4 silkscreen notices: J1 legend past the board edge (the overhang) and clipped by solder mask.
