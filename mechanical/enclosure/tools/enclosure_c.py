@@ -95,8 +95,9 @@ LUG_Y1 = -22.0                                                  # front stops: h
 # rear cap: a tongue on the floor, two countersunk M2.5 x 6 screws from below
 TONGUE = dict(x=11.0, depth=6.5, h=4.5)
 SCREWS = ((-7.0, Y_S - 3.25), (7.0, Y_S - 3.25))
-CLEAR_D, CSK_D, PILOT_DEPTH = 2.8, 5.0, 4.0
+CLEAR_D, CSK_D = 2.8, 5.0
 SURROUND_Y0 = 26.6                      # USB-C port surround depth (inner end)
+SURROUND_RIM = 1.5                      # its overlap with the cap's inner face
 USB_LEADIN = 0.9                        # 45 deg lead-in around the USB-C opening
 
 # PB2 user buttons: flexures in the top, as on rev B
@@ -350,22 +351,22 @@ def build_cap():
     g = P['tongue']
     c += box(-tg['x'], tg['x'], Y_S - tg['depth'], Y_S + 0.01, Z_IB + g, Z_IB + tg['h'])
     for x, y in SCREWS:
-        c -= cyl_z(P['pilot'] / 2, x, y, Z_IB + tg['h'] - PILOT_DEPTH, Z_IB + tg['h'] + 1)
+        c -= cyl_z(P['pilot'] / 2, x, y, Z_IB - 1, Z_IB + tg['h'] + 1)     # right through: the screw enters from below
     w, h = P['usb']
     slot = fillet(box(USB_C[0] - w / 2, USB_C[0] + w / 2, Y_S - 1, Y_R + 1, USB_C[1] - h / 2, USB_C[1] + h / 2)
                   .edges().filter_by(Axis.Y), h / 2 - 0.05)
     c -= slot
-    # port surround: set back at the receptacle face, with a hole that hugs the receptacle shell, so the opening shows
-    # the connector and not the board around it. Thick (to SURROUND_Y0) above the PB2 board, a thin web in front of
-    # the board edge. The plug overmold never goes past the receptacle face, so the full plug still fits.
+    # port surround: set back at the receptacle face, an arch that hugs the receptacle shell above the PB2 board. It is
+    # SURROUND_Y0..USB_MOUTH_Y thick and overlaps the cap's inner face by SURROUND_RIM at the sides. Nothing goes in
+    # front of the board edge: only 0.68 mm is free between it and a mated plug, less than JLC's 0.8 mm minimum.
     sw, sh = USB_SHELL[0] + 2 * P['jack'], USB_SHELL[1] + 2 * P['jack']
     stad = lambda ww, hh, y0, y1: fillet(box(USB_C[0] - ww / 2, USB_C[0] + ww / 2, y0, y1, USB_C[1] - hh / 2,
                                               USB_C[1] + hh / 2).edges().filter_by(Axis.Y), hh / 2 - 0.05)
-    web = stad(w + 0.2, h + 0.2, PB2_REAR_EDGE + 0.15, USB_MOUTH_Y)
-    thick = stad(w + 0.2, h + 0.2, SURROUND_Y0, USB_MOUTH_Y) & box(-20, 20, SURROUND_Y0 - 1, USB_MOUTH_Y + 1,
-                                                                  PB2_Z[1] + 0.25, Z_IT - 0.2)
-    keep = box(-20, 20, SURROUND_Y0 - 1, Y_S, -30, Z_IT - 0.2) + box(-20, 20, Y_S, Y_R + 1, -30, 30)  # inside: under the ceiling
-    c += ((web + thick) & keep) - stad(sw, sh, SURROUND_Y0 - 1, USB_MOUTH_Y + 1)
+    z_arch = PB2_Z[1] + P['slot'] + 0.15                    # clears the board even when it sits high in its slot
+    rim = stad(w + 2 * SURROUND_RIM, h + 2 * SURROUND_RIM, SURROUND_Y0, Y_S + 0.01) & \
+        box(-20, 20, SURROUND_Y0 - 1, Y_S + 1, z_arch, Z_IT - 0.2)
+    plug_in = stad(w + 0.2, h + 0.2, SURROUND_Y0, USB_MOUTH_Y) & box(-20, 20, SURROUND_Y0 - 1, Y_R, z_arch, Z_IT - 0.2)
+    c += (rim + plug_in) - stad(sw, sh, SURROUND_Y0 - 1, USB_MOUTH_Y + 1)
     # 45 deg lead-in: a tapered stadium cut (robust where an edge chamfer fails in OCCT)
     L = USB_LEADIN + 0.02
     face = Plane(origin=(USB_C[0], Y_R + 0.02, USB_C[1]), x_dir=(1, 0, 0), z_dir=(0, -1, 0)) * \
@@ -517,7 +518,7 @@ def main():
     export_step(compound(parts.values()), os.path.join(OUT, f'enclosure_c{sfx}.step'))
     # print orientation: sleeve standing on its front face (walls and guides vertical, no supports for FDM),
     # cap on its outer face
-    orient = {'sleeve': Rot(-90, 0, 0), 'cap': Rot(90, 0, 0)}
+    orient = {'sleeve': Rot(90, 0, 0), 'cap': Rot(-90, 0, 0)}
     for k, v in parts.items():
         p = orient[k] * v
         b = p.bounding_box()

@@ -14,14 +14,14 @@ Rev C turned the stack over: the PocketBeagle plugs in from behind, and the RJ45
 - **Sides:** two rows of 15 pill-shaped vent slots on each side, 1.3 mm wide with 1.6 mm webs. The cape and the PB2 each fill the width, so the box is three separate air layers. The top one has the grille. The slots open the other two:
   - the lower row (z -13.6…-7.2) is the layer under the cape, with the PHY and the regulators (the 0–70 °C parts);
   - the upper row (z 3.4…10.2) is the layer between the boards. The rib above the cape is only 2.5 mm tall, to leave room for it.
-- **Rear:** the USB-C opening in the cap. The receptacle is 1.5 mm (FDM) or 1.7 mm (SLS) inside the rear face, so standard cables fit. The opening has a 0.9 mm 45° lead-in. The box is 1 mm taller than the first draft, so 2.5 mm of cap remains above the opening. A port surround sits at the receptacle face with a hole that hugs the connector shell, so the opening shows only the connector, like a laptop port, and not the board around it. Above the PB2 board the surround is 1.7 mm thick. In front of the board edge it is a 0.53 mm web, which may come out rough in SLS. It is cosmetic only The microSD card is only reachable with the cap off.
+- **Rear:** the USB-C opening in the cap. The receptacle is 1.5 mm (FDM) or 1.7 mm (SLS) inside the rear face, so standard cables fit. The opening has a 0.9 mm 45° lead-in. The box is 1 mm taller than the first draft, so 2.5 mm of cap remains above the opening. A port surround 1.7 mm thick hugs the connector shell above and beside it. Nothing covers the PB2's board edge below the connector, so it shows in the opening: only 0.68 mm is free between it and a mated plug, and JLC prints nothing thinner than 0.8 mm. The microSD card is only reachable with the cap off.
 
 | | |
 |---|---|
 | Closed size | 39.0 × 62.0 × 37.1 mm (FDM fits), 39.3 × 62.1 × 37.1 (SLS) |
 | Colours | Two-tone: warm-white sleeve, **dark grey cap**. At JLC3DP the cap can be MJF PA12-HP in natural grey (a dark grey) or dyed black; the sleeve is white SLS 3301PA |
 | Material | sleeve 16.1 cm³ + cap 3.3 cm³ ≈ 19.5 g of PA12. At JLC3DP's MJF PA12 rate of $0.275/g (Aug 2025, they changed prices again in July 2026) that is about **$5.40/unit**; get a quote. FDM PETG: about $0.50 of filament |
-| Walls | 1.6 mm (2.0 at the front and the cap). This meets the SLS minimum of 1.5 and JLC's 1.0 |
+| Walls | 1.6 mm (2.0 at the front and the cap). This meets the SLS minimum of 1.5 and JLC's 1.2. `tools/wall_check.py` on the SLS files: cap at least 1.68 mm; sleeve 0.8 mm at the LED windows, and less only inside the 0.5 mm deep engraved lettering |
 | Hardware | 2 × M2.5 × 6 countersunk (DIN 965), self-tapping in PA12/PETG; 4 optional bumpons |
 
 **Fit check** (`tools/enclosure_c.py` against the rev C KiCad STEP, 1605 solids): 0 interferences. An insertion sweep moves the stack 2 to 64 mm out of the rear and finds 0 collisions.
@@ -37,7 +37,7 @@ Rev C turned the stack over: the PocketBeagle plugs in from behind, and the RJ45
 **Print**
 
 - **SLS/MJF:** any orientation.
-- **FDM:** stand the sleeve on its front face; then the walls and slots are vertical and need no supports. Print the cap flat on its outer face.
+- **FDM:** the raised dot (0.5 mm) is on the sleeve's front face, so it lifts that face off the bed: cut it off in the slicer (sink the part 0.5 mm) or use supports. Otherwise stand the sleeve on its front face; then the walls and slots are vertical and need no supports. Print the cap flat on its outer face.
 - `cad/revc/stl/` has the FDM/resin fits; `cad/revc/stl_sls/` has the SLS/MJF fits. Flexure buttons need PA12 or PETG, not brittle resin.
 
 Renders are in `renders/revc/`: `C_closed`, `C_back`, `C_side` (vents), `C_usb` (port surround), `C_exploded` (stack half slid out), `C_cut_y` (cross-section through the board slot and the vents).
