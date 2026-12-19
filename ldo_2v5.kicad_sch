@@ -7,6 +7,7 @@
 	(title_block
 		(title "LDO 2V5")
 		(date "2026-04-19")
+		(rev "REV.C")
 		(company "Kebag Logic: kebag-logic.com")
 		(comment 3 "This source describes Open Hardware and is licensed under the\nCERN-OHL-S v2.0.\nYou may redistribute and modify this documentation and make products\nusing it under the terms of the CERN-OHL-S v2.0 (https://cern.ch/ohl).")
 	)
@@ -1284,7 +1285,7 @@
 				)
 			)
 		)
-		(property "Value" "TPS7A2025PDBVR"
+		(property "Value" "TLV73325PDBVR"
 			(at 140.97 83.82 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1306,7 +1307,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/gpn/tps7a20"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlv733p.pdf"
 			(at 144.78 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -1330,7 +1331,7 @@
 				(justify left)
 			)
 		)
-		(property "VIN_MIN_V" "1.6"
+		(property "VIN_MIN_V" "1.4"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -1341,7 +1342,7 @@
 				)
 			)
 		)
-		(property "VIN_MAX_V" "6.5"
+		(property "VIN_MAX_V" "5.5"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -1385,7 +1386,7 @@
 				)
 			)
 		)
-		(property "MPN" "TPS7A2025PDBVR"
+		(property "MPN" "TLV73325PDBVR"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -1396,7 +1397,7 @@
 				)
 			)
 		)
-		(property "Mouser" "595-TPS7A2025PDBVR"
+		(property "Mouser" "595-TLV73325PDBVR"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -1407,7 +1408,7 @@
 				)
 			)
 		)
-		(property "Digikey" "296-TPS7A2025PDBVRCT-ND"
+		(property "Digikey" "TBD"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -1418,7 +1419,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2869949"
+		(property "LCSC" "C882825"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -1566,7 +1567,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R61C105KA12D"
+		(property "MPN" "CL05A105KA5NQNC"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -1577,7 +1578,7 @@
 				)
 			)
 		)
-		(property "Mouser" "81-GRM155R61C105KA12D"
+		(property "Mouser" "N/A"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -1588,7 +1589,7 @@
 				)
 			)
 		)
-		(property "Digikey" "490-10694-1-ND"
+		(property "Digikey" "N/A"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -1599,7 +1600,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C77006"
+		(property "LCSC" "C52923"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -2320,7 +2321,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R61C105KA12D"
+		(property "MPN" "CL05A105KA5NQNC"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -2331,7 +2332,7 @@
 				)
 			)
 		)
-		(property "Mouser" "81-GRM155R61C105KA12D"
+		(property "Mouser" "N/A"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -2342,7 +2343,7 @@
 				)
 			)
 		)
-		(property "Digikey" "490-10694-1-ND"
+		(property "Digikey" "N/A"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -2353,7 +2354,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C77006"
+		(property "LCSC" "C52923"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)

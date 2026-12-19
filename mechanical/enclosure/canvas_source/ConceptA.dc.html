@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Concept A: Modem</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#C2410C}a:hover{color:#9A3412}
+</style>
+</helmet>
+<div style="width: 1200px; height: 760px; box-sizing: border-box; padding: 44px 56px; background: #E9ECEE; font-family: 'IBM Plex Sans', system-ui, sans-serif; color: #1B1F24; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: {{accent}}">Concept A · 1990s</div>
+<h1 style="margin: 0; font-size: 44px; font-weight: 600; letter-spacing: -0.01em">Modem</h1>
+<p style="margin: 0; font-size: 17px; color: #4B535C">A beige desktop modem with a smoked LED bezel, vent slots and a “1000” nameplate.</p>
+</div>
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #4B535C; background: #FFFFFF; border-radius: 999px; padding: 8px 16px">≈ 42 × 66 × 38 mm</div>
+</div>
+<div style="display: flex; gap: 24px; flex-grow: 1; min-height: 0">
+<img src="/_blob/db032d28bc2482237745d421aee650e7" alt="Beige modem-style enclosure seen from the LED side: smoked bezel with three lit LEDs, USB-C slot above, vent slots and a 1000 nameplate on top" style="width: 776px; height: 534px; object-fit: cover; border-radius: 16px; display: block">
+<div style="flex-grow: 1; display: flex; flex-direction: column; gap: 14px; min-width: 0">
+<img src="/_blob/351f7bfb269f1c6184d3176c18acc264" alt="Same enclosure from the RJ45 side, with the jack low and centred" style="width: 100%; height: 194px; object-fit: cover; border-radius: 12px; display: block">
+<div style="background: #FFFFFF; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.45">
+<div style="font-weight: 600; font-size: 15px">Features</div>
+<div>The LED side is the front; the cable plugs in at the back, like a real modem.</div>
+<div>Smoked bezel with LNK / 1G / ACT light pipes over D1–D3.</div>
+<div>Vent slots over the PB2, a parting groove, red and blue pinstripes.</div>
+</div>
+<div style="background: #FFFFFF; border-radius: 12px; padding: 16px 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; font-size: 13px">
+<div style="color: #4B535C">Material</div><div>Beige PLA or PETG</div>
+<div style="color: #4B535C">Parts</div><div>Base, lid, bezel</div>
+<div style="color: #4B535C">Colour</div><div>Plate and stripes by filament swap</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#B3202A","options":["#B3202A","#1F3C78","#C2410C"]},"$preview":{"width":1200,"height":760}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#B3202A' };
+}
+}
+</script>
+</body>
+</html>

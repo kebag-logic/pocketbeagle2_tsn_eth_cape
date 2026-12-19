@@ -1137,6 +1137,10 @@
       {
         "netclass": "1V1",
         "pattern": "/VDD_1V1"
+      },
+      {
+        "netclass": "RGMII_TX",
+        "pattern": "Net-(U2-TX_CTRL)"
       }
     ]
   },

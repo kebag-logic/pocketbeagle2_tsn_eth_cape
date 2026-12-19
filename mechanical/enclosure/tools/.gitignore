@@ -1,0 +1,6 @@
+board.glb
+board*.step
+cadenv/
+__pycache__/
+_asm/
+board_revc.glb

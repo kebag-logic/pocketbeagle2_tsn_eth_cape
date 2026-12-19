@@ -7,7 +7,7 @@
   (condition "A.Reference == 'U1' || B.Reference == 'U1'")
   (constraint courtyard_clearance (min -60mm)))
 
-# 0.45/0.2 mm vias and the DP83867 PAP0064 exposed-pad thermal vias (0.5/0.2 mm)
+# 0.45/0.2 mm vias and the DP83867 exposed-pad thermal vias (0.5/0.2 mm)
 # leave a 0.125-0.15 mm ring; JLCPCB 4-layer capability is 0.075 mm.
 (rule "via and thermal-via annular ring"
   (condition "A.Type == 'Via' || (A.Type == 'Pad' && A.Parent.Reference == 'U2')")

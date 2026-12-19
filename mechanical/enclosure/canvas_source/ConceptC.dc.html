@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Concept C: Woodgrain</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#C2410C}a:hover{color:#9A3412}
+</style>
+</helmet>
+<div style="width: 1200px; height: 760px; box-sizing: border-box; padding: 44px 56px; background: #EFE6D2; font-family: 'IBM Plex Sans', system-ui, sans-serif; color: #1B1F24; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: {{accent}}">Concept C · 1970s</div>
+<h1 style="margin: 0; font-size: 44px; font-weight: 600; letter-spacing: -0.01em">Woodgrain</h1>
+<p style="margin: 0; font-size: 17px; color: #4B535C">A games-console look: satin black ribs, a wood front and three sunset stripes.</p>
+</div>
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #4B535C; background: #FFFFFF; border-radius: 999px; padding: 8px 16px">≈ 43 × 67 × 39 mm</div>
+</div>
+<div style="display: flex; gap: 24px; flex-grow: 1; min-height: 0">
+<img src="/_blob/91051aca32ee23c7aed0ec31d476ee26" alt="Black ribbed enclosure with a wood-grain front and top panel, chrome trim, orange-amber-yellow stripes on the side and the RJ45 in the wood front" style="width: 776px; height: 534px; object-fit: cover; border-radius: 16px; display: block">
+<div style="flex-grow: 1; display: flex; flex-direction: column; gap: 14px; min-width: 0">
+<img src="/_blob/3cfe399aeb145310cdf3416509fbe43e" alt="Rear of the black enclosure with ribs on top, USB-C slot and three lit LEDs" style="width: 100%; height: 194px; object-fit: cover; border-radius: 12px; display: block">
+<div style="background: #FFFFFF; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.45">
+<div style="font-weight: 600; font-size: 15px">Features</div>
+<div>Wood front and top panel in wood-fill PLA, sanded and oiled.</div>
+<div>A ribbed black top behind a chrome trim strip.</div>
+<div>Orange, amber and yellow stripes on the side; LEDs and USB-C at the back.</div>
+</div>
+<div style="background: #FFFFFF; border-radius: 12px; padding: 16px 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; font-size: 13px">
+<div style="color: #4B535C">Material</div><div>Black PLA + wood PLA</div>
+<div style="color: #4B535C">Parts</div><div>Body, wood front, trim</div>
+<div style="color: #4B535C">Stripes</div><div>Multi-colour or inlay</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#C2410C","options":["#C2410C","#8A5A2B","#1B1F24"]},"$preview":{"width":1200,"height":760}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#C2410C' };
+}
+}
+</script>
+</body>
+</html>

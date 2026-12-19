@@ -183,7 +183,81 @@ API, accepting only exact MPN matches. Nothing here is derived from a naming sch
 - `KL_PHY:DP83867IRPAPR`: RBIAS (15) `unspecified` → `passive`, XI (19) `unspecified`
   → `input`.
 
+## Rev C additions (2026-12-17)
+
+Added for the cost-down respin, see [revc_respin.md](revc_respin.md). All of it was
+created with the Konnect library tools. **Please review before the submodule is pushed.**
+
+### Footprints (`KL_Footprints.pretty`)
+
+| Footprint | Used by | Source | Notes |
+|---|---|---|---|
+| `VQFN-48_7x7mm_P0.5mm` | U2 DP83867CRRGZR | pad geometry of KiCad official `VQFN-48-1EP_7x7mm_P0.5mm_EP4.1x4.1mm_ThermalVias` (CC-BY-SA-4.0 with exception, same basis as `SOT-23-5`) | 48 pads 0.875 × 0.25 mm, exposed pad "49" 4.1 × 4.1 mm, 16 thermal vias Ø0.5 / 0.2 mm drill, 9 paste apertures 1.1 mm. The bottom-side copper pad of the KiCad footprint is left out. 3D model copied from KiCad into `3dmodels/Package_DFN_QFN.3dshapes/`. The Value text on F.Fab is visible (other KL footprints hide it) |
+| `HanRun_HR911130A` | J1 | **drawn from the HanRun datasheet drawing** (LCSC C54408); no file content copied | pins 1–10 on a 1.27 mm stagger, drill 0.89 mm; LED pins 11–14 drill 1.02 mm; shield tabs S1/S2 drill 1.63 mm; two unplated pegs Ø3.25 mm, 11.43 mm apart. Pin 1 is the rectangular pad. Compared with KiCad `RJ45_Hanrun_HR911105A_Horizontal` (same LED and shield positions) and with `BEL_1840888-1` (same signal, peg and shield pattern). 3D model: own simplified one, `3dmodels/Connector_HanRun.3dshapes/HR911130A_simplified.step`. **Not checked against a physical part** |
+
+### Symbols
+
+| Symbol (lib) | MPN | LCSC | Datasheet | Notes |
+|---|---|---|---|---|
+| `KL_PHY`: `DP83867CRRGZR` | DP83867CRRGZR | C544766 | ti.com/lit/gpn/dp83867cr | 49 pins. Pins sit at the same positions as on `DP83867IRPAPR` for the same functions, so the rev B wiring stayed in place. XO is typed `output`, XI `input`, RBIAS `passive` |
+| `KL_Conn_Data`: `RJ45_HR911130A` | HR911130A | C54408 | lcsc.com/datasheet/C54408.pdf | 16 pins, all passive. Pin 1 = common centre tap, pin 10 = internal termination, 11/12 = green LED anode/cathode, 14/13 = yellow LED anode/cathode |
+| `KL_Crystal`: `Crystal_25M_10ppm_12pF_3.2x2.5` | X322525MOB4SI (YXC) | C9006 | library: yxc.hk (home page only); instance X1: lcsc.com/datasheet/C9006.pdf | pins 1 and 3 = crystal, 2 and 4 = case ground. Footprint `KL_Footprints:VXM7` (already in the library) |
+| `KL_R`: `R_470R_0.063W_1pct_0402` | 0402WGF4700TCE (UniOhm) | C25117 | — | |
+| `KL_C`: `C_15p_50V_5pct_C0G_0402` | 0402CG150J500NT (FH) | C1548 | — | |
+
+### Deviations from the library rules — to decide
+
+1. **Fields.** The Konnect `create_symbol` tool writes only Reference, Value and
+   Datasheet. The five new library symbols therefore have **no** `MPN`, `LCSC`,
+   `Footprint` or the other custom fields. These are set on the schematic instances
+   instead (U2, J1, X1, C14, C18, R23, R27). Placing one of these symbols in another
+   project gives a part without supplier data until the library is completed in the
+   KiCad symbol editor.
+2. **No `extends`.** The three passives and the crystal are standalone copies of the
+   template graphics, not derived symbols.
+3. **Crystal reference prefix** is `X` (X1). Rev B's oscillator was `Y1`.
+4. **Datasheet links** for J1 and X1 point to LCSC, not to the manufacturer (the
+   crystal library symbol has only the YXC home page). The 470R library symbol still
+   carries the Vishay datasheet link of the symbol it was modelled on.
+5. **Instance overrides for the basic parts.** The 10n, 1u, 10u capacitors and the
+   2K2, 2K49, 5K76, 11K, 1M resistors and C36 keep their existing library symbols
+   with their original MPNs, but the instances now carry the JLCPCB part below.
+   The alternative is one new library symbol per JLCPCB part.
+
+### Supplier table, rev C
+
+Checked on the JLCPCB parts listing on 2026-12-17. Digi-Key and Mouser fields are `N/A`
+on the JLCPCB-only parts and `TBD` where not looked up.
+
+| MPN | LCSC | JLCPCB class | Refs |
+|---|---|---|---|
+| DP83867CRRGZR (TI) | C544766 | extended | U2 |
+| HR911130A (HanRun) | C54408 | extended | J1 |
+| X322525MOB4SI (YXC) | C9006 | basic | X1 |
+| TLV73325PDBVR (TI) | C882825 | extended | U4 |
+| TLV73311PDBVR (TI) | C2865431 | extended | U3 (unchanged) |
+| CL05B104KB54PNC (Samsung) | C307331 | basic | C1–C7, C9, C10, C13, C34, C35 |
+| CL05A105KA5NQNC (Samsung) | C52923 | basic | C8, C11, C12, C16, C17, C20, C21, C23, C25, C30–C33, C37–C40 |
+| CL05A106MQ5NUNC (Samsung) | C15525 | basic | C15, C22, C26 |
+| CL05B103KB5NNNC (Samsung) | C15195 | basic | C19, C24, C27 |
+| 0402CG150J500NT (FH) | C1548 | basic | C14, C18 |
+| 1210B472K202NT (FH) | C32592 | extended | C36 |
+| 0402WGF220JTCE (UniOhm) | C25092 | basic | R8–R19 |
+| 0402WGF2201TCE (UniOhm) | C25879 | basic | R20, R21, R24 |
+| 0402WGF4700TCE (UniOhm) | C25117 | basic | R23, R27 |
+| 1206W4F1004T5E (UniOhm) | C17927 | basic | R29 |
+| 0402WGF1102TCE (UniOhm) | C25749 | extended | R22 |
+| 0402WGF2491TCE (UniOhm) | C25884 | extended | R7 |
+| 0402WGF5761TCE (UniOhm) | C25910 | extended | R30 |
+| HC-PZ254-11.5L-2x18PZ | C41376109 | extended | J2, J3 (unchanged) |
+
+The 10 µF capacitor is still a 6.3 V part on the 3V3 rail (same remark as above).
+
 ## Submodule state
 
 19 commits on `kebag_logic_kicad_library` main (local only, **not pushed**), identity
 `hackerman-kl`. The superproject records the new submodule SHA; push both after review.
+
+Rev C adds four commits on the submodule branch `pocketbeagle-2`, also local only:
+`bd79b8e` VQFN-48 footprint and model, `7f00373` DP83867CRRGZR symbol, `dd00b65`
+HR911130A footprint and symbol, `3b2f065` crystal, 15p and 470R symbols.

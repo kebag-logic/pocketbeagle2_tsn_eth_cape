@@ -7,6 +7,7 @@
 	(title_block
 		(title "RJ45 Connector Port 0")
 		(date "2026-04-19")
+		(rev "REV.C")
 		(company "Kebag Logic: kebag-logic.com")
 		(comment 3 "This source describes Open Hardware and is licensed under the\nCERN-OHL-S v2.0.\nYou may redistribute and modify this documentation and make products\nusing it under the terms of the CERN-OHL-S v2.0 (https://cern.ch/ohl).")
 	)
@@ -1280,15 +1281,631 @@
 				)
 			)
 		)
+		(symbol "KL_Conn_Data:RJ45_HR911130A"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 22.8600 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "RJ45_HR911130A"
+				(at 0 -27.9400 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.lcsc.com/datasheet/C54408.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "RJ45_HR911130A_0_1"
+				(rectangle
+					(start -10.16 20.32)
+					(end 5.08 -25.4)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin passive line
+					(at -15.24 17.78 0)
+					(length 5.08)
+					(name "CT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -15.24 12.7 0)
+					(length 5.08)
+					(name "MD0+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -15.24 10.16 0)
+					(length 5.08)
+					(name "MD0-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -15.24 5.08 0)
+					(length 5.08)
+					(name "MD1+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -15.24 2.54 0)
+					(length 5.08)
+					(name "MD1-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -15.24 -2.54 0)
+					(length 5.08)
+					(name "MD2+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -15.24 -5.08 0)
+					(length 5.08)
+					(name "MD2-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -15.24 -10.16 0)
+					(length 5.08)
+					(name "MD3+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -15.24 -12.7 0)
+					(length 5.08)
+					(name "MD3-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -15.24 -17.78 0)
+					(length 5.08)
+					(name "SHIELD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "S1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -15.24 -20.32 0)
+					(length 5.08)
+					(name "SHIELD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "S2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -15.24 -22.86 0)
+					(length 5.08)
+					(name "TERM"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 17.78 180)
+					(length 5.08)
+					(name "G_A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 15.24 180)
+					(length 5.08)
+					(name "G_K"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 10.16 180)
+					(length 5.08)
+					(name "Y_A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 7.62 180)
+					(length 5.08)
+					(name "Y_K"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "KL_C:C_100n_35V_10pct_X7R_0402"
+			(property "Reference" "C"
+				(at 0.635 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "100n"
+				(at 0.635 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "KL_Footprints:C_0402"
+				(at 0.9652 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://product.tdk.com/system/files/dam/doc/product/capacitor/ceramic/mlcc/catalog/mlcc_automotive_general_en.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Unpolarized capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Voltage_in_V" "35"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Tolerance_in_pct" "10"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Dielectric" "X7R"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Package_in_inch" "0402"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "MPN" "CGA2B3X7R1V104K050BB"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Mouser" "810-CGA2B3X7R1V104K"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Digikey" "445-6901-1-ND"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "LCSC" "C2181802"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "cap capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "C_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(embedded_fonts no)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(symbol "C_100n_35V_10pct_X7R_0402_0_1"
+				(polyline
+					(pts
+						(xy -2.032 0.762)
+						(xy 2.032 0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.032 -0.762)
+						(xy 2.032 -0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "C_100n_35V_10pct_X7R_0402_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+		)
 	)
 	(junction
 		(at 140.97 93.98)
 		(diameter 0)
 		(uuid "6a18c80d-8742-4ac8-8394-4265df7e09d1")
 	)
-	(no_connect
-		(at 149.86 58.42)
-		(uuid "9be82974-44c7-487b-a34d-17bc2d5f546f")
+	(junction
+		(at 146.05 96.52)
+		(diameter 0)
+		(uuid "8ce3ffb4-d44d-44e5-98ec-9a57ffa75734")
+	)
+	(junction
+		(at 146.05 96.52)
+		(diameter 0)
+		(uuid "1b315ca6-5a7f-459e-91e5-49667c780ac9")
 	)
 	(wire
 		(pts
@@ -1391,28 +2008,6 @@
 	)
 	(wire
 		(pts
-			(xy 149.86 99.06)
-			(xy 144.78 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b1203a67-26de-45b8-902e-1ecab99d86ec")
-	)
-	(wire
-		(pts
-			(xy 144.78 99.06)
-			(xy 144.78 109.22)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bc5b4e46-8d96-4cbd-8d01-c1bf6be2451d")
-	)
-	(wire
-		(pts
 			(xy 149.86 73.66)
 			(xy 133.35 73.66)
 		)
@@ -1473,6 +2068,72 @@
 		)
 		(uuid "bd4cfce6-e65b-4f9a-8d15-d74bc160dcb8")
 	)
+	(wire
+		(pts
+			(xy 149.86 99.06)
+			(xy 146.05 99.06)
+		)
+		(uuid "6c947d6a-7e12-48b7-9d14-b4a34818fe4c")
+	)
+	(wire
+		(pts
+			(xy 146.05 99.06)
+			(xy 146.05 96.52)
+		)
+		(uuid "0f5323b9-e9ff-4b6c-abb9-e485fd526897")
+	)
+	(wire
+		(pts
+			(xy 147.32 58.42)
+			(xy 149.86 58.42)
+		)
+		(uuid "80a979ea-eb82-40a7-ae36-722cdc50a7cf")
+	)
+	(wire
+		(pts
+			(xy 139.7 58.42)
+			(xy 137.16 58.42)
+		)
+		(uuid "b925be8c-823a-4512-938d-19e3c92dc540")
+	)
+	(wire
+		(pts
+			(xy 175.26 58.42)
+			(xy 182.88 58.42)
+		)
+		(uuid "0af8d63f-8219-4e4e-9b16-39a9257a7a2d")
+	)
+	(wire
+		(pts
+			(xy 175.26 66.04)
+			(xy 182.88 66.04)
+		)
+		(uuid "5ce5638e-72cf-4fc5-9ac0-802d19b4dc6e")
+	)
+	(wire
+		(pts
+			(xy 175.26 60.96)
+			(xy 177.8 60.96)
+		)
+		(uuid "f49c4002-ee0c-4695-898e-88ac39a979ab")
+	)
+	(wire
+		(pts
+			(xy 175.26 68.58)
+			(xy 177.8 68.58)
+		)
+		(uuid "39081997-ec40-4f06-9acd-d98dfc72cb05")
+	)
+	(text "Rev C: J1 = HanRun HR911130A (same hole pattern as rev B jack + 4 LED pins).\nP1  = common centre tap of all four PHY-side windings -> one 100n (C4) to GND.\nP10 = internal 4x75R + 1nF/2kV Bob-Smith termination -> CHASSIS.\nLEDs driven straight from the PHY (active high): green = link, yellow = activity."
+		(at 132.08 124.46 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bfaf2fc9-dae0-4a39-9f3a-e8fe0bf4e386")
+	)
 	(label "CHASSIS"
 		(at 137.16 93.98 0)
 		(effects
@@ -1483,7 +2144,29 @@
 		)
 		(uuid "9b30432b-ab90-4670-8238-64c47cd4ceba")
 	)
-	(hierarchical_label "MDI3_PHY_RJ45_N"
+	(hierarchical_label "LED_LINK_PHY_to_RJ45"
+		(shape input)
+		(at 182.88 58.42 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f7cfa6ee-a062-47da-94ea-c48d32316b89")
+	)
+	(hierarchical_label "LED_ACT_PHY_to_RJ45"
+		(shape input)
+		(at 182.88 66.04 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "4f562030-2ab6-4959-a7ae-0f88a92543b9")
+	)
+	(hierarchical_label "MDI0_PHY_RJ45_P"
 		(shape bidirectional)
 		(at 133.35 63.5 180)
 		(effects
@@ -1492,9 +2175,9 @@
 			)
 			(justify right)
 		)
-		(uuid "f9964ebd-c497-4bcc-bb14-b2867d4071b5")
+		(uuid "c7e68df4-7986-4034-893e-48aed1009fa3")
 	)
-	(hierarchical_label "MDI3_PHY_RJ45_P"
+	(hierarchical_label "MDI0_PHY_RJ45_N"
 		(shape bidirectional)
 		(at 133.35 66.04 180)
 		(effects
@@ -1503,9 +2186,9 @@
 			)
 			(justify right)
 		)
-		(uuid "9b9e03b0-dd78-47f5-af2b-823bf5806286")
+		(uuid "caf8cd8d-84be-4de1-be1e-8e2e903a1f49")
 	)
-	(hierarchical_label "MDI2_PHY_RJ45_N"
+	(hierarchical_label "MDI1_PHY_RJ45_P"
 		(shape bidirectional)
 		(at 133.35 71.12 180)
 		(effects
@@ -1514,9 +2197,9 @@
 			)
 			(justify right)
 		)
-		(uuid "cf7f20d7-5a52-4ad7-a699-fdd27ad975b6")
+		(uuid "2bc5c542-d048-4d75-bc19-ea53f49f31d0")
 	)
-	(hierarchical_label "MDI2_PHY_RJ45_P"
+	(hierarchical_label "MDI1_PHY_RJ45_N"
 		(shape bidirectional)
 		(at 133.35 73.66 180)
 		(effects
@@ -1525,9 +2208,9 @@
 			)
 			(justify right)
 		)
-		(uuid "eb9469d5-40ed-481a-a1ff-413bcc0e5263")
+		(uuid "8d5f71f6-f68b-4457-9712-396dabfcca82")
 	)
-	(hierarchical_label "MDI1_PHY_RJ45_N"
+	(hierarchical_label "MDI2_PHY_RJ45_P"
 		(shape bidirectional)
 		(at 133.35 78.74 180)
 		(effects
@@ -1536,9 +2219,9 @@
 			)
 			(justify right)
 		)
-		(uuid "39dd7f52-488b-49a2-846b-4410eca632e1")
+		(uuid "b0a397b2-3a52-4ae0-ae4d-844d30d7edb0")
 	)
-	(hierarchical_label "MDI1_PHY_RJ45_P"
+	(hierarchical_label "MDI2_PHY_RJ45_N"
 		(shape bidirectional)
 		(at 133.35 81.28 180)
 		(effects
@@ -1547,9 +2230,9 @@
 			)
 			(justify right)
 		)
-		(uuid "af7f43ac-1d31-4d6c-a34b-8e494ef25cb1")
+		(uuid "74653452-5306-4ed4-a495-d88ba527e073")
 	)
-	(hierarchical_label "MDI0_PHY_RJ45_N"
+	(hierarchical_label "MDI3_PHY_RJ45_P"
 		(shape bidirectional)
 		(at 133.35 86.36 180)
 		(effects
@@ -1558,9 +2241,9 @@
 			)
 			(justify right)
 		)
-		(uuid "56c37a5b-816e-4bc6-8ad5-baa3c5f60b1a")
+		(uuid "76c1ebad-6594-4309-9606-d98a4344c7f3")
 	)
-	(hierarchical_label "MDI0_PHY_RJ45_P"
+	(hierarchical_label "MDI3_PHY_RJ45_N"
 		(shape bidirectional)
 		(at 133.35 88.9 180)
 		(effects
@@ -1569,12 +2252,12 @@
 			)
 			(justify right)
 		)
-		(uuid "5914f0a6-1ab4-4328-a77e-6f3fed241f44")
+		(uuid "64af3342-15c6-475a-b2fc-dc82bfa224f7")
 	)
-  (text "J1 is mounted on B.Cu (bottom), so its pin row is mirrored.\nMDI pairs are mapped A<->D, B<->C with P/N swapped ON PURPOSE:\nthe DP83867 RJ45 mirror mode (LED_0 strap mode 3, R31/R32 on the\nPHY sheet; datasheet 7.4.6.6) undoes it inside the PHY.\nDo not \"fix\" this mapping without removing the strap."
+  (text "J1 is mounted on F.Cu with the PHY (the PocketBeagle headers are on B.Cu).\nMDI pairs are wired straight: MDI0..3 = MD0..3, P to +, N to -.\nDP83867 RJ45 mirror mode is off (LED_0 strap open, PHY sheet).\nThe jack nests MD1 (pins 4/7) around MD2 (pins 5/6)."
     (at 132.08 45.72 0)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid "9cb7a89f-0b4e-4b6d-8d2b-a13988f13917")
+    (uuid "0e97edf8-e90f-4bfc-b49a-d28fb339f05f")
   )
 	(symbol
 		(lib_id "power:GND")
@@ -1829,7 +2512,7 @@
 				)
 			)
 		)
-		(property "MPN" "CRCW12061M00FKEA"
+		(property "MPN" "1206W4F1004T5E"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -1840,7 +2523,7 @@
 				)
 			)
 		)
-		(property "Mouser" ""
+		(property "Mouser" "N/A"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -1851,7 +2534,7 @@
 				)
 			)
 		)
-		(property "Digikey" ""
+		(property "Digikey" "N/A"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -1862,7 +2545,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C844869"
+		(property "LCSC" "C17927"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -1902,88 +2585,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 144.78 109.22 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "de1e68e9-aae9-4a70-8ff7-34ee32b5e3b1")
-		(property "Reference" "#PWR0932"
-			(at 148.59 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "GND"
-			(at 144.78 114.3 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 148.59 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Datasheet" ""
-			(at 148.59 107.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 148.59 110.49 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(body_style 1)
-		(in_pos_files yes)
-		(pin "1"
-			(uuid "4637a35b-6c64-4f1c-8c9c-d170ac1d792f")
-		)
-		(instances
-			(project "pocketbeagle2_ethernet_cap"
-				(path "/82320ebb-b624-4fc9-8d5a-3bc164182d09/1a5f5f50-6711-4dc3-8e4f-1634784841ca/6786a9e9-fc1f-412e-8bde-ca5bbe700e5d"
-					(reference "#PWR0932")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "KL_Conn_Data:RJ45_1840888-1")
+		(lib_id "KL_Conn_Data:RJ45_HR911130A")
 		(at 165.1 76.2 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -2002,7 +2604,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "RJ45_1840888-1"
+		(property "Value" "RJ45_HR911130A"
 			(at 170.688 77.216 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2013,7 +2615,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "KL_Footprints:BEL_1840888-1"
+		(property "Footprint" "KL_Footprints:HanRun_HR911130A"
 			(at 168.91 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -2025,7 +2627,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2312031643_TRP-Connector-1840888-1_C5876366.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C54408.pdf"
 			(at 168.91 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -2037,7 +2639,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "RJ45 jack with integrated 10/100/1000Base-T magnetics"
+		(property "Description" "RJ45 jack with integrated 10/100/1000Base-T magnetics and 2 LEDs"
 			(at 168.91 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -2049,7 +2651,7 @@
 				(justify left)
 			)
 		)
-		(property "PARTREV" "5"
+		(property "PARTREV" "A"
 			(at 168.91 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -2073,7 +2675,7 @@
 				(justify left)
 			)
 		)
-		(property "MAXIMUM_PACKAGE_HEIGHT" "15.85mm"
+		(property "MAXIMUM_PACKAGE_HEIGHT" "13.50mm"
 			(at 168.91 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -2085,7 +2687,7 @@
 				(justify left)
 			)
 		)
-		(property "MANUFACTURER" "BELFUSE"
+		(property "MANUFACTURER" "HanRun"
 			(at 168.91 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -2097,7 +2699,7 @@
 				(justify left)
 			)
 		)
-		(property "MPN" "1840888-1"
+		(property "MPN" "HR911130A"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -2108,7 +2710,7 @@
 				)
 			)
 		)
-		(property "Mouser" "TBD"
+		(property "Mouser" "N/A"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -2119,7 +2721,7 @@
 				)
 			)
 		)
-		(property "Digikey" "5923-1840888-1-ND"
+		(property "Digikey" "N/A"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -2130,7 +2732,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5876366"
+		(property "LCSC" "C54408"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -2250,7 +2852,7 @@
 				)
 			)
 		)
-		(property "Digikey" ""
+		(property "Digikey" "N/A"
 			(at 140.97 101.6 0)
 			(hide yes)
 			(effects
@@ -2259,7 +2861,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2167834"
+		(property "LCSC" "C32592"
 			(at 140.97 101.6 0)
 			(hide yes)
 			(effects
@@ -2268,7 +2870,7 @@
 				)
 			)
 		)
-		(property "MPN" "C1210C472KGRACTU"
+		(property "MPN" "1210B472K202NT"
 			(at 140.97 101.6 0)
 			(hide yes)
 			(effects
@@ -2277,7 +2879,7 @@
 				)
 			)
 		)
-		(property "Mouser" ""
+		(property "Mouser" "N/A"
 			(at 140.97 101.6 0)
 			(hide yes)
 			(effects
@@ -2317,6 +2919,323 @@
 			(project "pocketbeagle2_ethernet_cap"
 				(path "/82320ebb-b624-4fc9-8d5a-3bc164182d09/1a5f5f50-6711-4dc3-8e4f-1634784841ca/6786a9e9-fc1f-412e-8bde-ca5bbe700e5d"
 					(reference "C36")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "KL_C:C_100n_35V_10pct_X7R_0402")
+		(at 143.51 58.42 90)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8f300970-420d-41e4-ba70-b5d6d042b5fa")
+		(property "Reference" "C4"
+			(at 143.51 54.61 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100n"
+			(at 143.51 61.595 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "KL_Footprints:C_0402"
+			(at 143.51 58.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://product.tdk.com/system/files/dam/doc/product/capacitor/ceramic/mlcc/catalog/mlcc_automotive_general_en.pdf"
+			(at 143.51 58.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 143.51 58.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Dielectric" "X7R"
+			(at 143.51 58.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Digikey" "N/A"
+			(at 143.51 58.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C307331"
+			(at 143.51 58.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL05B104KB54PNC"
+			(at 143.51 58.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser" "N/A"
+			(at 143.51 58.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package_in_inch" "0402"
+			(at 143.51 58.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Tolerance_in_pct" "10"
+			(at 143.51 58.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage_in_V" "35"
+			(at 143.51 58.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "pocketbeagle2_ethernet_cap"
+				(path "/82320ebb-b624-4fc9-8d5a-3bc164182d09/1a5f5f50-6711-4dc3-8e4f-1634784841ca/6786a9e9-fc1f-412e-8bde-ca5bbe700e5d"
+					(reference "C4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 137.16 58.42 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1903ddfc-1378-4da7-a472-b8896db7eb92")
+		(property "Reference" "#PWR0932"
+			(at 137.16 64.77 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 137.16 62.23 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 137.16 58.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 137.16 58.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 137.16 58.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "pocketbeagle2_ethernet_cap"
+				(path "/82320ebb-b624-4fc9-8d5a-3bc164182d09/1a5f5f50-6711-4dc3-8e4f-1634784841ca/6786a9e9-fc1f-412e-8bde-ca5bbe700e5d"
+					(reference "#PWR0932")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 177.8 60.96 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c5b373e7-af08-43d5-a4de-72b25ac434c2")
+		(property "Reference" "#PWR0933"
+			(at 177.8 67.31 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 177.8 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 177.8 60.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 177.8 60.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 177.8 60.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "pocketbeagle2_ethernet_cap"
+				(path "/82320ebb-b624-4fc9-8d5a-3bc164182d09/1a5f5f50-6711-4dc3-8e4f-1634784841ca/6786a9e9-fc1f-412e-8bde-ca5bbe700e5d"
+					(reference "#PWR0933")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 177.8 68.58 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "88b06232-6918-4130-9065-ba351086027d")
+		(property "Reference" "#PWR0934"
+			(at 177.8 74.93 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 177.8 72.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 177.8 68.58 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 177.8 68.58 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 177.8 68.58 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "pocketbeagle2_ethernet_cap"
+				(path "/82320ebb-b624-4fc9-8d5a-3bc164182d09/1a5f5f50-6711-4dc3-8e4f-1634784841ca/6786a9e9-fc1f-412e-8bde-ca5bbe700e5d"
+					(reference "#PWR0934")
 					(unit 1)
 				)
 			)

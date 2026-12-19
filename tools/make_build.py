@@ -1,10 +1,10 @@
-"""Build every manufacturing output into build/ from the committed schematic and board.
+"""Build every manufacturing output into build/<revision>/ from the committed schematic and board.
 
-  build/fabrication  Gerbers + Excellon drill (and the zip to upload to JLCPCB), IPC-D-356 netlist
-  build/assembly     JLCPCB BOM (LCSC #), CPL (pick & place), full BOM with all distributors, assembly drawing
-  build/docs         schematic PDF, 3D STEP of the assembled cape, DRC report
+  fabrication  Gerbers + Excellon drill (and the zip to upload to JLCPCB), IPC-D-356 netlist
+  assembly     JLCPCB BOM (LCSC #), CPL (pick & place), full BOM with all distributors, assembly drawing
+  docs         schematic PDF, 3D STEP of the assembled cape, DRC report
 
-Needs kicad-cli (KiCad 10); the assembly drawing also needs Python with shapely + matplotlib.
+Needs kicad-cli (KiCad 10); the assembly drawing also needs shapely and rsvg-convert.
 Usage: python tools/make_build.py [--no-step]"""
 import csv, os, re, shutil, subprocess, sys, zipfile, collections
 
@@ -12,17 +12,23 @@ PRJ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NAME = "pocketbeagle2_ethernet_cap"
 PCB = os.path.join(PRJ, f"{NAME}.kicad_pcb")
 SCH = os.path.join(PRJ, f"{NAME}.kicad_sch")
-OUT = os.environ.get("BUILD_OUT", os.path.join(PRJ, "build"))
+PRO = os.path.join(PRJ, f"{NAME}.kicad_pro")
+REV = "rev.C"              # folder of the revision on this branch; the folders of older revisions are never rewritten
+OUT = os.environ.get("BUILD_OUT", os.path.join(PRJ, "build", REV))
 FAB, ASM, DOC = (os.path.join(OUT, d) for d in ("fabrication", "assembly", "docs"))
 KL = ["-D", f"KL_LIB={PRJ}/kebag_logic_kicad_library"]
-NOT_ASSEMBLED = {"U1", "J1"}   # PB2 module plugs onto J2/J3; J1 magjack is not stocked at LCSC: hand-solder
+NOT_ASSEMBLED = {"U1", "J2", "J3"}   # PB2 module plugs onto J2/J3; the headers sit on the back: hand-solder, or the order
+                                     # becomes double-sided (Standard assembly). J1 is on the front, JLC fits it
 # JLCPCB rotation corrections per footprint (their part model orientation differs from the KiCad footprint),
 # degrees CCW, checked against the JLC placement preview (pin-1 dot / cathode bar vs the board's pin-1 marks)
 ROT_FIX = [
     (r"^18x02_2\.54mm_Header", 90),     # HC-PZ254-11.5L-2x18PZ model drawn horizontal, headers run vertical
     (r"^HTQFP-", 270),                  # U2 DP83867: JLC pin 1 one corner clockwise of KiCad's
     (r"^SOT-23", 180),                  # Q1-Q3 (SOT-23), U3/U4 (SOT-23-5)
-    (r"^ECS-2520MV", 270),              # Y1 oscillator
+    (r"^ECS-2520MV", 270),              # Y1 oscillator (rev B)
+    (r"^HanRun_HR911130A", 180),       # J1: LCSC's footprint has the plug opening up, ours has it down
+    (r"^VQFN-48", 270),                 # U2 on rev C: JLC preview showed pin 1 one corner off (2026-12-17)
+    # U2, U3, U4, X1 and J1 compared pin by pin with LCSC's own footprints on 2026-12-17
 ]
 
 
@@ -42,11 +48,26 @@ def run(*a):
     return r.stdout
 
 
-def restore_pro():
-    """kicad-cli must not leave the project file modified"""
-    r = subprocess.run(["git", "-C", PRJ, "status", "--short", f"{NAME}.kicad_pro"], capture_output=True, text=True)
-    if r.stdout.strip():
-        subprocess.run(["git", "-C", PRJ, "checkout", "--", f"{NAME}.kicad_pro"])
+def restore_pro(before):
+    """kicad-cli must not leave the project file modified: put back what was there before the build"""
+    if open(PRO, "rb").read() != before:
+        open(PRO, "wb").write(before)
+
+
+def single_holes(path):
+    """U1 (the PocketBeagle) and the headers J2/J3 share their 72 holes, KiCad lists them twice: keep the first of each"""
+    tool, seen, out, n = None, set(), [], 0
+    for line in open(path):
+        if re.match(r"T\d+\s*$", line):
+            tool = line.strip()
+        elif re.match(r"X-?[\d.]+Y-?[\d.]+\s*$", line):
+            if (tool, line.strip()) in seen:
+                n += 1
+                continue
+            seen.add((tool, line.strip()))
+        out.append(line)
+    open(path, "w").writelines(out)
+    return n
 
 
 def fabrication():
@@ -56,6 +77,7 @@ def fabrication():
         "--no-netlist", *KL, "-o", g + "/", PCB)
     run("kicad-cli", "pcb", "export", "drill", "--format", "excellon", "--excellon-separate-th", "--generate-map",
         "--map-format", "gerberx2", "-u", "mm", "-o", g + "/", PCB)
+    print("drill: repeated holes removed:", single_holes(os.path.join(g, f"{NAME}-PTH.drl")))
     z = os.path.join(FAB, f"{NAME}_gerber.zip")
     with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as f:
         for n in sorted(os.listdir(g)):
@@ -160,12 +182,13 @@ def docs(step=True):
     if step:
         # the assembled cape without the PocketBeagle 2 module (U1) on top
         run("kicad-cli", "pcb", "export", "step", "--force", "--subst-models", *KL,
-            "--component-filter", "C*,R*,D*,Q*,U2,U3,U4,Y1,J*",
+            "--component-filter", "C*,R*,D*,Q*,U2,U3,U4,X1,J*",
             "-o", os.path.join(DOC, f"{NAME}_cape.step"), PCB)
     print("docs: schematic PDF, DRC report" + (", STEP" if step else ""))
 
 
 if __name__ == "__main__":
+    pro = open(PRO, "rb").read()
     for d in (FAB, ASM, DOC):
         os.makedirs(d, exist_ok=True)
     try:
@@ -174,4 +197,4 @@ if __name__ == "__main__":
         drawing()
         docs(step="--no-step" not in sys.argv)
     finally:
-        restore_pro()
+        restore_pro(pro)
