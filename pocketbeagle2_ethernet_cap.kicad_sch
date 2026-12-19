@@ -150,16 +150,6 @@
 	)
 	(wire
 		(pts
-			(xy 152.4 144.78) (xy 148.59 144.78)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0753b9ea-a3ee-43c9-994d-086f2beb500a")
-	)
-	(wire
-		(pts
 			(xy 152.4 90.17) (xy 148.59 90.17)
 		)
 		(stroke
@@ -240,16 +230,6 @@
 	)
 	(wire
 		(pts
-			(xy 152.4 97.79) (xy 148.59 97.79)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2f133f83-215b-4a2f-893e-125d4d38ec46")
-	)
-	(wire
-		(pts
 			(xy 78.74 97.79) (xy 82.55 97.79)
 		)
 		(stroke
@@ -300,16 +280,6 @@
 	)
 	(wire
 		(pts
-			(xy 152.4 140.97) (xy 148.59 140.97)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5fab1f76-ed8b-43d8-8730-203e4b7c561f")
-	)
-	(wire
-		(pts
 			(xy 152.4 86.36) (xy 148.59 86.36)
 		)
 		(stroke
@@ -347,16 +317,6 @@
 			(type default)
 		)
 		(uuid "8159ee12-d776-4c0e-b94a-8f0a3652e043")
-	)
-	(wire
-		(pts
-			(xy 152.4 128.27) (xy 148.59 128.27)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "847c3796-ed8e-486d-a770-7094c9a8a029")
 	)
 	(wire
 		(pts
@@ -417,16 +377,6 @@
 			(type default)
 		)
 		(uuid "a3a0288d-cef0-4414-8cc8-5a58fc987215")
-	)
-	(wire
-		(pts
-			(xy 152.4 124.46) (xy 148.59 124.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a6aeadfa-cf52-41f3-b275-ddf026fc8a66")
 	)
 	(wire
 		(pts
@@ -510,16 +460,6 @@
 	)
 	(wire
 		(pts
-			(xy 152.4 101.6) (xy 148.59 101.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e2b5e61a-7db4-4b20-a9a8-296f080a01e3")
-	)
-	(wire
-		(pts
 			(xy 78.74 78.74) (xy 82.55 78.74)
 		)
 		(stroke
@@ -537,16 +477,6 @@
 			(justify right bottom)
 		)
 		(uuid "0012fe2b-0c3c-499c-baaf-cafb487dc418")
-	)
-	(label "VDD_2V5"
-		(at 148.59 101.6 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "01cb53d5-68c2-4169-be66-9da461a97a2d")
 	)
 	(label "RGMII_TX_CTRL_CPU_to_PHY"
 		(at 148.59 55.88 180)
@@ -607,16 +537,6 @@
 			(justify left bottom)
 		)
 		(uuid "11439570-648a-4713-8741-0c7c2f5e6275")
-	)
-	(label "VDD_3V3"
-		(at 148.59 140.97 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "20031c87-2105-42f8-84b1-6de8ecefc13c")
 	)
 	(label "RGMII_RX_CLK_PHY_to_CPU"
 		(at 148.59 74.93 180)
@@ -748,16 +668,6 @@
 		)
 		(uuid "7005df22-aab4-4f04-a75f-71e6a065955b")
 	)
-	(label "VDD_1V1"
-		(at 148.59 128.27 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "84f4c732-9d4a-42a8-8104-d968b960bcee")
-	)
 	(label "RGMII_RD0_PHY_to_CPU"
 		(at 148.59 59.69 180)
 		(effects
@@ -787,16 +697,6 @@
 			(justify right bottom)
 		)
 		(uuid "96077176-4515-4234-bab1-87ac629f81e0")
-	)
-	(label "VDD_1V1"
-		(at 148.59 97.79 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "9d5ca046-d7f6-4e04-bdc8-5988f0816576")
 	)
 	(label "MDIO_DIO_CPU_PHY"
 		(at 148.59 86.36 180)
@@ -878,16 +778,6 @@
 		)
 		(uuid "db80f960-2224-44b2-8e9f-071e23dde00c")
 	)
-	(label "VDD_3V3"
-		(at 148.59 124.46 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "dd466297-f3a3-4b8e-8691-18985929a01c")
-	)
 	(label "RESET_N_CPU_to_PHY"
 		(at 82.55 90.17 0)
 		(effects
@@ -908,16 +798,6 @@
 		)
 		(uuid "e3ec650f-150b-4ca1-bb39-06bdd3c314fd")
 	)
-	(label "VDD_2V5"
-		(at 148.59 144.78 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "f06918ef-33d2-488f-babf-dbd44eafbbb5")
-	)
 	(label "VDD_3V3"
 		(at 148.59 105.41 180)
 		(effects
@@ -931,11 +811,11 @@
 	(sheet
 		(at 152.4 33.02)
 		(size 53.34 76.2)
+		(fields_autoplaced)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(stroke
 			(width 0.1524)
 			(type solid)
@@ -968,330 +848,178 @@
 		)
 		(pin "RGMII_TD0_CPU_to_PHY" input
 			(at 152.4 36.83 180)
-			(uuid "38d392f8-d529-4466-ab45-b1615c300016")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
 			)
+			(uuid "38d392f8-d529-4466-ab45-b1615c300016")
 		)
 		(pin "RGMII_TD1_CPU_to_PHY" input
 			(at 152.4 40.64 180)
-			(uuid "2d0a1cce-73cc-4512-9e70-08a9228fb086")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
 			)
+			(uuid "2d0a1cce-73cc-4512-9e70-08a9228fb086")
 		)
 		(pin "RGMII_TD2_CPU_to_PHY" input
 			(at 152.4 44.45 180)
-			(uuid "6c1bba23-e738-48e7-a071-ed9d8b7d050d")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
 			)
+			(uuid "6c1bba23-e738-48e7-a071-ed9d8b7d050d")
 		)
 		(pin "RGMII_TD3_CPU_to_PHY" input
 			(at 152.4 48.26 180)
-			(uuid "d553954b-59e7-4a4b-8b0b-d672078fb9fd")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
 			)
+			(uuid "d553954b-59e7-4a4b-8b0b-d672078fb9fd")
 		)
 		(pin "RGMII_TX_CLK_CPU_to_PHY" input
 			(at 152.4 52.07 180)
-			(uuid "907cf6e2-49a1-4af8-8b88-af6a642f7dec")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
 			)
+			(uuid "907cf6e2-49a1-4af8-8b88-af6a642f7dec")
 		)
 		(pin "RGMII_TX_CTRL_CPU_to_PHY" input
 			(at 152.4 55.88 180)
-			(uuid "8f52b937-2fe0-4c3e-baae-1b704466b97d")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
 			)
+			(uuid "8f52b937-2fe0-4c3e-baae-1b704466b97d")
 		)
 		(pin "RGMII_RD0_PHY_to_CPU" output
 			(at 152.4 59.69 180)
-			(uuid "8e92ed50-cf84-494b-b2f1-12dabf603121")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
 			)
+			(uuid "8e92ed50-cf84-494b-b2f1-12dabf603121")
 		)
 		(pin "RGMII_RD1_PHY_to_CPU" output
 			(at 152.4 63.5 180)
-			(uuid "774692d4-dfc2-4773-bfa9-a755040731f6")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
 			)
+			(uuid "774692d4-dfc2-4773-bfa9-a755040731f6")
 		)
 		(pin "RGMII_RD2_PHY_to_CPU" output
 			(at 152.4 67.31 180)
-			(uuid "df703723-fca0-40a4-9188-31e3936cf305")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
 			)
+			(uuid "df703723-fca0-40a4-9188-31e3936cf305")
 		)
 		(pin "RGMII_RD3_PHY_to_CPU" output
 			(at 152.4 71.12 180)
-			(uuid "65a7efae-3eff-4fd2-a741-a013d45bdbcc")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
 			)
+			(uuid "65a7efae-3eff-4fd2-a741-a013d45bdbcc")
 		)
 		(pin "RGMII_RX_CLK_PHY_to_CPU" output
 			(at 152.4 74.93 180)
-			(uuid "bff67d83-aee1-41c0-904a-8ac0a07b2e24")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
 			)
+			(uuid "bff67d83-aee1-41c0-904a-8ac0a07b2e24")
 		)
 		(pin "RGMII_RX_CTRL_PHY_to_CPU" output
 			(at 152.4 78.74 180)
-			(uuid "4f00fe93-36f4-4fc7-8a87-2625dd83d7c8")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
 			)
+			(uuid "4f00fe93-36f4-4fc7-8a87-2625dd83d7c8")
 		)
 		(pin "MDIO_MDC_CPU_PHY" input
 			(at 152.4 82.55 180)
-			(uuid "cb50a297-d615-4580-b058-4fb9643d7270")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
 			)
+			(uuid "cb50a297-d615-4580-b058-4fb9643d7270")
 		)
 		(pin "MDIO_DIO_CPU_PHY" bidirectional
 			(at 152.4 86.36 180)
-			(uuid "e048714d-a57d-4b24-bee4-b1709a7b71c0")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
 			)
+			(uuid "e048714d-a57d-4b24-bee4-b1709a7b71c0")
 		)
 		(pin "RESET_N_CPU_to_PHY" input
 			(at 152.4 90.17 180)
-			(uuid "6843c858-10a3-4f8a-80fa-fe1a154ba709")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
 			)
+			(uuid "6843c858-10a3-4f8a-80fa-fe1a154ba709")
 		)
 		(pin "INT_PWDN_N_CPU_PHY" input
 			(at 152.4 93.98 180)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
 			(uuid "d57a02e7-57aa-48ed-afc5-dce6da92953a")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "VDD_1V1" input
-			(at 152.4 97.79 180)
-			(uuid "99122b6b-4676-4596-abd7-992e35e3a7cd")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "VDD_2V5" input
-			(at 152.4 101.6 180)
-			(uuid "22541733-0622-4a56-b703-2ae64726d2f0")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
 		)
 		(pin "VDD_3V3" input
 			(at 152.4 105.41 180)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
 			(uuid "3073ac41-16a4-4d11-bc5e-f5f8dc9569d3")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
 		)
 		(instances
 			(project "pocketbeagle2_ethernet_cap"
 				(path "/82320ebb-b624-4fc9-8d5a-3bc164182d09"
-					(page "3")
-				)
-			)
-		)
-	)
-	(sheet
-		(at 152.4 120.65)
-		(size 53.34 11.43)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "2e5abd12-85bc-4f85-a7a1-ae06ad2aa1d0")
-		(property "Sheetname" "ldo_1v1"
-			(at 152.4 119.94 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "ldo_1v1.kicad_sch"
-			(at 152.4 132.79 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(pin "VDD_3V3" input
-			(at 152.4 124.46 180)
-			(uuid "510036f5-a6fa-42db-ae2d-395b8bcc9bf8")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "VDD_1V1" output
-			(at 152.4 128.27 180)
-			(uuid "d38192d3-1ca3-48db-bb30-e5afd03d8e2f")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(instances
-			(project "pocketbeagle2_ethernet_cap"
-				(path "/82320ebb-b624-4fc9-8d5a-3bc164182d09"
-					(page "5")
-				)
-			)
-		)
-	)
-	(sheet
-		(at 152.4 137.16)
-		(size 53.34 11.43)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "9eeabf10-aa36-4e65-8aae-ebc6ff753019")
-		(property "Sheetname" "ldo_2v5"
-			(at 152.4 136.45 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "ldo_2v5.kicad_sch"
-			(at 152.4 149.3 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(pin "VDD_3V3" input
-			(at 152.4 140.97 180)
-			(uuid "93115df0-6731-470c-a313-9b31e57eb818")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "VDD_2V5" output
-			(at 152.4 144.78 180)
-			(uuid "00dc1d0b-f899-4bc8-ae42-60d80575f80a")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(instances
-			(project "pocketbeagle2_ethernet_cap"
-				(path "/82320ebb-b624-4fc9-8d5a-3bc164182d09"
-					(page "6")
+					(page "2")
 				)
 			)
 		)
@@ -1299,11 +1027,11 @@
 	(sheet
 		(at 25.4 33.02)
 		(size 53.34 68.58)
+		(fields_autoplaced)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(stroke
 			(width 0.1524)
 			(type solid)
@@ -1336,178 +1064,178 @@
 		)
 		(pin "RGMII_TD0_CPU_to_PHY" output
 			(at 78.74 36.83 0)
-			(uuid "40ed0da9-1aff-4ba3-99ae-37963cb48c4a")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
 			)
+			(uuid "40ed0da9-1aff-4ba3-99ae-37963cb48c4a")
 		)
 		(pin "RGMII_TD1_CPU_to_PHY" output
 			(at 78.74 40.64 0)
-			(uuid "4b44a05a-352e-4b3a-b0e0-0275fdc8cd41")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
 			)
+			(uuid "4b44a05a-352e-4b3a-b0e0-0275fdc8cd41")
 		)
 		(pin "RGMII_TD2_CPU_to_PHY" output
 			(at 78.74 44.45 0)
-			(uuid "8aaf1d84-cb7c-4f61-a135-b89d1b7e7999")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
 			)
+			(uuid "8aaf1d84-cb7c-4f61-a135-b89d1b7e7999")
 		)
 		(pin "RGMII_TD3_CPU_to_PHY" output
 			(at 78.74 48.26 0)
-			(uuid "dbfdacca-3dd0-4427-940c-56ce1f254840")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
 			)
+			(uuid "dbfdacca-3dd0-4427-940c-56ce1f254840")
 		)
 		(pin "RGMII_TX_CLK_CPU_to_PHY" output
 			(at 78.74 52.07 0)
-			(uuid "06d6de55-1992-44c4-bf15-425adc9bf65e")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
 			)
+			(uuid "06d6de55-1992-44c4-bf15-425adc9bf65e")
 		)
 		(pin "RGMII_TX_CTRL_CPU_to_PHY" output
 			(at 78.74 55.88 0)
-			(uuid "6d009015-810c-46a2-a652-45036740577d")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
 			)
+			(uuid "6d009015-810c-46a2-a652-45036740577d")
 		)
 		(pin "RGMII_RD0_PHY_to_CPU" input
 			(at 78.74 59.69 0)
-			(uuid "5bf204c4-58eb-4d1e-89f8-de7a3c4df684")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
 			)
+			(uuid "5bf204c4-58eb-4d1e-89f8-de7a3c4df684")
 		)
 		(pin "RGMII_RD1_PHY_to_CPU" input
 			(at 78.74 63.5 0)
-			(uuid "a3e2df51-299d-4d39-b5d6-e674b71183a5")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
 			)
+			(uuid "a3e2df51-299d-4d39-b5d6-e674b71183a5")
 		)
 		(pin "RGMII_RD2_PHY_to_CPU" input
 			(at 78.74 67.31 0)
-			(uuid "6b506ea6-fe70-49ef-acc0-2fa8898df7ef")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
 			)
+			(uuid "6b506ea6-fe70-49ef-acc0-2fa8898df7ef")
 		)
 		(pin "RGMII_RD3_PHY_to_CPU" input
 			(at 78.74 71.12 0)
-			(uuid "16aa9cab-31e0-474e-b09d-a45b99e560f0")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
 			)
+			(uuid "16aa9cab-31e0-474e-b09d-a45b99e560f0")
 		)
 		(pin "RGMII_RX_CLK_PHY_to_CPU" input
 			(at 78.74 74.93 0)
-			(uuid "e0e05361-c469-424d-a27c-9ccf3d7e478c")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
 			)
+			(uuid "e0e05361-c469-424d-a27c-9ccf3d7e478c")
 		)
 		(pin "RGMII_RX_CTRL_PHY_to_CPU" input
 			(at 78.74 78.74 0)
-			(uuid "dfb2957e-18d8-4193-8841-2aa4a68ac1b6")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
 			)
+			(uuid "dfb2957e-18d8-4193-8841-2aa4a68ac1b6")
 		)
 		(pin "MDIO_MDC_CPU_PHY" output
 			(at 78.74 82.55 0)
-			(uuid "7ceef4cf-8688-41da-b497-9ac0c67c689f")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
 			)
+			(uuid "7ceef4cf-8688-41da-b497-9ac0c67c689f")
 		)
 		(pin "MDIO_DIO_CPU_PHY" bidirectional
 			(at 78.74 86.36 0)
-			(uuid "8dc9ecab-31f0-4412-8e67-6007e5f8e333")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
 			)
+			(uuid "8dc9ecab-31f0-4412-8e67-6007e5f8e333")
 		)
 		(pin "RESET_N_CPU_to_PHY" output
 			(at 78.74 90.17 0)
-			(uuid "1af699dd-c6bd-483a-8b1e-50e330e7d079")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
 			)
+			(uuid "1af699dd-c6bd-483a-8b1e-50e330e7d079")
 		)
 		(pin "INT_PWDN_N_CPU_PHY" bidirectional
 			(at 78.74 93.98 0)
-			(uuid "b0fce7a1-2a11-4587-978f-fd3695834d60")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
 			)
+			(uuid "b0fce7a1-2a11-4587-978f-fd3695834d60")
 		)
 		(pin "VDD_3V3" output
 			(at 78.74 97.79 0)
-			(uuid "5c6c213b-730f-4100-a853-3dee283d6aee")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
 			)
+			(uuid "5c6c213b-730f-4100-a853-3dee283d6aee")
 		)
 		(instances
 			(project "pocketbeagle2_ethernet_cap"
 				(path "/82320ebb-b624-4fc9-8d5a-3bc164182d09"
-					(page "4")
+					(page "6")
 				)
 			)
 		)

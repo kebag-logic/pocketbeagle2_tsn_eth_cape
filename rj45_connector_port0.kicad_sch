@@ -1891,6 +1891,138 @@
 				)
 			)
 		)
+	
+		(symbol
+		  "KL_C:C_1n_2kV_10pct_X7R_1206"
+		  (pin_numbers hide)
+		  (pin_names
+		    (offset 1.016)
+		    (hide yes)
+		  )
+		  (exclude_from_sim no)
+		  (in_bom yes)
+		  (on_board yes)
+		  (in_pos_files yes)
+		  (duplicate_pin_numbers_are_jumpers no)
+		  (property "Reference" "C"
+		    (at 0 3.3020 0)
+		    (show_name no)
+		    (do_not_autoplace no)
+		    (effects
+		      (font
+		        (size 1.27 1.27)
+		      )
+		    )
+		  )
+		  (property "Value" "1n"
+		    (at 0 -3.3020 0)
+		    (show_name no)
+		    (do_not_autoplace no)
+		    (effects
+		      (font
+		        (size 1.27 1.27)
+		      )
+		    )
+		  )
+		  (property "Footprint" ""
+		    (at 0 0 0)
+		    (show_name no)
+		    (do_not_autoplace no)
+		    (hide yes)
+		    (effects
+		      (font
+		        (size 1.27 1.27)
+		      )
+		    )
+		  )
+		  (property "Datasheet" "https://www.china-fenghua.com/"
+		    (at 0 0 0)
+		    (show_name no)
+		    (do_not_autoplace no)
+		    (hide yes)
+		    (effects
+		      (font
+		        (size 1.27 1.27)
+		      )
+		    )
+		  )
+		  (property "Description" ""
+		    (at 0 0 0)
+		    (show_name no)
+		    (do_not_autoplace no)
+		    (hide yes)
+		    (effects
+		      (font
+		        (size 1.27 1.27)
+		      )
+		    )
+		  )
+		  (symbol "C_1n_2kV_10pct_X7R_1206_0_1"
+		    (polyline
+		      (pts
+		        (xy -2.032 0.762)
+		        (xy 2.032 0.762)
+		      )
+		      (stroke
+		        (width 0.508)
+		        (type default)
+		      )
+		      (fill
+		        (type none)
+		      )
+		    )
+		    (polyline
+		      (pts
+		        (xy -2.032 -0.762)
+		        (xy 2.032 -0.762)
+		      )
+		      (stroke
+		        (width 0.508)
+		        (type default)
+		      )
+		      (fill
+		        (type none)
+		      )
+		    )
+		    (pin passive line
+		      (at 0 3.81 270)
+		      (length 2.794)
+		      (name "~"
+		        (effects
+		          (font
+		            (size 1.27 1.27)
+		          )
+		        )
+		      )
+		      (number "1"
+		        (effects
+		          (font
+		            (size 1.27 1.27)
+		          )
+		        )
+		      )
+		    )
+		    (pin passive line
+		      (at 0 -3.81 90)
+		      (length 2.794)
+		      (name "~"
+		        (effects
+		          (font
+		            (size 1.27 1.27)
+		          )
+		        )
+		      )
+		      (number "2"
+		        (effects
+		          (font
+		            (size 1.27 1.27)
+		          )
+		        )
+		      )
+		    )
+		  )
+		  (embedded_fonts no)
+		)
 	)
 	(junction
 		(at 140.97 93.98)
@@ -2791,7 +2923,7 @@
 		)
 	)
 	(symbol
-		(lib_id "KL_C:C_4n7_2kV_10pct_X7R_1210")
+		(lib_id "KL_C:C_1n_2kV_10pct_X7R_1206")
 		(at 140.97 101.6 180)
 		(unit 1)
 		(in_bom yes)
@@ -2807,7 +2939,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "4n7"
+		(property "Value" "1n"
 			(at 140.335 99.06 0)
 			(effects
 				(font
@@ -2816,7 +2948,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "KL_Footprints:C_1210"
+		(property "Footprint" "KL_Footprints:C_1206"
 			(at 140.97 101.6 0)
 			(hide yes)
 			(effects
@@ -2825,7 +2957,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2410121737_KEMET-C1210C472KGRACTU_C2167834.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C9196.pdf"
 			(at 140.97 101.6 0)
 			(hide yes)
 			(effects
@@ -2861,7 +2993,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C32592"
+		(property "LCSC" "C9196"
 			(at 140.97 101.6 0)
 			(hide yes)
 			(effects
@@ -2870,7 +3002,7 @@
 				)
 			)
 		)
-		(property "MPN" "1210B472K202NT"
+		(property "MPN" "1206B102K202NT"
 			(at 140.97 101.6 0)
 			(hide yes)
 			(effects
@@ -2888,7 +3020,7 @@
 				)
 			)
 		)
-		(property "Package_in_inch" "1210"
+		(property "Package_in_inch" "1206"
 			(at 140.97 101.6 0)
 			(hide yes)
 			(effects
