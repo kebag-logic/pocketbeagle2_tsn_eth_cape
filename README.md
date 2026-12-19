@@ -177,12 +177,3 @@ Layout and 3D views:
 ![Rev B 3D front](res/images/pocketbeagle2_revB_20261007_font_angled_PCB.png)
 ![Rev B 3D side](res/images/pocketbeagle2_revB_20261007_side_PCB.png)
 ![Rev B 3D bottom](res/images/pocketbeagle2_revB_20261007_bot_PCB.png)
-
-### Rev A
-
-The **rev A** routed board is preserved at git tag `revA-routed` (flight-time matching on the RGMII was
-still open there).
-
-![PCB layout](res/images/pocketbeagle2_revA_241205_PCB.png)
-![3D front](res/images/pocketbeagle2_revA_241205.png)
-![3D back](res/images/pocketbeagle2_revA_241205_back.png)
