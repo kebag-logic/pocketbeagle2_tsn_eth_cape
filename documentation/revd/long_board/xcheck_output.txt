@@ -1,0 +1,24 @@
+lane   cape copper   + module + 1.02
+  RX_CLK     19.463     76.483
+  RX_CTRL    41.153     76.483
+  RD0        29.523     76.483
+  RD1        36.853     76.483
+  RD2        37.073     76.483
+  RD3        38.383     76.483
+  spread 0.0003 mm
+  TX_CLK     65.720    128.770
+  TX_CTRL    53.430    128.770
+  TD0        97.721    128.771
+  TD1        77.160    128.770
+  TD2       107.800    128.770
+  TD3       119.401    128.771
+  spread 0.0012 mm
+vias on RGMII nets: 0
+  MDI0_PHY_RJ45_P    9.010 / 9.039  skew -0.028   layer F.Cu F.Cu
+  MDI1_PHY_RJ45_P    15.220 / 15.249  skew -0.029   layer F.Cu F.Cu
+  MDI2_PHY_RJ45_P    8.726 / 8.755  skew -0.029   layer F.Cu F.Cu
+  MDI3_PHY_RJ45_P    8.320 / 8.290  skew +0.030   layer F.Cu F.Cu
+vias on cable-pair nets: 0
+centre-line crossings between different nets on one layer: 0
+smallest centre-line distance between two RGMII lanes: 0.354 mm (RXCTL_PHY / RXD0_PHY)  -> gap 0.204
+smallest centre-line distance between non-adjacent pieces of one RGMII lane: 0.335 mm -> gap 0.185

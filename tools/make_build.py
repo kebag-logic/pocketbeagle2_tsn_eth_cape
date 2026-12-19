@@ -13,12 +13,12 @@ NAME = "pocketbeagle2_ethernet_cap"
 PCB = os.path.join(PRJ, f"{NAME}.kicad_pcb")
 SCH = os.path.join(PRJ, f"{NAME}.kicad_sch")
 PRO = os.path.join(PRJ, f"{NAME}.kicad_pro")
-REV = "rev.C"              # folder of the revision on this branch; the folders of older revisions are never rewritten
+REV = "rev.D"              # folder of the revision on this branch; the folders of older revisions are never rewritten
 OUT = os.environ.get("BUILD_OUT", os.path.join(PRJ, "build", REV))
 FAB, ASM, DOC = (os.path.join(OUT, d) for d in ("fabrication", "assembly", "docs"))
 KL = ["-D", f"KL_LIB={PRJ}/kebag_logic_kicad_library"]
-NOT_ASSEMBLED = {"U1", "J2", "J3"}   # PB2 module plugs onto J2/J3; the headers sit on the back: hand-solder, or the order
-                                     # becomes double-sided (Standard assembly). J1 is on the front, JLC fits it
+NOT_ASSEMBLED = {"U1", "J2", "J3"}   # PB2 module plugs onto J2/J3; the headers are hand-soldered (rev D: same side as the
+                                     # parts, so JLC can fit them single-sided if wanted). JLC fits J1
 # JLCPCB rotation corrections per footprint (their part model orientation differs from the KiCad footprint),
 # degrees CCW, checked against the JLC placement preview (pin-1 dot / cathode bar vs the board's pin-1 marks)
 ROT_FIX = [
@@ -28,7 +28,8 @@ ROT_FIX = [
     (r"^ECS-2520MV", 270),              # Y1 oscillator (rev B)
     (r"^HanRun_HR911130A", 180),       # J1: LCSC's footprint has the plug opening up, ours has it down
     (r"^VQFN-48", 270),                 # U2 on rev C: JLC preview showed pin 1 one corner off (2026-12-17)
-    # U2, U3, U4, X1 and J1 compared pin by pin with LCSC's own footprints on 2026-12-17
+    (r"^QFN-40", 270),                  # U2 RTL8211F on rev D: from the community JLC rotation table, NOT yet seen in the preview
+    # rev C: U2, U3, U4, X1 and J1 compared pin by pin with LCSC's own footprints on 2026-12-17
 ]
 
 
@@ -182,7 +183,7 @@ def docs(step=True):
     if step:
         # the assembled cape without the PocketBeagle 2 module (U1) on top
         run("kicad-cli", "pcb", "export", "step", "--force", "--subst-models", *KL,
-            "--component-filter", "C*,R*,D*,Q*,U2,U3,U4,X1,J*",
+            "--component-filter", "C*,R*,L*,D*,Q*,U2,U3,U4,X1,J*",
             "-o", os.path.join(DOC, f"{NAME}_cape.step"), PCB)
     print("docs: schematic PDF, DRC report" + (", STEP" if step else ""))
 

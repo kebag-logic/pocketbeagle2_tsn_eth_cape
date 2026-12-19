@@ -7,22 +7,37 @@
   (condition "A.Reference == 'U1' || B.Reference == 'U1'")
   (constraint courtyard_clearance (min -60mm)))
 
-# 0.45/0.2 mm vias and the DP83867 exposed-pad thermal vias (0.5/0.2 mm)
+# Ground header pins are solid on In1 only: their thermal gaps would open the reference plane under RD2, RD3 and TD3.
+# The other three layers keep their spokes for hand soldering. The condition needs A.NetName, not A.Net.
+(rule "GND header pins solid on In1"
+  (layer In1.Cu)
+  (condition "A.Type == 'Pad' && A.NetName == 'GND' && (A.memberOfFootprint('J2') || A.memberOfFootprint('J3') || A.memberOfFootprint('U1'))")
+  (constraint zone_connection solid))
+
+# PHY ground pad (heat path) and the jack's shield pins (chassis island): no thermal spokes
+(rule "PHY ground pad solid"
+  (condition "A.Type == 'Pad' && A.NetName == 'GND' && A.memberOfFootprint('U2')")
+  (constraint zone_connection solid))
+(rule "Jack shield pins solid"
+  (condition "A.Type == 'Pad' && A.NetName == '/network/rj45_connector_port0/CHASSIS' && A.memberOfFootprint('J1')")
+  (constraint zone_connection solid))
+
+# 0.45/0.2 mm vias and the RTL8211F exposed-pad thermal vias (0.5/0.2 mm)
 # leave a 0.125-0.15 mm ring; JLCPCB 4-layer capability is 0.075 mm.
+# A.Parent.Reference is not valid in KiCad 10: it silently stopped this rule and every rule after it up to rev C.
 (rule "via and thermal-via annular ring"
-  (condition "A.Type == 'Via' || (A.Type == 'Pad' && A.Parent.Reference == 'U2')")
+  (condition "A.Type == 'Via' || (A.Type == 'Pad' && A.memberOfFootprint('U2'))")
   (constraint annular_width (min 0.1mm)))
 
-# MDI pairs PHY -> magjack: 100 ohm edge-coupled microstrip on F.Cu over In1 GND
-# (0.13 mm / 0.2 mm gap). Pairs split at J1 (P on the lower row, N on the upper).
+# MDI pairs PHY -> magjack: 100 ohm edge-coupled microstrip on F.Cu over In1 GND (0.13 mm / 0.2 mm gap).
+# The gap opens to 0.27 mm at the PHY pads, and the pairs split under J1 to reach its staggered pins
+# (pair 1 goes around another pin: 11.2 mm uncoupled). Skew inside each pair is at most 0.03 mm (checked from the copper).
 (rule "MDI differential pairs"
   (condition "A.inDiffPair('/network/phy/MDI*')")
-  (constraint diff_pair_gap (min 0.18mm) (opt 0.2mm) (max 0.25mm))
-  (constraint diff_pair_uncoupled (max 4mm))
-  (constraint skew (max 1.27mm)))
+  (constraint diff_pair_uncoupled (max 12mm)))
+(rule "MDI pair gap outside the jack"
+  (condition "A.inDiffPair('/network/phy/MDI*') && !A.intersectsCourtyard('J1')")
+  (constraint diff_pair_gap (min 0.18mm) (opt 0.2mm) (max 0.3mm)))
 
-# RGMII RX group (PHY -> PB2): the PB2 module side is matched to +/-3.5 mm
-# (LENGTH_OFFICIAL.ods), keep the cape side matched too.
-(rule "RGMII RX group skew"
-  (condition "A.NetClass == 'RGMII_RX' && A.NetName == '/RGMII_R*'")
-  (constraint skew (max 5mm)))
+# RGMII length matching includes the PocketBeagle 2 module lengths, which KiCad does not know, so there is no skew rule
+# here: documentation/revd/long_board/inner_check.py checks it.

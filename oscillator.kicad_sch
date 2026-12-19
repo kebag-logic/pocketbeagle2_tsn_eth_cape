@@ -2007,7 +2007,7 @@
 				)
 			)
 		)
-		(property "Value" "15p"
+		(property "Value" "18p"
 			(at 85.09 95.25 0)
 			(effects
 				(font
@@ -2069,7 +2069,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1548"
+		(property "LCSC" "C1549"
 			(at 90.17 93.98 0)
 			(hide yes)
 			(effects
@@ -2078,7 +2078,7 @@
 				)
 			)
 		)
-		(property "MPN" "0402CG150J500NT"
+		(property "MPN" "0402CG180J500NT"
 			(at 90.17 93.98 0)
 			(hide yes)
 			(effects
@@ -2139,7 +2139,7 @@
 				)
 			)
 		)
-		(property "Value" "15p"
+		(property "Value" "18p"
 			(at 115.57 95.25 0)
 			(effects
 				(font
@@ -2201,7 +2201,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1548"
+		(property "LCSC" "C1549"
 			(at 110.49 93.98 0)
 			(hide yes)
 			(effects
@@ -2210,7 +2210,7 @@
 				)
 			)
 		)
-		(property "MPN" "0402CG150J500NT"
+		(property "MPN" "0402CG180J500NT"
 			(at 110.49 93.98 0)
 			(hide yes)
 			(effects

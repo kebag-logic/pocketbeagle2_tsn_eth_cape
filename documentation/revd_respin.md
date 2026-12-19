@@ -1,7 +1,7 @@
 # Rev D respin: RTL8211F cost-down (draft)
 
 Branch `revd-rtl8211f` (also in the library submodule), started 2026-12-19. Goal: **PCB + PCBA below $10 per board.**
-The audio part moves to rev E (decided 2026-12-19). The schematic is drawn (2026-12-19); the board file is still rev C.
+The audio part moves to rev E (decided 2026-12-19). Schematic and board are drawn and [reviewed](revd/review/review.md) (2026-12-19). Order files: [build/rev.D/](../build/rev.D/README.md).
 
 ## 1. Cost
 
@@ -40,19 +40,20 @@ Parts swap on rev C: C36 to 1 nF `C9196`; R22 11k to 2 × 22k in parallel; R30/R
 - **TSN:** this chip has no 1588 support; timestamps come from the AM62x, as on rev C. Compare its delay variation if that matters to you.
 - **0–70 °C** part, like the DP83867CR.
 
-## 4. Layout: GO
+## 4. Layout: longer board, everything on one side
 
-Study by a Fable agent, 2026-12-19: [revd/layout_plan.md](revd/layout_plan.md) (repeat the check with `python3 documentation/revd/plan_check.py`).
-Rotating the chip does not help. Passing between the header pins and entering from the board edge does.
+Decided by the owner on 2026-12-19:
 
-- 5 RGMII vias against 7 on rev C, no lane worse: RX and TX_CLK none, TD0-TD3 and TX_CTRL one each. Cable pairs stay on the front.
-- RD1-RD3 run 1.4-2.4 mm from the east edge, under the guide rib of the rev C enclosure: narrow the rib for rev D.
-- Lane spacing beside J2 is 0.3 mm for 14 mm (rev C: 0.5 mm).
-- Checked on lane centre-lines only. Not checked: cable pairs, strap resistors, decoupling, B.Cu meanders, KiCad DRC.
+- All parts sit on the PocketBeagle side, with the header bodies. Only the test points are on the outer side.
+- The board is about 17.5 mm longer (72.8 instead of 55.3 mm), so the jack (HR911130A, 13.3 mm tall) sits past the PocketBeagle's front edge. Headers and the 11.1 mm gap stay as they are.
+- The enclosure is redone after the board.
+
+Looked at and dropped: recessed jack with a separate transformer (harder EMI), no transformer (no isolation), raised headers (special part, taller stack).
+
+The plan for this version is [revd/long_board/plan.md](revd/long_board/plan.md). After the review, the 3.3 V feed became copper areas on In2, the converter copper was widened, the design rules file was repaired (its later rules never ran, on rev C too) and C14/C18 went from 15 to 18 pF. [revd/layout_plan.md](revd/layout_plan.md) is the first study, with the parts on the outer side; it no longer applies.
 
 ## 5. Still to do in the files
 
 - Title blocks still say REV.C (Konnect cannot change them): File > Page Settings in KiCad.
-- Net classes for the new nets (`RXC_PHY`, `RXCTL_PHY`, `RXD0_PHY`-`RXD3_PHY`, `VDD_1V0`) before routing.
 - `ldo_1v1.kicad_sch` and `ldo_2v5.kicad_sch` are no longer used but still in the folder.
 - New library symbols have no LCSC/MPN fields; the placed parts do.

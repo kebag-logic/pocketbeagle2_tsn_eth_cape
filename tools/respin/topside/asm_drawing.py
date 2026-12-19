@@ -7,7 +7,7 @@ from crtyd import load_crtyd, placed
 pads, fps, tracks = load()
 cr = load_crtyd()
 out = sys.argv[1]
-X0, X1, Y0, Y1, S = 178.0, 215.5, 54.0, 118.0, 4.3            # window in mm, page mm per board mm
+X0, X1, Y0, Y1, S = 178.0, 215.5, 54.0, 134.0, 3.4            # window in mm, page mm per board mm
 
 
 def page(side, title):
@@ -15,7 +15,7 @@ def page(side, title):
     px = lambda x: 15 + S * ((X1 - x) if flip else (x - X0))
     py = lambda y: 20 + S * (y - Y0)
     path = lambda g: "M" + " L".join(f"{px(x):.3f},{py(y):.3f}" for x, y in g.exterior.coords) + "Z"
-    e = [f'<text x="105" y="12" font-size="4" text-anchor="middle">pocketbeagle2_ethernet_cap rev C - assembly {title}</text>',
+    e = [f'<text x="105" y="12" font-size="4" text-anchor="middle">pocketbeagle2_ethernet_cap rev D - assembly {title}</text>',
          f'<path d="{path(outline())}" fill="none" stroke="#000" stroke-width="0.3"/>']
     for p in pads:
         if (side in p.layers and len(p.layers) == 1) or (p.drill and p.ref != "U1"):
@@ -38,7 +38,7 @@ def page(side, title):
 
 with tempfile.TemporaryDirectory() as d:
     files = []
-    for side, title in (("F.Cu", "FRONT (all SMD parts, J1 magjack, test pads)"), ("B.Cu", "BACK (headers J2, J3)")):
+    for side, title in (("F.Cu", "PARTS SIDE (all SMD parts, J1 magjack, headers J2/J3)"), ("B.Cu", "OUTER SIDE (test pads TP1, TP5 only)")):
         files.append(os.path.join(d, side + ".svg"))
         open(files[-1], "w").write(page(side, title))
     subprocess.run(["rsvg-convert", "-f", "pdf", "-o", out, *files], check=True)

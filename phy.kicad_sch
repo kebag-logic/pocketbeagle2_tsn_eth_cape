@@ -9233,41 +9233,6 @@
 	)
 	(wire
 		(pts
-			(xy 68.58 125.73)
-			(xy 78.74 125.73)
-		)
-		(uuid "99bada74-78ff-411a-a16a-3a9270c637f9")
-	)
-	(wire
-		(pts
-			(xy 78.74 125.73)
-			(xy 88.9 125.73)
-		)
-		(uuid "30a37c8a-c25a-49e0-b298-dbd92f19121b")
-	)
-	(wire
-		(pts
-			(xy 88.9 125.73)
-			(xy 99.06 125.73)
-		)
-		(uuid "8b9b4c70-4209-42bc-bc4c-aac1eb77aff9")
-	)
-	(wire
-		(pts
-			(xy 99.06 125.73)
-			(xy 109.22 125.73)
-		)
-		(uuid "7437f861-d6d3-421e-97b3-aa3ef4e0827f")
-	)
-	(wire
-		(pts
-			(xy 109.22 125.73)
-			(xy 119.38 125.73)
-		)
-		(uuid "4ac5cb4a-36b1-4e2c-876a-ac732f6abcf9")
-	)
-	(wire
-		(pts
 			(xy 212.09 73.66)
 			(xy 212.09 74.93)
 		)
@@ -9350,6 +9315,41 @@
 		)
 		(uuid "fff73a00-a194-4ad5-8d92-b8efb3cbcded")
 	)
+	(wire
+		(pts
+			(xy 68.58 143.51)
+			(xy 78.74 143.51)
+		)
+		(uuid "50fcfa8f-a86d-4043-94ff-61130553019a")
+	)
+	(wire
+		(pts
+			(xy 78.74 143.51)
+			(xy 88.9 143.51)
+		)
+		(uuid "f1284c63-ca9d-4981-9cb9-ad20bb7fb766")
+	)
+	(wire
+		(pts
+			(xy 88.9 143.51)
+			(xy 99.06 143.51)
+		)
+		(uuid "09935077-99a2-471c-8a34-348dee83f6cf")
+	)
+	(wire
+		(pts
+			(xy 99.06 143.51)
+			(xy 109.22 143.51)
+		)
+		(uuid "f6c41ccb-fbbf-4170-98e6-1f42a36f605e")
+	)
+	(wire
+		(pts
+			(xy 109.22 143.51)
+			(xy 119.38 143.51)
+		)
+		(uuid "ad8812dc-0d18-4222-b33a-c1bee3841954")
+	)
 	(text "Rev D: U2 = RTL8211F-CG (QFN-40, RGMII at 3.3 V).\n1.0 V comes from its own switcher: REG_OUT, L1, C21/C23.\nStraps (4K7): PHY address 1 (R32 up, R37/R38 down), RX delay on (R33),\nTX delay off (R39), PLL on (R40), external 3.3 V I/O (R31 up, R35/R36 down).\nR32, R33, R36 to R40 repeat the internal defaults. LED1/LED2 active high.\nR22 + R41 = 2.5k for RSET (2.49k asks for a JLC extended part).\n3.3 V must rise in more than 0.5 ms, and stay off 100 ms before repowering."
 		(at 200.66 160.02 0)
 		(effects
@@ -9401,26 +9401,6 @@
 		)
 		(uuid "8c48cd7a-f597-4a0c-ab95-1e76780e4855")
 	)
-	(label "RXD3_PHY"
-		(at 33.02 125.73 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "1d1c74ff-e4af-4804-8db1-24f7c8da4a3a")
-	)
-	(label "RXD0_PHY"
-		(at 43.18 125.73 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "c5016496-d1f7-4655-ad2a-13aa23abb846")
-	)
 	(label "RESET_N_CPU_to_PHY"
 		(at 53.34 125.73 270)
 		(effects
@@ -9430,66 +9410,6 @@
 			(justify right bottom)
 		)
 		(uuid "dcdd9214-a8d9-4f04-a796-4202c93814f1")
-	)
-	(label "LED1_PHY"
-		(at 68.58 118.11 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "11550585-db79-4b0d-a779-65de2f43888c")
-	)
-	(label "LED2_PHY"
-		(at 78.74 118.11 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "a7369261-d416-48d5-9bf8-7e6f6b974345")
-	)
-	(label "RXC_PHY"
-		(at 88.9 118.11 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "20e512f6-0cfa-47e0-89ec-98680df017b4")
-	)
-	(label "RXCTL_PHY"
-		(at 99.06 118.11 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "51229b1d-ba0a-4896-b3d2-3ef7463b5e03")
-	)
-	(label "RXD1_PHY"
-		(at 109.22 118.11 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "23a50e05-8c4a-4f92-95c6-53cc19a5e631")
-	)
-	(label "RXD2_PHY"
-		(at 119.38 118.11 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "2ceb6401-62dc-45d5-afba-eb2a937cb625")
 	)
 	(label "VDD_3V3"
 		(at 12.7 118.11 0)
@@ -9610,6 +9530,86 @@
 			(justify left bottom)
 		)
 		(uuid "477dfd89-ae31-4e90-bebf-4d1aae85e9da")
+	)
+	(label "LED1_PHY"
+		(at 68.58 135.89 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "cb1a430a-56bf-4cf2-92b4-4a94d374c7da")
+	)
+	(label "LED2_PHY"
+		(at 78.74 135.89 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4706f9db-2aeb-4b57-ad34-2e9b091c359b")
+	)
+	(label "RGMII_RX_CLK_PHY_to_CPU"
+		(at 88.9 135.89 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "fdf3c86a-fd9b-4095-ab30-db2c14e705fe")
+	)
+	(label "RGMII_RX_CTRL_PHY_to_CPU"
+		(at 99.06 135.89 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2b94bdb5-fdf2-4b1d-9322-089c5d8b65ed")
+	)
+	(label "RGMII_RD1_PHY_to_CPU"
+		(at 109.22 135.89 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ee2e23c4-0342-4357-b3fe-383491bea48e")
+	)
+	(label "RGMII_RD2_PHY_to_CPU"
+		(at 119.38 135.89 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "677f8474-75b6-4a3d-b82b-f51cffd1c99b")
+	)
+	(label "RGMII_RD3_PHY_to_CPU"
+		(at 33.02 125.73 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "1a24096b-5987-4867-adb5-ba220c65ea41")
+	)
+	(label "RGMII_RD0_PHY_to_CPU"
+		(at 43.18 125.73 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "2521a558-20e1-48f4-8a3e-e8ada7292b23")
 	)
 	(hierarchical_label "MDI2_PHY_RJ45_N"
 		(shape bidirectional)
@@ -16099,14 +16099,14 @@
 	)
 	(symbol
 		(lib_id "KL_R:R_4K7_0.063W_1pct_0402")
-		(at 68.58 121.92 0)
+		(at 68.58 139.7 0)
 		(unit 1)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(uuid "82fcbabe-7a63-4433-8584-7130edc5b2b0")
 		(property "Reference" "R35"
-			(at 72.39 120.65 0)
+			(at 72.39 138.43 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16114,7 +16114,7 @@
 			)
 		)
 		(property "Value" "4K7"
-			(at 72.39 123.19 0)
+			(at 72.39 140.97 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16122,7 +16122,7 @@
 			)
 		)
 		(property "Footprint" "KL_Footprints:R_0402"
-			(at 68.58 121.92 0)
+			(at 68.58 139.7 0)
 			(hide yes)
 			(effects
 				(font
@@ -16131,7 +16131,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.uni-royal.cn/"
-			(at 68.58 121.92 0)
+			(at 68.58 139.7 0)
 			(hide yes)
 			(effects
 				(font
@@ -16140,7 +16140,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 68.58 121.92 0)
+			(at 68.58 139.7 0)
 			(hide yes)
 			(effects
 				(font
@@ -16149,7 +16149,7 @@
 			)
 		)
 		(property "LCSC" "C25900"
-			(at 68.58 121.92 0)
+			(at 68.58 139.7 0)
 			(hide yes)
 			(effects
 				(font
@@ -16158,7 +16158,7 @@
 			)
 		)
 		(property "MPN" "0402WGF4701TCE"
-			(at 68.58 121.92 0)
+			(at 68.58 139.7 0)
 			(hide yes)
 			(effects
 				(font
@@ -16177,14 +16177,14 @@
 	)
 	(symbol
 		(lib_id "KL_R:R_4K7_0.063W_1pct_0402")
-		(at 78.74 121.92 0)
+		(at 78.74 139.7 0)
 		(unit 1)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(uuid "3564fc8c-eb0a-4389-a418-4a47e13bc5bb")
 		(property "Reference" "R36"
-			(at 82.55 120.65 0)
+			(at 82.55 138.43 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16192,7 +16192,7 @@
 			)
 		)
 		(property "Value" "4K7"
-			(at 82.55 123.19 0)
+			(at 82.55 140.97 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16200,7 +16200,7 @@
 			)
 		)
 		(property "Footprint" "KL_Footprints:R_0402"
-			(at 78.74 121.92 0)
+			(at 78.74 139.7 0)
 			(hide yes)
 			(effects
 				(font
@@ -16209,7 +16209,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.uni-royal.cn/"
-			(at 78.74 121.92 0)
+			(at 78.74 139.7 0)
 			(hide yes)
 			(effects
 				(font
@@ -16218,7 +16218,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 78.74 121.92 0)
+			(at 78.74 139.7 0)
 			(hide yes)
 			(effects
 				(font
@@ -16227,7 +16227,7 @@
 			)
 		)
 		(property "LCSC" "C25900"
-			(at 78.74 121.92 0)
+			(at 78.74 139.7 0)
 			(hide yes)
 			(effects
 				(font
@@ -16236,7 +16236,7 @@
 			)
 		)
 		(property "MPN" "0402WGF4701TCE"
-			(at 78.74 121.92 0)
+			(at 78.74 139.7 0)
 			(hide yes)
 			(effects
 				(font
@@ -16255,14 +16255,14 @@
 	)
 	(symbol
 		(lib_id "KL_R:R_4K7_0.063W_1pct_0402")
-		(at 88.9 121.92 0)
+		(at 88.9 139.7 0)
 		(unit 1)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(uuid "51a15195-a19b-4b61-a1e0-8121277329d6")
 		(property "Reference" "R37"
-			(at 92.71 120.65 0)
+			(at 92.71 138.43 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16270,7 +16270,7 @@
 			)
 		)
 		(property "Value" "4K7"
-			(at 92.71 123.19 0)
+			(at 92.71 140.97 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16278,7 +16278,7 @@
 			)
 		)
 		(property "Footprint" "KL_Footprints:R_0402"
-			(at 88.9 121.92 0)
+			(at 88.9 139.7 0)
 			(hide yes)
 			(effects
 				(font
@@ -16287,7 +16287,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.uni-royal.cn/"
-			(at 88.9 121.92 0)
+			(at 88.9 139.7 0)
 			(hide yes)
 			(effects
 				(font
@@ -16296,7 +16296,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 88.9 121.92 0)
+			(at 88.9 139.7 0)
 			(hide yes)
 			(effects
 				(font
@@ -16305,7 +16305,7 @@
 			)
 		)
 		(property "LCSC" "C25900"
-			(at 88.9 121.92 0)
+			(at 88.9 139.7 0)
 			(hide yes)
 			(effects
 				(font
@@ -16314,7 +16314,7 @@
 			)
 		)
 		(property "MPN" "0402WGF4701TCE"
-			(at 88.9 121.92 0)
+			(at 88.9 139.7 0)
 			(hide yes)
 			(effects
 				(font
@@ -16333,14 +16333,14 @@
 	)
 	(symbol
 		(lib_id "KL_R:R_4K7_0.063W_1pct_0402")
-		(at 99.06 121.92 0)
+		(at 99.06 139.7 0)
 		(unit 1)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(uuid "4ad8f1f1-451e-4fdc-9b0d-eb801c1673b2")
 		(property "Reference" "R38"
-			(at 102.87 120.65 0)
+			(at 102.87 138.43 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16348,7 +16348,7 @@
 			)
 		)
 		(property "Value" "4K7"
-			(at 102.87 123.19 0)
+			(at 102.87 140.97 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16356,7 +16356,7 @@
 			)
 		)
 		(property "Footprint" "KL_Footprints:R_0402"
-			(at 99.06 121.92 0)
+			(at 99.06 139.7 0)
 			(hide yes)
 			(effects
 				(font
@@ -16365,7 +16365,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.uni-royal.cn/"
-			(at 99.06 121.92 0)
+			(at 99.06 139.7 0)
 			(hide yes)
 			(effects
 				(font
@@ -16374,7 +16374,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 99.06 121.92 0)
+			(at 99.06 139.7 0)
 			(hide yes)
 			(effects
 				(font
@@ -16383,7 +16383,7 @@
 			)
 		)
 		(property "LCSC" "C25900"
-			(at 99.06 121.92 0)
+			(at 99.06 139.7 0)
 			(hide yes)
 			(effects
 				(font
@@ -16392,7 +16392,7 @@
 			)
 		)
 		(property "MPN" "0402WGF4701TCE"
-			(at 99.06 121.92 0)
+			(at 99.06 139.7 0)
 			(hide yes)
 			(effects
 				(font
@@ -16411,14 +16411,14 @@
 	)
 	(symbol
 		(lib_id "KL_R:R_4K7_0.063W_1pct_0402")
-		(at 109.22 121.92 0)
+		(at 109.22 139.7 0)
 		(unit 1)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(uuid "2b8f3545-464f-4fab-a300-a9e131a2d373")
 		(property "Reference" "R39"
-			(at 113.03 120.65 0)
+			(at 113.03 138.43 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16426,7 +16426,7 @@
 			)
 		)
 		(property "Value" "4K7"
-			(at 113.03 123.19 0)
+			(at 113.03 140.97 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16434,7 +16434,7 @@
 			)
 		)
 		(property "Footprint" "KL_Footprints:R_0402"
-			(at 109.22 121.92 0)
+			(at 109.22 139.7 0)
 			(hide yes)
 			(effects
 				(font
@@ -16443,7 +16443,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.uni-royal.cn/"
-			(at 109.22 121.92 0)
+			(at 109.22 139.7 0)
 			(hide yes)
 			(effects
 				(font
@@ -16452,7 +16452,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 109.22 121.92 0)
+			(at 109.22 139.7 0)
 			(hide yes)
 			(effects
 				(font
@@ -16461,7 +16461,7 @@
 			)
 		)
 		(property "LCSC" "C25900"
-			(at 109.22 121.92 0)
+			(at 109.22 139.7 0)
 			(hide yes)
 			(effects
 				(font
@@ -16470,7 +16470,7 @@
 			)
 		)
 		(property "MPN" "0402WGF4701TCE"
-			(at 109.22 121.92 0)
+			(at 109.22 139.7 0)
 			(hide yes)
 			(effects
 				(font
@@ -16489,14 +16489,14 @@
 	)
 	(symbol
 		(lib_id "KL_R:R_4K7_0.063W_1pct_0402")
-		(at 119.38 121.92 0)
+		(at 119.38 139.7 0)
 		(unit 1)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(uuid "d2f380ef-ec56-448c-9600-5cd4e8e8ed91")
 		(property "Reference" "R40"
-			(at 123.19 120.65 0)
+			(at 123.19 138.43 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16504,7 +16504,7 @@
 			)
 		)
 		(property "Value" "4K7"
-			(at 123.19 123.19 0)
+			(at 123.19 140.97 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16512,7 +16512,7 @@
 			)
 		)
 		(property "Footprint" "KL_Footprints:R_0402"
-			(at 119.38 121.92 0)
+			(at 119.38 139.7 0)
 			(hide yes)
 			(effects
 				(font
@@ -16521,7 +16521,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.uni-royal.cn/"
-			(at 119.38 121.92 0)
+			(at 119.38 139.7 0)
 			(hide yes)
 			(effects
 				(font
@@ -16530,7 +16530,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 119.38 121.92 0)
+			(at 119.38 139.7 0)
 			(hide yes)
 			(effects
 				(font
@@ -16539,7 +16539,7 @@
 			)
 		)
 		(property "LCSC" "C25900"
-			(at 119.38 121.92 0)
+			(at 119.38 139.7 0)
 			(hide yes)
 			(effects
 				(font
@@ -16548,7 +16548,7 @@
 			)
 		)
 		(property "MPN" "0402WGF4701TCE"
-			(at 119.38 121.92 0)
+			(at 119.38 139.7 0)
 			(hide yes)
 			(effects
 				(font
@@ -16628,14 +16628,14 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 88.9 125.73 0)
+		(at 88.9 143.51 0)
 		(unit 1)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(uuid "98bcbdd7-010d-41ff-aafa-4a8a560170f5")
 		(property "Reference" "#PWR002"
-			(at 88.9 132.08 0)
+			(at 88.9 149.86 0)
 			(hide yes)
 			(effects
 				(font
@@ -16644,7 +16644,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 88.9 129.54 0)
+			(at 88.9 147.32 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16652,7 +16652,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 88.9 125.73 0)
+			(at 88.9 143.51 0)
 			(hide yes)
 			(effects
 				(font
@@ -16661,7 +16661,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 88.9 125.73 0)
+			(at 88.9 143.51 0)
 			(hide yes)
 			(effects
 				(font
@@ -16670,7 +16670,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 88.9 125.73 0)
+			(at 88.9 143.51 0)
 			(hide yes)
 			(effects
 				(font

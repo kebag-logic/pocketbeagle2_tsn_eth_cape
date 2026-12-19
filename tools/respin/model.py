@@ -83,7 +83,7 @@ def load(path=BOARD):
 
 def outline():
     # rounded rectangle drawn with add_board_outline
-    x1, y1, x2, y2, r = 178.9576, 55.0, 214.25, 110.2725, 10.25
+    x1, y1, x2, y2, r = 178.9576, 55.0, 214.25, 127.7725, 10.25
     return box(x1 + r, y1 + r, x2 - r, y2 - r).buffer(r, 64)
 
 

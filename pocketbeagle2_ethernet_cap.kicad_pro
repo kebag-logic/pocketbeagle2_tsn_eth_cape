@@ -178,6 +178,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -189,6 +190,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -200,6 +202,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -532,6 +535,17 @@
       },
       {
         "clearance": 0.15,
+        "name": "1V0",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": -1,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.3,
+        "tuning_profile": "",
+        "via_diameter": 0.45,
+        "via_drill": 0.2
+      },
+      {
+        "clearance": 0.15,
         "name": "1V1",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": -1,
@@ -619,7 +633,7 @@
     "meta": {
       "version": 5
     },
-    "net_colors": null,
+    "net_colors": {},
     "netclass_assignments": {
       "/RGMII_RD0_PHY_to_CPU": [
         "RGMII_RX"
@@ -1141,6 +1155,58 @@
       {
         "netclass": "RGMII_TX",
         "pattern": "Net-(U2-TX_CTRL)"
+      },
+      {
+        "netclass": "1V0",
+        "pattern": "/network/phy/VDD_1V0"
+      },
+      {
+        "netclass": "RGMII_RX",
+        "pattern": "/network/phy/RXC_PHY"
+      },
+      {
+        "netclass": "RGMII_RX",
+        "pattern": "/network/phy/RXCTL_PHY"
+      },
+      {
+        "netclass": "RGMII_RX",
+        "pattern": "/network/phy/RXD0_PHY"
+      },
+      {
+        "netclass": "RGMII_RX",
+        "pattern": "/network/phy/RXD1_PHY"
+      },
+      {
+        "netclass": "RGMII_RX",
+        "pattern": "/network/phy/RXD2_PHY"
+      },
+      {
+        "netclass": "RGMII_RX",
+        "pattern": "/network/phy/RXD3_PHY"
+      },
+      {
+        "netclass": "RGMII_TX",
+        "pattern": "Net-(U2-TXC)"
+      },
+      {
+        "netclass": "RGMII_TX",
+        "pattern": "Net-(U2-TXCTL)"
+      },
+      {
+        "netclass": "RGMII_TX",
+        "pattern": "Net-(U2-TXD0)"
+      },
+      {
+        "netclass": "RGMII_TX",
+        "pattern": "Net-(U2-TXD1)"
+      },
+      {
+        "netclass": "RGMII_TX",
+        "pattern": "Net-(U2-TXD2)"
+      },
+      {
+        "netclass": "RGMII_TX",
+        "pattern": "Net-(U2-TXD3)"
       }
     ]
   },

@@ -1,0 +1,70 @@
+parts placed: 55   tracks: 116   vias: 53   zones: 15
+
+RGMII lanes (cape copper pad centre to pad centre + 1.02 per resistor + 1.6 per via + module):
+  lane     layer vias  revC   old     cape   module    total
+  RX_CLK   F        0     0     0    19.46    56.00    76.48
+  RX_CTRL  F        0     0     0    41.15    34.31    76.48
+  RD0      F        0     0     0    29.52    45.94    76.48
+  RD1      F        0     0     0    36.85    38.61    76.48
+  RD2      F        0     0     0    37.07    38.39    76.48
+  RD3      F        0     0     0    38.38    37.08    76.48
+  TX_CLK   F        0     1     0    65.72    62.03   128.77
+  TX_CTRL  F        0     2     1    53.43    74.32   128.77
+  TD0      F        0     1     1    97.72    30.03   128.77
+  TD1      F        0     1     1    77.16    50.59   128.77
+  TD2      F        0     1     1   107.80    19.95   128.77
+  TD3      F        0     1     1   119.40     8.35   128.77
+  RX group: 76.48 .. 76.48, spread 0.000 mm
+  TX group: 128.77 .. 128.77, spread 0.001 mm
+  RGMII vias in total: 0 (rev C 7, earlier study 5)
+
+cable pairs (F.Cu, pad centre to pad centre):
+  pair 0: P 9.010  N 9.039  skew -0.028   over the plane void: 4.06 / 4.06 mm
+  pair 1: P 15.220  N 15.249  skew -0.029   over the plane void: 11.03 / 11.08 mm
+  pair 2: P 8.726  N 8.755  skew -0.029   over the plane void: 4.91 / 4.91 mm
+  pair 3: P 8.320  N 8.290  skew +0.030   over the plane void: 4.06 / 4.06 mm
+
+smallest gaps found (different nets, same layer):
+    pad-track 0.155 mm   R21.1 [MDIO_DIO_CPU_PHY] / track#17 rgmii [Net-(U2-TXD3)]
+  track-via   0.161 mm   track#52  [VDD_1V0] / via#16 (199.60,99.60) [GND]
+    pad-via   0.175 mm   X1.3 [XO_PHY_XTAL] / via#23 (189.41,106.35) [GND]
+    pad-zone  0.190 mm   R15.2 [RXC_PHY] / zone V33_CIN_F [VDD_3V3]
+  track-track 0.200 mm   track#30 mdi [MDI3_PHY_RJ45_P] / track#31 mdi [MDI3_PHY_RJ45_N]
+   zone-zone  0.200 mm   zone REG_OUT_F [Net-(U2-REG_OUT)] / zone V33_CIN_F [VDD_3V3]
+  track-zone  0.225 mm   track#0 rgmii [RXC_PHY] / zone V33_CIN_F [VDD_3V3]
+    via-via   0.250 mm   via#35 (187.45,108.00) [LED0_PHY] / via#36 (187.45,108.70) [LED1_PHY]
+    via-zone  0.275 mm   via#28 (193.40,102.55) [INT_PWDN_N_CPU_PHY] / zone REG_OUT_F [Net-(U2-REG_OUT)]
+    pad-pad   0.300 mm   R15.1 [RGMII_RX_CLK_PHY_to_CPU] / R12.2 [RXCTL_PHY]
+  meander legs of one lane: 0.270 mm (MDI1_PHY_RJ45_P track#26 mdi)
+
+switcher (datasheet: each within 5 mm):  L1.1 to pin 30 1.53   C20.1 to pin 29 1.66   C22.1 to pin 29 2.61   C21.1 to L1.2 0.44   C23.1 to L1.2 1.39
+decoupling, nearest capacitor pad of the same net to each supply pin (edge to edge):
+  pin  3 AVDD10   C3.1   100n  0.44 mm
+  pin  8 AVDD10   C7.1   100n  0.44 mm
+  pin 11 AVDD33   C9.1   100n  0.66 mm
+  pin 21 DVDD10   C13.1  100n  0.44 mm
+  pin 28 DVDD_RG  C2.1   100n  0.72 mm
+  pin 29 DVDD33   C2.1   100n  0.72 mm
+  pin 38 AVDD10   C10.1  100n  0.50 mm
+  pin 40 AVDD33   C24.1  100n  1.85 mm
+  note: joined on the PocketBeagle, not on the cape: J2.14 = J3.23
+
+ALL CHECKS PASS
+
+deliberate faults:
+  two lanes swapped in a header gap                -> caught  ANGLE,CLEARANCE,CROSSING,LENGTH,OPEN
+  R13 moved 0.25 mm                                -> caught  CLEARANCE,LANE,LENGTH
+  via next to a lane                               -> caught  CLEARANCE
+  C20 pushed into C2                               -> caught  COURTYARD
+  TX_CLK edge run 0.6 mm closer to the board edge  -> caught  ANGLE,EDGE,LENGTH
+  TD3 loses a meander leg                          -> caught  ANGLE,LENGTH
+  ground plane ends at y 99                        -> caught  OPEN,PLANE
+  ground under the jack pins                       -> caught  CHASSIS,RULE4
+  R39 not placed                                   -> caught  PLACE
+  1.0 V on the back moved onto the INT track       -> caught  ANGLE,CROSSING
+  ground via of R39 left out                       -> caught  OPEN
+  L1 6 mm from REG_OUT                             -> caught  CLEARANCE,COURTYARD,OPEN,SWITCHER
+  pair 0 without its loop                          -> caught  ANGLE,SKEW
+  via on RD2                                       -> caught  LENGTH,RULE2
+all faults caught
+drawn: all.png, phy.png

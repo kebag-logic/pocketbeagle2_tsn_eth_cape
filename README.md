@@ -95,8 +95,9 @@ One folder per revision, see [build/README.md](build/README.md):
 |---|---|---|
 | Rev B | [build/rev.B/](build/rev.B/README.md) | ordered and built, files unchanged since the order |
 | Rev C | [build/rev.C/](build/rev.C/README.md) | ready for review, not ordered |
+| Rev D | [build/rev.D/](build/rev.D/README.md) | prototype files, not ordered |
 
-`python tools/make_build.py` rebuilds the rev C folder, `python tools/make_pictures.py revC <date>` its pictures.
+`python tools/make_build.py` rebuilds the rev D folder on this branch; `python tools/make_pictures.py revC <date>` makes the rev C pictures.
 
 ### Ordering rev C at JLCPCB: what to select
 
