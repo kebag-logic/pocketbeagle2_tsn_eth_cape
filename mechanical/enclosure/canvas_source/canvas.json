@@ -1,0 +1,100 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "ConceptA.dc.html": {
+      "h": 760,
+      "title": "A · Modem",
+      "w": 1200,
+      "x": 1280,
+      "y": 0
+    },
+    "ConceptB.dc.html": {
+      "h": 760,
+      "title": "B · Rams",
+      "w": 1200,
+      "x": 0,
+      "y": 880
+    },
+    "ConceptBButtons.dc.html": {
+      "h": 960,
+      "title": "B · user buttons, 3 options",
+      "w": 1200,
+      "x": 0,
+      "y": 3920
+    },
+    "ConceptBFinal.dc.html": {
+      "h": 760,
+      "title": "B · final model",
+      "w": 1200,
+      "x": 1280,
+      "y": 1760
+    },
+    "ConceptBHolds.dc.html": {
+      "h": 1160,
+      "title": "B · how it holds",
+      "w": 1200,
+      "x": 0,
+      "y": 2640
+    },
+    "ConceptBOrder.dc.html": {
+      "h": 1160,
+      "title": "B · USB-C & ordering",
+      "w": 1200,
+      "x": 1280,
+      "y": 2640
+    },
+    "ConceptBPrinted.dc.html": {
+      "h": 760,
+      "title": "B · as printed",
+      "w": 1200,
+      "x": 0,
+      "y": 1760
+    },
+    "ConceptC.dc.html": {
+      "h": 760,
+      "title": "C · Woodgrain",
+      "w": 1200,
+      "x": 1280,
+      "y": 880
+    },
+    "Main.dc.html": {
+      "h": 760,
+      "title": "Fit envelope",
+      "w": 1200,
+      "x": 0,
+      "y": 0
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-10-07T18:17:17Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {
+    "title": {
+      "kind": "title1",
+      "maxW": 2480,
+      "text": "PB2 Ethernet cape: retro 3D-printed enclosures",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "ConceptA.dc.html",
+    "ConceptB.dc.html",
+    "ConceptC.dc.html",
+    "ConceptBPrinted.dc.html",
+    "ConceptBFinal.dc.html",
+    "ConceptBHolds.dc.html",
+    "ConceptBOrder.dc.html",
+    "ConceptBButtons.dc.html"
+  ],
+  "pages": [],
+  "title": "PB2 Ethernet Cape Enclosure Concepts"
+}

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fit envelope</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#C2410C}a:hover{color:#9A3412}
+</style>
+</helmet>
+<div style="width: 1200px; height: 760px; box-sizing: border-box; padding: 48px 56px; background: #ECEEF1; font-family: 'IBM Plex Sans', system-ui, sans-serif; color: #1B1F24; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: {{accent}}">Constraints</div>
+<h1 style="margin: 0; font-size: 44px; font-weight: 600; letter-spacing: -0.01em">Fit envelope</h1>
+<p style="margin: 0; font-size: 17px; color: #4B535C">What every enclosure has to hold: the cape, the PocketBeagle 2 on top, and J1 under the cape.</p>
+</div>
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #4B535C; background: #FFFFFF; border-radius: 999px; padding: 8px 16px">side view · 8 px/mm</div>
+</div>
+<div style="display: flex; gap: 32px; flex-grow: 1; min-height: 0">
+<div style="width: 680px; background: #FFFFFF; border-radius: 16px; display: flex; align-items: center; justify-content: center">
+<svg width="660" height="540" viewBox="40 200 680 420" role="img" aria-label="Side elevation of the board stack: J1 under the cape, 11 mm header gap, PocketBeagle 2 on top, overall about 62 by 31 mm">
+<line x1="60" y1="520" x2="700" y2="520" stroke="#C9CED4" stroke-width="1.5"></line>
+<rect x="84" y="264.8" width="514.4" height="263.2" fill="none" stroke="{{accent}}" stroke-width="1.5" stroke-dasharray="6 5"></rect>
+<rect x="422.4" y="412" width="168" height="108" rx="3" fill="#B7BDC4" stroke="#7D858E" stroke-width="1.5"></rect>
+<rect x="580" y="430" width="10.4" height="72" fill="#1B1F24"></rect>
+<rect x="100" y="399.2" width="442.4" height="12.8" fill="#2F6B3A"></rect>
+<rect x="118.4" y="393" width="40" height="6.2" fill="#E8590C"></rect>
+<rect x="138.8" y="379.2" width="365.8" height="20" fill="#2B2F35"></rect>
+<rect x="138.8" y="311.2" width="365.8" height="68" fill="#3B4048"></rect>
+<rect x="100" y="298.4" width="442.4" height="12.8" fill="#1E2328"></rect>
+<rect x="92" y="272.8" width="58.8" height="25.6" rx="4" fill="#A9AFB6" stroke="#7D858E" stroke-width="1.5"></rect>
+<rect x="230" y="286" width="70" height="12.4" fill="#4A5058"></rect>
+<rect x="320" y="289" width="50" height="9.4" fill="#4A5058"></rect>
+<line x1="660" y1="272.8" x2="660" y2="520" stroke="#1B1F24" stroke-width="1.2"></line>
+<line x1="652" y1="272.8" x2="668" y2="272.8" stroke="#1B1F24" stroke-width="1.2"></line>
+<line x1="652" y1="520" x2="668" y2="520" stroke="#1B1F24" stroke-width="1.2"></line>
+<text x="672" y="402" font-family="IBM Plex Mono, monospace" font-size="15" fill="#1B1F24">≈31</text>
+<line x1="92" y1="565" x2="590.4" y2="565" stroke="#1B1F24" stroke-width="1.2"></line>
+<line x1="92" y1="557" x2="92" y2="573" stroke="#1B1F24" stroke-width="1.2"></line>
+<line x1="590.4" y1="557" x2="590.4" y2="573" stroke="#1B1F24" stroke-width="1.2"></line>
+<text x="300" y="592" font-family="IBM Plex Mono, monospace" font-size="15" fill="#1B1F24">≈62 mm overall</text>
+<line x1="542.4" y1="540" x2="590.4" y2="540" stroke="#7D858E" stroke-width="1"></line>
+<text x="598" y="545" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B535C">≈6 overhang</text>
+<text x="160" y="262" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#1B1F24">USB-C · PocketBeagle 2</text>
+<text x="514" y="350" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#1B1F24">11 mm header</text>
+<text x="514" y="367" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#1B1F24">stack</text>
+<text x="168" y="436" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#1B1F24">cape 1.6 mm · LEDs D1–D3 at rear</text>
+<text x="432" y="472" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#1B1F24">J1 RJ45</text>
+<text x="432" y="489" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#4B535C">13.5 mm, bottom side</text>
+<text x="60" y="240" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B535C">REAR</text>
+<text x="620" y="240" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B535C">FRONT</text>
+</svg>
+</div>
+<div style="flex-grow: 1; display: flex; flex-direction: column; gap: 16px">
+<div style="background: #FFFFFF; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 15px; font-weight: 600">Envelope</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; font-size: 15px">
+<div style="color: #4B535C">Cape outline</div><div style="font-family: 'IBM Plex Mono', monospace">35.3 × 55.3 mm</div>
+<div style="color: #4B535C">Stack height</div><div style="font-family: 'IBM Plex Mono', monospace">≈ 31 mm</div>
+<div style="color: #4B535C">Length incl. J1</div><div style="font-family: 'IBM Plex Mono', monospace">≈ 62 mm</div>
+<div style="color: #4B535C">Inner + 1 mm</div><div style="font-family: 'IBM Plex Mono', monospace">≈ 38 × 64 × 33</div>
+</div>
+</div>
+<div style="background: #FFFFFF; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 15px; font-weight: 600">Openings</div>
+<div style="font-size: 15px; line-height: 1.45"><span style="font-family: 'IBM Plex Mono', monospace; color: {{accent}}">FRONT</span>  RJ45, low, centred</div>
+<div style="font-size: 15px; line-height: 1.45"><span style="font-family: 'IBM Plex Mono', monospace; color: {{accent}}">REAR</span>  USB-C (high) and 3 status LEDs at cape level</div>
+<div style="font-size: 15px; line-height: 1.45"><span style="font-family: 'IBM Plex Mono', monospace; color: {{accent}}">TBC</span>  microSD and PB2 buttons, from the PB2 STEP</div>
+</div>
+<div style="background: #FFFFFF; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 15px; font-weight: 600">Holding the boards</div>
+<div style="font-size: 15px; line-height: 1.45; color: #4B535C">The cape has no mounting holes, so the shell clamps it on the board edges, with ribs under the cape and posts pressing on the PB2.</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#C2410C","options":["#C2410C","#1F6FEB","#2F6B3A"]},"$preview":{"width":1200,"height":760}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#C2410C' };
+}
+}
+</script>
+</body>
+</html>
