@@ -1,5 +1,12 @@
 # Enclosure: "bosphorus bridge", for the PB2 Ethernet cape
 
+| Path | What |
+|---|---|
+| `cad/revc/`, `cad/revd/` | Both parts together as STEP, and the print files: `stl/` has the FDM fits, `stl_sls/` the nylon (SLS/MJF) fits. Rev C also has the fan variant (`*_fan`) |
+| `renders/` | Pictures of both boxes |
+| `tools/` | `enclosure_c.py` and `enclosure_d.py` (model, fit check, export), `render_c.py` and `render_d.py` (Blender), `wall_check.py` (thinnest walls of an STL) |
+| `proposals/revd/` | Source of the rev D design page, with the notes on getting it printed in Poland |
+
 ## Rev D: the dark bezel (chosen 2026-12-24)
 
 The rev D board is 17.5 mm longer than rev C, and everything is on the PocketBeagle side: the cape is at the bottom, and the jack sits in front of the PocketBeagle. The stack is 19 mm tall instead of 31, so the rev C sleeve does not fit. The rev D box is the **"dark bezel"**. It keeps the rev C look and parts, but opens at the front:
@@ -82,7 +89,7 @@ The rev D board is 17.5 mm longer than rev C, and everything is on the PocketBea
 Design page (private, on claude.ai): https://claude.ai/artifact/8iv9wXfKrnPwUF762FZbnE. Its source is in `proposals/revd/`.
 
 ```sh
-cd mechanical/enclosure/tools                       # cadenv: see "Regenerating" below
+cd mechanical/enclosure/tools                       # cadenv: see "Setup" below
 D="-D KL_LIB=$PWD/../../../kebag_logic_kicad_library --user-origin 196.6x82.64mm -f"
 kicad-cli pcb export step $D -o board_revd.step ../../../pocketbeagle2_ethernet_cap.kicad_pcb
 kicad-cli pcb export glb $D --include-silkscreen --include-soldermask --include-pads -o board_revd.glb ../../../pocketbeagle2_ethernet_cap.kicad_pcb
@@ -97,7 +104,7 @@ The rev D frame is the KiCad export as it is, not turned over: +Z is the PocketB
 
 ## Rev C: the sleeve (for the rev C board, 2026-12-18)
 
-Name: **bosphorus bridge**, engraved on the front in two lines. It is an Ethernet bridge, named in the kebag-logic style, like shish-lan. The rev B box below was called "baguette beagle".
+Name: **bosphorus bridge**, engraved on the front in two lines. It is an Ethernet bridge, named in the kebag-logic style, like shish-lan. The rev B box was called "baguette beagle" (see **History**).
 
 
 Rev C turned the stack over: the PocketBeagle plugs in from behind, and the RJ45 sits on the front side. The rev B box no longer fits. The rev C board also has no D1–D3 LEDs, so the light pipes are gone too. The new box is built for low cost:
@@ -105,7 +112,7 @@ Rev C turned the stack over: the PocketBeagle plugs in from behind, and the RJ45
 - **2 printed parts and 2 screws.** The parts are a one-piece **sleeve** and a **rear cap**. The screws are countersunk M2.5 × 6, fitted from underneath, so none show.
 - **Assembly.** The cape's long edges run in a slot moulded into both side walls. Slide the board stack in from the rear, jack first. Its front corners stop on two lugs behind the front wall. The cap then closes the rear and holds the stack in. The cap's tongue lies on the floor, and the 2 screws go up through the floor into it.
 - **Front.** The magjack face sits flush in a window. Its own green and yellow LEDs show link and activity, so no light pipes are needed. The name is engraved above it, with the raised dot (paint it orange).
-- **Top** (the PocketBeagle is on top): the Rams dot grille and the two flexure user buttons, as on rev B. The PB2's user LEDs show through the grille.
+- **Top** (the PocketBeagle is on top): the Rams dot grille and the two flexure user buttons (see **The two user buttons** below). The PB2's user LEDs show through the grille.
 - **Sides:** two rows of 15 pill-shaped vent slots on each side, 1.3 mm wide with 1.6 mm webs. The cape and the PB2 each fill the width, so the box is three separate air layers. The top one has the grille. The slots open the other two:
   - the lower row (z -13.6…-7.2) is the layer under the cape, with the PHY and the regulators (the 0–70 °C parts);
   - the upper row (z 3.4…10.2) is the layer between the boards. The rib above the cape is only 2.5 mm tall, to leave room for it.
@@ -198,211 +205,36 @@ The PocketBeagle's LEDs are on its top face on both sides of the USB-C: seen fro
 
 ---
 
-## Rev B design (concept B "Rams", for the rev B board, kept for reference)
+## The two user buttons (rev C and rev D)
 
-State on 2026-10-08: the printable model is done and fit-checked against the board's KiCad STEP export. It hasn't been printed yet.
+The PocketBeagle's two user buttons are top-push switches just left of its USB-C, 4.4 mm apart. Both boxes press them through the top with two **flexure buttons**, built the same way in `enclosure_c.py` and `enclosure_d.py` (`BTN`):
 
-- **Name.** It follows the kebag-logic naming (the switch is *shish-lan*): a French loaf for the PocketBeagle. Two status lights, each a light pipe from one of the cape's LEDs:
-  - the **b** of "beagle" glows green for **link** (LED D1, PHY LED_0);
-  - the **orange dot** glows orange for **activity** (LED D2, PHY LED_1).
-- **Look.** Concept B "Rams", 1960s Braun style: a warm-white shell with a 4.5 mm radius and a 198-hole dot grille on top, a grey plinth, and an orange dot. The dot is the head of the activity light pipe.
-  - Chosen from three retro concepts. The backup is A "Modem"; C "Woodgrain" was dropped.
-- **Concept canvas** (private, on claude.ai): https://claude.ai/artifact/XWKX3qpGaqTRveZdRpKHRt. The source of its boards is in `canvas_source/`.
-
-| Path | What |
-|------|------|
-| `cad/stl/` | Print-ready STLs for FDM or SLA resin (±0.2 mm fits), in print orientation: `shell`, `base`, `pipe_link` (the "b" pipe), `pipe_act` (the dot pipe). `shell_resin` is the shell with Ø2.05 mm pilots, for tapping M2.5 in resin (but brittle resin and the flexure buttons don't mix; see the buttons section) |
-| `cad/stl_sls/` | The same parts with wider fits for SLS nylon (Sculpteo PA12, ±0.3 mm): `--profile=sls` |
-| `cad/*.step` | The parts in the board frame; `enclosure_b.step` is all of them together |
-| `renders/B_cad_*.png` | The real model: closed, `lit` (b and dot glowing), rear, exploded, side section along the light pipe, rear section, USB-C plug close-up |
-| `renders/buttons/` | The user buttons: `final_*` (flexure buttons, as built), and the three options that were compared |
-| `renders/*_hero.png`, `*_back.png`, `B_printed_*.png` | Concept renders, and the FDM-layer preview |
-| `tools/enclosure_b.py` | Parametric model, fit check and export (name, lit letter and process profile are parameters at the top) |
-| `tools/render_asm.py` | Blender renders of the model around the board |
-| `tools/render.py` | Blender renders of the concepts |
-| `tools/post_search.py`, `tools/clearance.py` | Board clearance queries that set the post, rail and light-pipe positions |
-| `tools/user_buttons_options.py`, `tools/render_buttons.py` | The three user-button options (flexure, plungers, pinholes) and their close-up renders |
-
-## Parts and hardware
-
-| Item | Qty | Material | Notes |
-|------|-----|----------|-------|
-| Shell | 1 | Matte white PA12 (or PETG for FDM) | 42 × 65.2 × 33.7 mm, including the two flexure buttons |
-| Base | 1 | Grey PA12, PLA/PETG or resin | Plinth plus board cradle. "kebag logic" is engraved underneath |
-| Link light pipe (`pipe_link`) | 1 | Transparent SLA resin | About 61 mm. The head is the letter "b"; the body is a Ø1.9 mm rod |
-| Activity light pipe (`pipe_act`) | 1 | Transparent SLA resin | About 62 mm. The head is the dot: Ø4.4 mm, 0.6 mm proud. Paint it with *clear* orange paint so it looks orange when off and glows when lit |
-| Screws | 4 | M2.5 × 8, socket or pan head | Self-tapping in PA12 and PLA/PETG; tap the holes in resin |
-| Rubber feet | 4 | 8 mm bumpons | Optional |
-
-The closed box is 42 × 65.2 × 37.4 mm, without feet.
-
-## How the boards are held
-
-The cape has no mounting holes, and its corners are R10.25 arcs. The stack (cape plus PB2 on its headers) is clamped:
-
-1. **Side rails.** Two rails in the base sit under the cape's long edges (x ±15.9 … ±18.8, |y| ≤ 21.5), with their top at z = 0. Ray casts show nothing below the cape at |x| ≥ 15.9.
-   - FDM version: a lip follows the cape outline with 0.25 mm clearance and locates it side to side.
-   - SLS version: no lip, because it would be thinner than PA12's minimum wall.
-2. **Corner bosses.** Four screw pillars sit on the diagonals, 0.30 mm outside the cape's corner arcs (0.45 mm in SLS). They locate the stack and stop it moving front to back: plug push-in, cable pull-out. They also take the M2.5 screws from below.
-3. **Lid posts.** Four Ø2 mm posts stop 0.25 mm above the PB2 top (0.40 mm in SLS), so it can't lift. They flare to Ø3.6 mm near the lid.
-   - Positions: (7.75, 26.0), (5.75, −26.0), (−11.0, 25.25), (−11.25, −25.25).
-   - Each has at least 1.17 mm clearance to every PB2 part and sits at least 0.4 mm inside the PB2 outline (`post_search.py`).
-4. **J1.** J1 sits on the floor with 0.17 mm under it (0.32 mm in SLS), and a rib behind it takes the plug push-in force. The front notch has a relief for J1's side shield tabs (on the Bel model they reach x = ±9.4).
-
-## The two user buttons
-
-The PB2's two user buttons are top-push switches. They sit just left of its USB-C, at (−7.86, 16.84) and (−7.86, 21.26), with their tops at z = 16.60. They're pressed through the lid by two **flexure buttons** at the back-left of the top (renders in `renders/buttons/final_*.png`):
-
-- **Shape.** Each button is a Ø2.7 mm domed cap on a Ø3.2 mm pad, at the end of an 8.6 mm arm (2.0 mm wide, 1.0 mm thick: JLC's minimum wall). A 0.5 mm slot cuts it free from the lid, and it's hinged toward the left edge.
-  - The cap stands 0.7 mm proud, so you can find it by touch.
-  - FDM version: the cap is flush in a 0.7 mm well, because the lid prints face-down on the bed.
+- **Shape.** Each button is a Ø2.7 mm domed cap on a Ø3.2 mm pad, at the end of an arm 2.0 mm wide and 1.0 mm thick (JLC's minimum wall). A 0.5 mm slot cuts it free from the top, and it is hinged toward the left edge.
+  - SLS: the cap stands 0.7 mm proud, so you can find it by touch.
+  - FDM: the cap is flush, in a 0.7 mm well.
 - **Nubs.** A nub under each pad stops 0.40 mm above its switch (0.25 mm in FDM).
-- **Spacing.** The switches are only 4.4 mm apart, so the pads sit 0.5 / 0.3 mm away from the switch centres, leaving about 1 mm of lid between the two slots. The nubs stay exactly over the switches. The grille holes near the slots are filled in.
-- **Force** (cantilever estimate, `button_mechanics()`):
-  - in PA12, about 0.9 N to bend the arm onto the switch, at about 22 MPa;
-  - plus the switch's own click, typically 1.6–2.6 N; the PB2's exact part is unknown.
-  - Use PETG for FDM (about 0.8 N): PLA reaches about 35–46 MPa and is brittle. Don't print the shell in brittle SLA resin with these buttons; use plungers or pinholes there (`tools/user_buttons_options.py`).
+- **Spacing.** The pads sit 0.5 / 0.3 mm away from the switch centres, which leaves about 1 mm of top between the two slots. The nubs stay exactly over the switches. The grille holes near the slots are filled in.
+- **Force** (cantilever estimate, `button_mechanics()` in `enclosure_c.py`): about 0.9 N in PA12 to bend the arm onto the switch, plus the switch's own click, typically 1.6–2.6 N; the PocketBeagle's exact switch is unknown.
+- **Material.** PA12, or PETG for FDM (about 0.8 N). PLA is brittle at this stress, and so is SLA resin: do not print the sleeve in either.
 
-## The two status lights
+## Where to print
 
-| Light | LED | PHY output | Shows |
-|---|---|---|---|
-| The **b** of "beagle" | D1, green | LED_0 | Link (the default) |
-| The **orange dot** | D2, orange | LED_1 | RX/TX activity (needs one register write, below) |
+- **[JLC3DP](https://jlc3dp.com/)** (nylon, `stl_sls/`):
+  - Sleeve: SLS **3301PA, white** ([page](https://jlc3dp.com/help/article/3301pa-nylon)). JLC's MJF nylons only come in grey or black.
+  - Cap (rev C) or bezel (rev D): SLS **3201PA-F**, grey-black ([page](https://jlc3dp.com/help/article/3201pa-f-nylon)), or MJF **PA12-HP**, natural grey ([page](https://jlc3dp.com/help/article/pa12-hp-nylon)).
+  - JLC recommends walls of at least 1.0 mm; the button arms are 1.0 mm. Its white SLS is natural white, not dyed. It announced price changes on 24 July 2026, so get a quote.
+- **In Poland:** the choices and a list of services (looked up on 2026-12-25) are in `proposals/revd/index.html`, section "Getting it made in Poland".
+- **FDM** (`stl/`): white PETG for the sleeve, dark PETG for the cap or bezel.
 
-- **Paths.** Each light is one straight pipe from its LED to the front. Both pass between the two boards: over J1's pins (which reach z = 3.22), and under the PB2's microSD socket (underside at z = 9.58) and the PB2 itself.
-  - **Link:** D1 (x = −8.0) to the b at (−8.2, 8.6). It rises 4.6° and passes 3.6 mm under the PB2.
-  - **Activity:** D2 (x = −4.3) to the dot at (10.6, 9.9). It rises 5.6° and angles 13.9° sideways.
-    - The dot moved there from (13, 12.5) so the pipe clears the PB2's right header row by about 1.4 mm.
-    - It now sits right of "beagle", under the end of "baguette".
-- **LED end.** Each rear end is a mirror face sitting 0.14–0.2 mm over its LED. It turns the LED's upward light along the pipe.
-- **Heads.**
-  - The **b** head has the exact outline of the letter, flush, with its counter recessed 0.5 mm. Its body is the largest rod that fits through that outline (Ø1.9 mm).
-  - The **dot** head is Ø4.4 mm, 0.6 mm proud with a rounded edge. It seats in a 1 mm counterbore, which sets its depth.
-- **Fitting.** Both pipes slide in from the front after the box is closed. The fit check confirms both insertion paths are clear. Both only fit one way round, which points their mirror ends down onto the LEDs. The b is keyed by the letter's own shape. The dot pipe is keyed by a flat on the side of its body and a D-shaped hole in the wall, hidden behind the dot.
-- **D3** (red, LED_2) isn't piped. The back has only the USB-C opening.
-- **Setting D2 to activity** (a PHY register, not hardware). In LEDCR1 (register 0x18; the PHY is at MDIO address 0):
-  - LED_0 = bits 3:0: keep **0x0** (link).
-  - LED_1 = bits 7:4: set **0x1** (RX/TX activity). Its default is 0x5, 1000BT link.
-  - Once the interface is up (substitute the cape's interface name for `eth0`):
-    ```sh
-    v=$(phytool read eth0/0/0x18)
-    phytool write eth0/0/0x18 $(( (v & ~0xFF) | 0x10 ))   # LED_1 = activity, LED_0 = link
-    ```
-  - Apply it after the link is up (systemd unit or networkd hook in the BSP image), since the kernel's PHY driver may reset the PHY.
-  - Recent kernels can also drive the DP83867 LEDs through the netdev LED trigger.
-  - The activity LED only blinks with real traffic.
-  - Sources: [kernel patch: DP83867 hardware-blinking LEDs](https://lkml.iu.edu/hypermail/linux/kernel/2310.0/03450.html), [TI E2E: DP83867E LED options](https://e2e.ti.com/support/interface-group/interface/f/interface-forum/898168/dp83867e-_), [TI E2E: DP83867IR LED blink settings](https://e2e.ti.com/support/interface-group/interface/f/interface-forum/1243986/dp83867ir-led-blink-settings), [AMD UG1582: Ethernet PHY LED interface](https://docs.amd.com/r/en-US/ug1582-vpk180-eval-bd/Ethernet-PHY-LED-Interface).
-- **Changing the name or the lit letter.** Change `NAME` and `LIT` in `enclosure_b.py` and re-run it. Pick a round letter: the b and g of this font take a ~2 mm pipe, an e only 1.4 mm. The dot position is `DOT`.
-
-## USB-C opening
-
-- **Centring.** The PB2's receptacle is a top-mount part. Its mouth is centred at x = 0, z = 15.70, and the opening is centred there.
-- **Size.** The USB Type-C spec caps plug overmolds at 12.35 × 6.5 mm.
-  - The opening is 13.2 × 7.2 mm (13.4 × 7.4 in SLS), with round ends and a 0.5 mm lead-in chamfer.
-  - The fit check inserts a maximum-size plug, fully mated: 0.35 mm clearance at the sides (0.45 in SLS).
-- **Depth.** The receptacle face sits 2.32 mm inside the rear face. Chunky aftermarket overmolds stop at the wall before the plug is fully in. Use a slim cable, or a short USB-C extension.
-
-## Fit check (`enclosure_b.py`, against `board_full.step`, 1606 solids)
-
-- No interference between any part and the board, or between parts.
-- Gaps (FDM / SLS):
-  - cape to bosses 0.30 / 0.45 mm;
-  - PB2 to posts 0.25 / 0.40;
-  - J1 to shell 0.23 / 0.38;
-  - J1 to floor 0.17 / 0.32;
-  - light pipes to cape 1.29.
-- The cape rests on the rails, with 0 mm gap.
-- Light-pipe insertion sweep: no overlap with the board.
-
-## Printing
-
-- **Shell:** upside down, grille face on the bed, no supports. For FDM, use 0.12–0.16 mm layers in matte white, with the seam on a rear corner.
-  - The lowest bit of the top radius is a 45° facet (`BED_FACET`), so it doesn't overhang off the bed.
-  - The grille holes are modelled at Ø1.6 mm.
-  - The name is DejaVu Sans Bold, 4.4 mm, cut 0.5 mm deep. Its strokes are about 0.7 mm.
-- **Base:** prints as it sits, floor on the bed.
-- **Light pipes:** transparent SLA resin. Unvarnished they come out frosted, so when it's off the "b" reads as a soft milky letter. Varnish makes them clearer and brighter. Give the dot head a coat of clear orange paint.
-  - A plain 2 mm acrylic rod still slides through the "b" hole, but then only a dot in its bowl glows, not the letter.
-- **Screws:** `shell.stl` has Ø2.2 mm pilots for self-tapping M2.5 in PA12 or PLA/PETG. For resin, print `shell_resin.stl` (Ø2.05 mm pilots) and tap M2.5.
-
-## Ordering at Sculpteo (SLS nylon)
-
-Upload `shell.stl`, `base.stl`, `pipe_link.stl` and `pipe_act.stl` from `cad/stl_sls/`, and set the units to **mm**. Check the sizes shown: shell 42 × 65.2 × 33.7 (the button caps add 0.7), base 40.4 × 63.6 × 16, link pipe 2.6 × 60.9 × 7.9, activity pipe 17.8 × 61.5 × 9.3 mm. All four pass Sculpteo's X + Y + Z > 30 mm rule.
-
-| Part | Sculpteo material | Finish |
-|------|-------------------|--------|
-| Shell | Nylon PA12 (SLS), white | Dyeing: Sculpteo recommends it to stop white PA12 yellowing |
-| Base | Nylon PA12 (SLS) | Dyed grey or black |
-| Light pipes (`pipe_link.stl`, `pipe_act.stl`) | Transparent resin (SLA) | Varnish, for brighter lights. Then clear orange paint on the dot head |
-
-
-The SLS profile has wider fits for PA12's ±0.3 mm accuracy:
-- bosses 0.45 mm from the cape;
-- posts 0.40 mm above the PB2;
-- J1 opening 0.45 mm per side and 0.5 mm on top;
-- floor 0.32 mm under J1;
-- USB-C opening 13.4 × 7.4 mm;
-- 0.2 mm around the lit letter.
-
-It also has no rail lips, and Ø2.2 mm pilots: PA12 takes self-tapping screws well.
-
-Sources: [Sculpteo PA12](https://pro.sculpteo.com/en/materials/sls-material/plastic-material/), [dyeing](https://pro.sculpteo.com/en/materials/finishes/dyeing), [transparent resin](https://pro.sculpteo.com/en/materials/stereolithography/transparent-resin/), [design guidelines](https://info.sculpteo.com/hubfs/Material%20comparisons/3D%20printing%20Plastics%20Design%20Guidelines-pdf.pdf).
-
-## Other places to print
-
-- **[JLC3DP](https://jlc3dp.com/)**: the same four `cad/stl_sls/` files; JLC's nylon also holds ±0.3 mm.
-
-  | Part | JLC3DP material |
-  |---|---|
-  | Shell | SLS nylon **3301PA, white** ([page](https://jlc3dp.com/help/article/3301pa-nylon)), 96 h build. JLC's MJF nylons only come in grey or black |
-  | Base | SLS **3201PA-F**, grey-black ([page](https://jlc3dp.com/help/article/3201pa-f-nylon)), or MJF **PA12-HP**, natural grey ([page](https://jlc3dp.com/help/article/pa12-hp-nylon)) |
-  | Light pipes | SLA **8001 transparent** resin. Skip the varnish to save money; they'll be frosted |
-
-  - **Prices:** JLC lists nylon "from $1", but it announced price changes on 24 July 2026, so get a quote. Add shipping from China plus EU VAT; combining with a PCB order spreads that cost.
-  - **Walls:** JLC recommends walls of at least 1.0 mm. The button arms are 1.0 mm thick, so they meet it.
-  - **No dyeing:** JLC's white SLS is natural white, so it may yellow slightly more over the years than a dyed Sculpteo shell.
-  - **A cheap split:** the white shell at whichever service quotes lower, and the pipes at JLC, where small transparent parts are cheap.
-- **Other services:** PCBWay or Craftcloud.
-- **FDM:** your own printer or a local FabLab. Print the light pipes in resin either way.
-
-## Assembly
-
-1. Put the cape and PB2 in the base: cape edges on the rails, J1 through the front notch and against its rib.
-2. Lower the shell straight down. The corner bosses guide it around the cape corners.
-3. Flip it over and drive the 4 × M2.5 × 8 screws. Stick on the feet.
-4. **Slide the light pipes in from the front:**
-   - The b pipe only fits one way round. Push until its head is flush.
-   - The dot pipe also fits one way only (D-shaped hole). Push it until its head seats in the counterbore.
-   - Add a drop of glue at each head's edge.
-
-## To check on the first print
-
-- **Real J1:** the TE 5-2301994-7 isn't the Bel part in the model. Check its side tabs and face position against the notch and the relief.
-- **Header stack height:** the posts assume the nominal height. The PB2 top should sit 14.1 mm above the cape's bottom face; measure it with calipers.
-  - If the shell doesn't close flush, sand the posts. A bigger gap only lets the PB2 move up and down slightly.
-  - Ideas to absorb header differences: short posts with a soft pad, or spring fingers.
-- **Not reachable when closed:** the microSD card (inside, between the boards). Opening means removing 4 screws.
-- **Buttons:** check the press feel and that the nubs don't hold the switches down. If a button feels stiff, the arm can be made thinner (`arm_t` in `BTN`).
-- **Cooling:** only through the top grille. Check temperatures under traffic.
-- **The lit b:** brightness through a 61 mm printed pipe is untested.
-
-## Regenerating
+## Setup
 
 ```sh
 cd mechanical/enclosure/tools
 python3 -m venv cadenv && cadenv/bin/pip install build123d            # 0.13.0 tested
-D="-D KL_LIB=$PWD/../../../kebag_logic_kicad_library --user-origin 196.6x82.64mm -f"
-kicad-cli pcb export step $D -o board_full.step ../../../pocketbeagle2_ethernet_cap.kicad_pcb
-kicad-cli pcb export glb $D --include-silkscreen --include-soldermask --include-pads \
-  -o board.glb ../../../pocketbeagle2_ethernet_cap.kicad_pcb
-cadenv/bin/python enclosure_b.py                    # build, fit check, export to ../cad (FDM / resin fits)
-cadenv/bin/python enclosure_b.py --profile=sls      # same for Sculpteo SLS PA12 -> ../cad/stl_sls
-ASM=_asm/sls blender -b -P render_asm.py -- lit ../renders/B_cad_lit.png 64   # closed|closed_back|lit|exploded|cut_x|cut_y|usb
-blender -b -P render_buttons.py -- final top ../renders/buttons/final_top.png 64   # final|flexure|plungers|pinholes, top|section
-blender -b -P render.py -- B hero ../renders/B_hero.png 64 100   # concepts: A|B|C, hero|back|close
 ```
 
-The board exports (`board_full.step`, `board.glb`), the virtual environment and `_asm/` are regenerated, not committed.
+The renders need Blender, and the board exports need `kicad-cli`. The board exports (`board_rev*.step`, `board_rev*.glb`), the virtual environment and `_asm/` are regenerated, not committed.
 
-Coordinates are in mm. The origin is the cape centre, at KiCad (196.6, 82.64); +Z is the cape top and −Y is the RJ45 end.
+## History
+
+The rev B box ("baguette beagle": a white shell on a grey base, with two printed light pipes) and the first concept studies were removed from this folder on 2026-12-25. They are in the git history; the last commit with them is `dd1b55c`.
