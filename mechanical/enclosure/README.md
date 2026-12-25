@@ -237,4 +237,4 @@ The renders need Blender, and the board exports need `kicad-cli`. The board expo
 
 ## History
 
-The rev B box ("baguette beagle": a white shell on a grey base, with two printed light pipes) and the first concept studies were removed from this folder on 2026-12-25. They are in the git history; the last commit with them is `dd1b55c`.
+The rev B box ("baguette beagle": a white shell on a grey base, with two printed light pipes) and the first concept studies were removed from this folder on 2026-12-25. They are in the git history, up to the commit "Enclosure: remove the rev B CAD and print files".
