@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bosphorus bridge rev D enclosure</title>
+<meta name="claude:search" content="The enclosure for the rev D PocketBeagle 2 Ethernet cape, in the style of the rev C sleeve box: a white sleeve with a dark front bezel. The page shows rendered views, the choices to make to have it 3D-printed in Poland with a list of Polish printing services, fit-check results against the board model and an airflow estimate. A design page for a small 3D-printed electronics enclosure, in a light technical-drawing style.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a drawing sheet. One reading column, wide plates for the renders, spec rows set like a title block. */
+:root {
+  color-scheme: light;
+  --paper: #eef0ef;
+  --plate: #dfe3e1;
+  --ink: #1d2123;
+  --muted: #586064;
+  --line: #c5ccc9;
+  --graphite: #2e2f32;
+  --signal: #d9480f;
+  --card: #f7f8f7;
+  --display: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--body); font-size: 17px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+main { max-width: 1120px; margin: 0 auto; padding: 40px 24px 96px; display: flex; flex-direction: column; gap: 72px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2rem, 4.6vw, 3.1rem); line-height: 1.05; font-weight: 700; max-width: 18ch; }
+h2 { font-size: 1.65rem; line-height: 1.15; font-weight: 700; }
+h3 { font-size: 1.02rem; font-weight: 700; }
+p { margin: 0; max-width: 66ch; }
+.eyebrow { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.lede { font-size: 1.16rem; color: var(--ink); }
+.muted { color: var(--muted); }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 0.92em; }
+.stack { display: flex; flex-direction: column; gap: 18px; }
+.stack-lg { display: flex; flex-direction: column; gap: 28px; }
+
+header.top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 40px; align-items: end; }
+.elev { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 16px 16px 10px; }
+.elev svg { width: 100%; height: auto; display: block; }
+.elev figcaption { font-size: 0.86rem; color: var(--muted); margin-top: 8px; }
+figure { margin: 0; }
+
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+ul.plain { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; max-width: 62ch; }
+ul.plain li { padding-left: 18px; position: relative; }
+ul.plain li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 7px; height: 7px; border-radius: 50%; background: var(--graphite); }
+ul.plus li::before { background: #2f7d4f; }
+ul.minus li::before { background: transparent; border: 1.5px solid var(--muted); }
+
+/* comparison table */
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 4px; background: var(--card); }
+table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 0.95rem; }
+th, td { text-align: left; vertical-align: top; padding: 11px 14px; border-bottom: 1px solid var(--line); }
+tr:last-child th, tr:last-child td { border-bottom: 0; }
+thead th { font-family: var(--display); font-size: 1.02rem; background: var(--plate); }
+thead th small { display: block; font-family: var(--mono); font-weight: 400; font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+tbody th { font-weight: 500; color: var(--muted); width: 22%; }
+td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 0.9rem; }
+.pick { box-shadow: inset 3px 0 0 var(--signal); }
+.tag { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--signal); }
+.tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--signal); }
+.ok { color: #24693f; font-weight: 500; }
+
+/* concept sections */
+.concept { display: flex; flex-direction: column; gap: 24px; padding-top: 28px; border-top: 2px solid var(--ink); }
+.concept > .head { display: flex; flex-direction: column; gap: 20px; }
+.concept .id { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.04em; color: var(--muted); }
+.specs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 4px; background: var(--card); }
+.specs div { padding: 10px 14px; border-right: 1px solid var(--line); }
+.specs div:last-child { border-right: 0; }
+.specs dt { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.specs dd { margin: 2px 0 0; font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 0.95rem; }
+dl { margin: 0; }
+.plates { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px; }
+.plate { background: var(--plate); border-radius: 4px; overflow: hidden; position: relative; padding: 0; border: 0; cursor: zoom-in; display: block; width: 100%; font: inherit; color: inherit; text-align: left; }
+.plate:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+.plate img { display: block; width: 100%; height: 100%; object-fit: cover; max-width: 100%; }
+.plate span { position: absolute; left: 12px; bottom: 9px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.p-half { grid-column: span 6; aspect-ratio: 16 / 11; }
+.p-wide { grid-column: span 12; aspect-ratio: 18 / 7; }
+.proscons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+
+.ref { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+.ref .plate { aspect-ratio: 16 / 11; }
+.ref { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr); }
+
+.note { max-width: 860px; background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--signal); border-radius: 4px; padding: 18px 20px; }
+.note p + p { margin-top: 10px; }
+code { font-family: var(--mono); font-size: 0.88em; background: var(--plate); padding: 1px 5px; border-radius: 3px; overflow-wrap: anywhere; }
+footer { color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); padding-top: 20px; }
+
+dialog { border: 0; padding: 0; background: var(--plate); border-radius: 6px; max-width: min(96vw, 1700px); max-height: 94vh; }
+dialog::backdrop { background: rgba(20, 23, 24, 0.72); }
+dialog img { display: block; max-width: 100%; max-height: 86vh; margin: 0 auto; }
+dialog form { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; background: var(--card); }
+dialog button { font: inherit; font-family: var(--mono); font-size: 0.8rem; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); padding: 6px 12px; border-radius: 3px; cursor: pointer; }
+dialog button:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+
+@media (max-width: 820px) {
+  header.top, .two, .proscons, .ref { grid-template-columns: minmax(0, 1fr); }
+  .specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .specs div:nth-child(2) { border-right: 0; }
+  .specs div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .p-half, .p-wide { grid-column: span 12; }
+  .p-wide { aspect-ratio: 18 / 8; }
+  main { gap: 56px; padding-top: 28px; }
+}
+</style>
+</head>
+<body>
+<main>
+
+<header class="top">
+  <div class="stack">
+    <div class="eyebrow">kebag logic · PocketBeagle 2 Ethernet cape · rev D</div>
+    <h1>Bosphorus bridge, rev D: the dark bezel</h1>
+    <p class="lede">The rev D board is 17.5 mm longer and carries everything on the PocketBeagle side, jack included. The stack is now 19 mm tall instead of 31, so the rev C sleeve no longer fits.</p>
+    <p>The new box keeps the rev C look and its parts, but opens at the front. It was chosen on 24 December 2026 out of three layouts; the other two were removed a day later.</p>
+    <p><strong>Next: getting it made.</strong> See <a href="#make">what you have to choose to have it printed in Poland</a>.</p>
+  </div>
+  <figure class="elev">
+    <svg viewBox="-6 8 700 228" role="img" aria-label="Side view to scale. Rev C box 62.1 by 37.1 mm with the jack hanging under the cape. Rev D box 79.7 by 25.7 mm with the jack in front of the PocketBeagle.">
+      <g font-family="IBM Plex Mono, monospace" font-size="15" fill="#586064">
+        <!-- rev C -->
+        <rect x="30" y="41.4" width="248.4" height="148.6" rx="6" fill="#f7f8f7" stroke="#1d2123" stroke-width="1.5"/>
+        <rect x="66" y="78.3" width="184.8" height="44.3" fill="#c5ccc9"/>
+        <rect x="48.6" y="72.2" width="220" height="6.2" fill="#586064"/>
+        <rect x="48.3" y="122.6" width="221.1" height="6.4" fill="#2f7d4f"/>
+        <rect x="30" y="129" width="84.8" height="53.2" fill="#8c9396"/>
+        <rect x="242.8" y="59.5" width="29.2" height="12.7" fill="#8c9396"/>
+        <line x1="30" y1="204" x2="278.4" y2="204" stroke="#586064"/><line x1="30" y1="199" x2="30" y2="209" stroke="#586064"/><line x1="278.4" y1="199" x2="278.4" y2="209" stroke="#586064"/>
+        <text x="154" y="226" text-anchor="middle">62.1</text>
+        <line x1="16" y1="41.4" x2="16" y2="190" stroke="#586064"/><line x1="11" y1="41.4" x2="21" y2="41.4" stroke="#586064"/><line x1="11" y1="190" x2="21" y2="190" stroke="#586064"/>
+        <text x="9" y="116" text-anchor="middle" transform="rotate(-90 9 116)">37.1</text>
+        <text x="30" y="30" fill="#1d2123" font-size="15">REV C</text>
+        <!-- rev D -->
+        <rect x="360" y="87.4" width="318.6" height="102.6" rx="6" fill="#f7f8f7" stroke="#1d2123" stroke-width="1.5"/>
+        <rect x="466.1" y="124.2" width="184.9" height="44.3" fill="#c5ccc9"/>
+        <rect x="448.6" y="118.2" width="220" height="6" fill="#586064"/>
+        <rect x="378.3" y="168.5" width="291.1" height="6" fill="#2f7d4f"/>
+        <rect x="360" y="115" width="84.8" height="53.2" fill="#8c9396"/>
+        <rect x="642.8" y="105.4" width="29.2" height="12.8" fill="#8c9396"/>
+        <line x1="360" y1="204" x2="678.6" y2="204" stroke="#586064"/><line x1="360" y1="199" x2="360" y2="209" stroke="#586064"/><line x1="678.6" y1="199" x2="678.6" y2="209" stroke="#586064"/>
+        <text x="519" y="226" text-anchor="middle">79.7</text>
+        <line x1="346" y1="87.4" x2="346" y2="190" stroke="#586064"/><line x1="341" y1="87.4" x2="351" y2="87.4" stroke="#586064"/><line x1="341" y1="190" x2="351" y2="190" stroke="#586064"/>
+        <text x="338" y="139" text-anchor="middle" transform="rotate(-90 338 139)">25.7</text>
+        <text x="360" y="76" fill="#1d2123" font-size="15">REV D</text>
+      </g>
+    </svg>
+    <figcaption>Side view, both to the same scale, mm. Green: cape. Dark grey: PocketBeagle. Mid grey: jack and USB-C. On rev C the jack hangs under the cape; on rev D it sits in front of the PocketBeagle.</figcaption>
+  </figure>
+</header>
+
+<section class="stack-lg">
+  <h2>What stays from rev C, and what has to move</h2>
+  <div class="two">
+    <div class="stack">
+      <h3>Stays</h3>
+      <ul class="plain">
+        <li>Two printed parts, with countersunk screws hidden under the floor.</li>
+        <li>Warm-white body with one dark grey part.</li>
+        <li>The dot grille over the PocketBeagle and the two flexure buttons.</li>
+        <li>The jack sits flush in its window, and its own two LEDs are the status lights.</li>
+        <li>Side vent slots, the USB-C opening with its lead-in, and "kebag logic" under the floor.</li>
+        <li>The same clearances: 0.30 mm for the board, 0.45 mm round the jack, 0.40 mm under the button nubs (SLS/MJF values).</li>
+      </ul>
+    </div>
+    <div class="stack">
+      <h3>Moves</h3>
+      <ul class="plain">
+        <li><strong>The name.</strong> The front is now 26 mm tall and the jack takes 14 of them. "bosphorus bridge" and the orange dot go on the top, on the deck over the jack, at the same 4.4 mm letter size.</li>
+        <li><strong>The vents.</strong> One row per side instead of two. The layer under the cape is gone, and the PHY now sits between the boards, where that row is.</li>
+        <li><strong>The grille.</strong> Two more rows towards the front, 20 rows instead of 18. They sit over the gap between the jack and the PocketBeagle, so warm air from the PHY area can rise straight out.</li>
+        <li><strong>The user LEDs.</strong> The four of them get a slot with four optical fibres instead of a glowing window; see <a href="#leds">the LEDs</a>. The other two LEDs keep their window.</li>
+        <li><strong>The proportions.</strong> About 18 mm longer and 10 to 11 mm lower. The outer surface is about the same as rev C, so the rev C cooling estimate still applies. It is still not measured.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="ref">
+    <button class="plate" type="button" data-full="img/revC_closed.webp" data-cap="Rev C sleeve, for reference">
+      <img src="img/revC_closed.webp" alt="The rev C enclosure: a white box, taller than it is wide, with the jack at the bottom of the front and the name engraved above it.">
+      <span>Rev C, for reference</span>
+    </button>
+    <p class="muted">The rev C sleeve as it is today: 39.3 × 62.1 × 37.1 mm, about 19.5 g of nylon. The name sits on the front above the jack, and the dark cap closes the rear.</p>
+  </div>
+</section>
+
+<section class="concept" id="d2">
+  <div class="head">
+    <div class="stack">
+      <div class="id">The design</div>
+      <h2>A white sleeve with a dark bezel</h2>
+      <p>The sleeve is closed at the rear: the USB-C opening and its surround are part of it. The boards slide in from the front, USB-C first, until the cape meets the rear wall. The dark bezel then plugs the front opening around the jack. Its two cheeks sit in the corners that the cape's rounded front leaves free, and that is where the two screws go.</p>
+    </div>
+    <dl class="specs">
+      <div><dt>Size</dt><dd>39.3 × 79.7 × 25.7</dd></div>
+      <div><dt>Parts</dt><dd>sleeve + bezel</dd></div>
+      <div><dt>Screws</dt><dd>2 × M2.5 × 8</dd></div>
+      <div><dt>Nylon</dt><dd>18.8 cm³ · 19 g</dd></div>
+    </dl>
+  </div>
+  <div class="plates">
+    <button class="plate p-half" type="button" data-full="img/D2_bezel_closed.webp" data-cap="Dark bezel, front"><img src="img/D2_bezel_closed.webp" alt="Closed: a long, low white box with a dark grey face set into the front. The jack sits in the dark face."><span>Front</span></button>
+    <button class="plate p-half" type="button" data-full="img/D2_bezel_back.webp" data-cap="Dark bezel, rear"><img src="img/D2_bezel_back.webp" alt="From the rear: an all-white rear wall with the USB-C opening, a row of seven vent slits under it, and no joint."><span>Rear</span></button>
+    <button class="plate p-half" type="button" data-full="img/D2_bezel_exploded.webp" data-cap="Dark bezel, opened"><img src="img/D2_bezel_exploded.webp" alt="Opened: the board stack half slid out of the front, the bezel and its two screws ahead of it."><span>Opened</span></button>
+    <button class="plate p-half" type="button" data-full="img/D2_bezel_top.webp" data-cap="Dark bezel, top"><img src="img/D2_bezel_top.webp" alt="From above: name and dot over the jack, grille and buttons over the PocketBeagle."><span>Top</span></button>
+    <button class="plate p-wide" type="button" data-full="img/D2_bezel_cut_x.webp" data-cap="Dark bezel, lengthwise section"><img src="img/D2_bezel_cut_x.webp" alt="Cut lengthwise: the bezel around the jack at the front, the cape against the solid rear wall."><span>Section</span></button>
+  </div>
+  <div class="proscons">
+    <div class="stack">
+      <h3>Strong points</h3>
+      <ul class="plain plus">
+        <li>Low and light: 25.7 mm tall, 19 g of nylon.</li>
+        <li>Strong where it is pushed. Plugging in the Ethernet cable pushes on a solid wall. The screws sit where the board leaves real room, with about 6 mm of thread.</li>
+        <li>No joint at the back, and the grey jack disappears into the dark face.</li>
+        <li>Seven slits under the USB-C opening give the air between the boards a way out at the back.</li>
+        <li>Nothing has to slide under the button nubs, so a wider heatsink can go on the processor.</li>
+      </ul>
+    </div>
+    <div class="stack">
+      <h3>Weak points</h3>
+      <ul class="plain minus">
+        <li>The dark part becomes the face. Rev C shows a white front.</li>
+        <li>To change the microSD card, the boards come out of the front. A card slot in the rear wall would solve it; see the open points.</li>
+        <li>A fine joint line, 0.25 mm, runs round the bezel on the front.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="stack-lg" id="leds">
+  <h2>The LEDs: one slot and four fibres</h2>
+  <div class="ref">
+    <button class="plate" type="button" data-full="img/D2_bezel_leds.webp" data-cap="The LED slot behind the buttons, with the four fibre ends"><img src="img/D2_bezel_leds.webp" alt="Close-up of the top near the USB-C end: a small pill-shaped slot behind the upper button, with four round fibre ends side by side in it."><span>LED slot</span></button>
+    <div class="stack">
+      <p>Four holes do not work here. The four user LEDs are 0.91 mm apart and 7.25 mm under the top surface: the holes would need 0.4 mm webs, and no printed wall fits between the LEDs.</p>
+      <p>So the four LEDs share one open slot, 1.2 × 4.2 mm, where the glowing window was. Four pieces of 1 mm plastic optical fibre, each 6.5 mm long, stand side by side in it, one over each LED. Each fibre carries its LED's light to the surface.</p>
+    </div>
+  </div>
+  <div class="two">
+    <div class="stack">
+      <h3>What you get</h3>
+      <ul class="plain plus">
+        <li>With the fibres: four dots, 1 mm apart, that show from any side, as on the bare board.</li>
+        <li>Without them: a peephole. The LEDs show only from straight above, within about 5°.</li>
+        <li>The other two LEDs, right of the USB-C, keep their glowing window.</li>
+        <li>Fit check: each fibre is within 0.13 mm of its LED sideways, and its end stops 0.75 mm above it. 0 collisions, also on the way in.</li>
+      </ul>
+    </div>
+    <div class="stack">
+      <h3>To know</h3>
+      <ul class="plain minus">
+        <li>The fibres are fitted by hand: push each in from the top until it is flush, then a drop of glue. Do it before the boards go in.</li>
+        <li>Not tested. My estimate: a lit LED also puts about a sixth of its light into the next fibre, so the neighbours glow faintly.</li>
+        <li>The guide under the slot ends 0.75 mm above the LEDs. If the PocketBeagle sits more than 0.7 mm higher than in the model, the guide hits them: measure the header stack before the first insertion.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="stack-lg" id="make">
+  <h2>Getting it made in Poland: what you have to choose</h2>
+  <p>The box is two nylon parts. Five things are yours to choose; my suggestion is in the last column. I read the services' own websites on 25 December 2026. None of them has been contacted, and nothing is ordered.</p>
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr><th>Choice</th><th>Options</th><th class="pick">Suggested</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>1. The sleeve, the white part</th>
+          <td><strong>SLS nylon PA12</strong>, sold as PA2200: white as printed.<br><strong>FDM white PETG</strong>: cheap, with visible layer lines. Good for a first fit test.<br>MJF nylon is out: it is grey as printed, and the LED window needs a white wall.</td>
+          <td class="pick">SLS PA12, natural white, not dyed</td></tr>
+        <tr><th>2. The bezel, the dark part</th>
+          <td><strong>The same SLS nylon, dyed black</strong>: one order, one process.<br><strong>MJF PA12 in its natural graphite grey</strong>: closest to the rev C cap. Needs a service with both machines.<br>FDM dark PETG, if the sleeve is FDM too.</td>
+          <td class="pick">SLS PA12, dyed black</td></tr>
+        <tr><th>3. Surface</th>
+          <td><strong>Standard</strong>: cleaned of powder, matt, slightly grainy.<br><strong>Polished</strong>: smoother.<br><strong>Vapour-smoothed</strong>: sealed, semi-gloss.</td>
+          <td class="pick">Standard. The clearances are set for untreated parts, and smoothing is not checked against the 0.5 mm button slots.</td></tr>
+        <tr><th>4. How many in the first order</th>
+          <td>1 set, to check the fit.<br>2 or 3 sets, where a minimum order applies anyway.<br>The whole batch at once.</td>
+          <td class="pick">1 or 2 sets. Nothing is printed yet, and some things can only be checked on a real part.</td></tr>
+        <tr><th>5. Who prints it</th>
+          <td>One of the services in the next table.</td>
+          <td class="pick">Ask Technology Applied and CadXpert for a price on the same two files.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Services in Poland that print nylon</h3>
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr><th>Service</th><th>Where</th><th>What its website says</th><th>How to order</th></tr>
+      </thead>
+      <tbody>
+        <tr><th><a href="https://ta.parts/">Technology Applied</a></th><td>Białystok</td>
+          <td>SLS and MJF on its own machines. The material list has PA2200 and "PA2200 – Black Dyed". A reseller of its service gives the standard colours as white for SLS and graphite for MJF. Dyeing, polishing and vapour smoothing are offered. No prices shown.</td>
+          <td>Online quote with an account, or an upload form. From 3 working days.</td></tr>
+        <tr><th><a href="https://cadxpert.pl/druk-3d-sls/">CadXpert</a></th><td>Kraków</td>
+          <td>SLS PA12, with dyeing in black and other colours. Prints from one piece with no setup fee. Its price list shows one SLS PA12 part of 112 × 49 mm at 95 zł net. The colour as printed is not stated: ask for white.</td>
+          <td>Online calculator with an account, or an upload form up to 20 MB. 1 to 3 working days.</td></tr>
+        <tr><th><a href="https://www.p3drc.pl/">P3DRC</a></th><td>Poznań, ships across Poland</td>
+          <td>SLS "PA12 (PA 2200)" and HP MJF PA12, "naturally grey". Dyeing offered. Minimum order for nylon: 210 zł net, 258.30 zł gross. Shipping 25 zł gross. Also FDM in PET-G, from 25 zł gross.</td>
+          <td>Quote form with STL or STEP. An answer within one working day.</td></tr>
+        <tr><th><a href="https://cubicinch.pl/">Cubic Inch</a></th><td>Warsaw</td>
+          <td>Five HP MJF machines, and no SLS. Its nylon is grey, so it can print the bezel but not the sleeve.</td>
+          <td>Contact form or e-mail. A quote within 24 hours.</td></tr>
+        <tr><th>Xometry</th><td>A network with a Polish site</td>
+          <td>Instant online price. SLS PA12 in natural white or dyed black, by a search summary: I could not open their page. A partner workshop makes the parts, and it need not be in Poland.</td>
+          <td>Online, with an account.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted">Two more list nylon printing, 3D Phoenix in Łomianki and FixMech, but their pages gave no usable details.</p>
+
+  <div class="two">
+    <div class="stack">
+      <h3>What to send</h3>
+      <ul class="plain">
+        <li>For nylon: <code>cad/revd/stl_sls/sleeve.stl</code> (6.6 MB) and <code>bezel.stl</code>. Millimetres, scale 1:1, any print orientation.</li>
+        <li>For an FDM test: the two files in <code>cad/revd/stl/</code> instead. They have the tighter FDM clearances and are already turned for printing.</li>
+        <li>Ask the service to confirm two fine features before printing: the 0.5 mm slots round the two button arms, and the 0.8 mm skin over the two LEDs. Ask them to clear the powder out of the LED slot, which is 1.2 mm wide and 6.5 mm deep.</li>
+      </ul>
+    </div>
+    <div class="stack">
+      <h3>A note to paste into the order</h3>
+      <p lang="pl" class="mono">Obudowa (sleeve.stl): SLS PA12 (PA2200), kolor naturalny biały, bez barwienia.<br>Ramka przednia (bezel.stl): PA12 barwiony na czarno.<br>Wykończenie standardowe, bez wygładzania chemicznego. Jednostki: mm, skala 1:1.<br>Proszę o potwierdzenie, że szczeliny 0,5 mm wokół dwóch przycisków i ścianka 0,8 mm nad diodami LED są wykonalne.<br>Proszę też o oczyszczenie z proszku szczeliny 1,2 × 4,2 mm (głębokość 6,5 mm) obok przycisków.</p>
+      <p class="muted">It says: sleeve in natural white SLS PA12, not dyed; bezel in PA12 dyed black; standard finish, no chemical smoothing; millimetres; please confirm the 0.5 mm slots and the 0.8 mm wall; please clear the powder out of the 1.2 × 4.2 mm slot beside the buttons.</p>
+    </div>
+  </div>
+
+  <div class="two">
+    <div class="stack">
+      <h3>To buy besides</h3>
+      <ul class="plain">
+        <li>Two screws per box: M2.5 × 8, countersunk, Phillips (DIN 965) or Torx (ISO 14581), black or stainless. They cut their own thread in the nylon.</li>
+        <li>A drop of orange paint for the raised dot on top.</li>
+        <li>Optional: 1 mm plastic optical fibre (PMMA, bare), about 3 cm per box, for the LED slot. It is sold by the metre for model making; I did not look up a shop.</li>
+        <li>Optional: four stick-on feet.</li>
+      </ul>
+    </div>
+    <div class="note">
+      <p><strong>Price.</strong> The 19 g would cost about $5.20 at the per-gram rate JLC3DP charged for rev C. A single set from a Polish service will cost much more: the two public figures above point to something like 100 to 300 zł net for a first order. That range is my estimate; the quote decides. The price per set drops in a batch.</p>
+    </div>
+  </div>
+</section>
+
+<section class="stack-lg" id="chosen">
+  <h2>Why it opens at the front, and what was done</h2>
+  <div class="note">
+    <p>On rev D the cape lies almost on the floor, and the only places with real room for a screw are the two front corners beside the jack. This box puts its opening there.</p>
+  </div>
+  <div class="two">
+    <div class="stack">
+      <h3>Done since the choice</h3>
+      <ul class="plain plus">
+        <li>Print files for both parts, with SLS/MJF fits and with FDM fits.</li>
+        <li>Wall check. Bezel: at least 1.5 mm. Sleeve: 0.8 mm at the LED window and round the LED slot, 1.0 mm at the button arms and between grille holes, and thinner only inside the engraved lettering.</li>
+        <li>The enclosure README has its rev D section.</li>
+        <li>Fit check repeated after every change listed here: 0 collisions.</li>
+      </ul>
+    </div>
+    <div class="stack">
+      <h3>Changed on the way</h3>
+      <ul class="plain">
+        <li><strong>Screws.</strong> Moved 0.6 mm outwards. The nylon round each one was 1.1 mm at its thinnest and is now 1.5 mm.</li>
+        <li><strong>Board slots.</strong> Their front ends have a 0.8 mm lead-in, so the cape finds them.</li>
+        <li><strong>Button arms.</strong> Now 1.0 mm thick all along. They thinned to 0.73 mm at the root, under the rounded top edge. Rev C is built the same way, so it very likely has the same spot.</li>
+        <li><strong>USB-C surround.</strong> A sliver 0.3 mm thin at its edge is gone.</li>
+        <li><strong>LED slot.</strong> The glowing window over the four user LEDs became an open slot for four optical fibres, on 25 December.</li>
+        <li><strong>Rear slits.</strong> Seven slits under the USB-C opening, about 50 mm², added on 24 December after the airflow question. The band just under the opening stays solid for a microSD slot.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="stack-lg" id="airflow">
+  <h2>Airflow</h2>
+  <p>Airflow is weak, about the same as on rev C. Most of the heat still leaves through the walls. None of this is measured.</p>
+  <div class="two">
+    <div class="stack">
+      <h3>Better than rev C</h3>
+      <ul class="plain plus">
+        <li>The PHY now sits in the open gap between the jack and the headers, which reaches both side walls. On rev C it was in the closed layer under the cape.</li>
+        <li>There is less heat on the cape: the two regulators are gone.</li>
+        <li>The two added grille rows give that gap an exit straight up.</li>
+        <li>Seven slits in the rear wall open the far end of the channel between the two header rows. Air can go in at the front side slots, past the PHY and out at the back.</li>
+      </ul>
+    </div>
+    <div class="stack">
+      <h3>Still weak</h3>
+      <ul class="plain minus">
+        <li>14 of the 20 slots per side face the header plastic, 2.8 mm behind the wall. Only the front 6 per side open into free space, about 100 mm² in total. The row stays for the look.</li>
+        <li>The slots and the grille are only about 13 mm apart in height, and the rear slits are level with the side slots, so very little air moves without a fan.</li>
+        <li>The flat box has more of its surface on the table: about 93 cm² exposed, against about 100 cm² on rev C.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="muted">If the processor runs hot, a heatsink comes first, then a fan. The heatsink can be wider than rev C's 11 × 11 mm, because nothing has to slide under the button nubs; its height stays at about 4 mm. Before deciding, run a rev B board in open air with <code>iperf3</code> and <code>stress-ng</code> and read the processor temperature.</p>
+</section>
+
+<section class="stack-lg">
+  <h2>What was checked, and what is still open</h2>
+  <div class="two">
+    <div class="stack">
+      <h3>Checked</h3>
+      <ul class="plain">
+        <li>The box is built as a real solid model and tested against the rev D board export with the PocketBeagle on it (1,596 bodies): 0 collisions.</li>
+        <li>The way in is tested too. The boards are moved along their path in 2 mm steps: 0 collisions.</li>
+        <li>Both sets of clearances pass: FDM and SLS/MJF.</li>
+        <li>A USB-C plug of the largest size the standard allows fits the opening with 0.45 mm to spare at the sides.</li>
+        <li>Both button nubs sit 0.40 mm above their switches. The LED slot and the LED window are over their LEDs.</li>
+      </ul>
+    </div>
+    <div class="stack">
+      <h3>Still open</h3>
+      <ul class="plain minus">
+        <li>Nothing is printed yet, and the FDM files are not run through a slicer.</li>
+        <li><strong>microSD slot.</strong> The boards come out of the front to change the card. A slot under the USB-C opening would avoid that. The card's exact position is not in the 3D model, so I need a look at the real board, or a caliper measurement, before I draw it.</li>
+        <li><strong>Fan.</strong> The rev C fan option (20 × 20 × 6 mm under the grille) is not modelled for rev D. My estimate: about 4 mm more height, because the USB-C connector has to pass under the fan.</li>
+        <li>Carried over from rev C, still not measured: the height of the header stack (the button gap depends on it), how bright the LED window glows, and the cooling. New: whether the four fibre dots can be told apart.</li>
+        <li>The jack in the model is a simplified shape made from its drawing.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Model: <code>mechanical/enclosure/tools/enclosure_d.py</code>. Print files: <code>mechanical/enclosure/cad/revd/stl_sls/</code> and <code>stl/</code>. Renders: <code>mechanical/enclosure/renders/revd/</code>. Notes: <code>mechanical/enclosure/README.md</code>. All in the rev D worktree on branch <code>revd-rtl8211f</code>, not committed.</p>
+</footer>
+
+</main>
+
+<dialog id="viewer" aria-label="Enlarged view">
+  <img id="viewer-img" src="" alt="">
+  <form method="dialog"><span class="mono" id="viewer-cap"></span><button type="submit">Close</button></form>
+</dialog>
+<script>
+  const viewer = document.getElementById('viewer');
+  const vImg = document.getElementById('viewer-img');
+  const vCap = document.getElementById('viewer-cap');
+  for (const b of document.querySelectorAll('.plate[data-full]')) {
+    b.addEventListener('click', () => {
+      vImg.src = b.dataset.full;
+      vImg.alt = b.querySelector('img').alt;
+      vCap.textContent = b.dataset.cap;
+      viewer.showModal();
+    });
+  }
+  viewer.addEventListener('click', (e) => { if (e.target === viewer) viewer.close(); });
+</script>
+</body>
+</html>
