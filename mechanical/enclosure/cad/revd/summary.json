@@ -1,0 +1,72 @@
+{
+ "concept": "bezel",
+ "profile": "fdm",
+ "size": [
+  39.0,
+  79.5,
+  25.7
+ ],
+ "screws": "2 x M2.5 x 8 countersunk",
+ "parts": {
+  "sleeve": {
+   "cm3": 15.89,
+   "g": 16.0,
+   "solids": 1,
+   "valid": true
+  },
+  "bezel": {
+   "cm3": 2.89,
+   "g": 2.9,
+   "solids": 1,
+   "valid": true
+  }
+ },
+ "fibres": {
+  "n": 4,
+  "d": 1.0,
+  "length": 6.5,
+  "slot": [
+   -9.18,
+   -5.08,
+   24.6,
+   25.7
+  ]
+ },
+ "cm3": 18.8,
+ "g": 19.0,
+ "usd_mjf": 5.22,
+ "name_scale": 1.0,
+ "check": {
+  "static": {
+   "sleeve": 0,
+   "bezel": 0
+  },
+  "sweep": 0,
+  "gaps": {
+   "sleeve-cape": 0.15,
+   "sleeve-jack": 3.855,
+   "sleeve-PB2": 0.301,
+   "bezel-cape": 0.15,
+   "bezel-jack": 0.298,
+   "bezel-PB2": 14.223
+  },
+  "usb_overlap": 0,
+  "usb_side": 0.398,
+  "button0": 0.251,
+  "button1": 0.251,
+  "leds_left": 4,
+  "leds_right": 2,
+  "fibres": {
+   "gap": 0.751,
+   "x_offset": [
+    -0.131,
+    -0.045,
+    0.04,
+    0.126
+   ],
+   "overlap": 0,
+   "guide_gap": 0.751
+  },
+  "bad": 0
+ }
+}
