@@ -4,3 +4,4 @@ cadenv/
 __pycache__/
 _asm/
 board_revc.glb
+board_revd.glb
