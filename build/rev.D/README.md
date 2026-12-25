@@ -26,7 +26,12 @@ PCB remark to paste:
 
 ## Assembly (JLCPCB)
 
-Upload `*_bom_jlcpcb.csv` and `*_cpl_jlcpcb.csv` from `assembly/`.
+Choose one pair from `assembly/` and never mix them:
+
+| Variant | BOM | CPL |
+|---|---|---|
+| **JLC fits everything, headers too** | `*_bom_jlcpcb_with_headers.csv` | `*_cpl_jlcpcb_with_headers.csv` |
+| You solder the headers | `*_bom_jlcpcb.csv` | `*_cpl_jlcpcb.csv` |
 
 | Option | Select |
 |---|---|
@@ -38,9 +43,10 @@ Upload `*_bom_jlcpcb.csv` and `*_cpl_jlcpcb.csv` from `assembly/`.
 - **Check U2 in the placement preview: pin 1 (the dot) must be at the bottom left, next to C3.** Its 270 degree correction comes from a
   community rotation table and from rev C's PHY; it has not been seen in the preview for this part. A wrong rotation means a dead board.
 - J1's plug must open over the board edge, away from U2.
-- J2/J3 (HC-PZ254-11.5L-2x18PZ, C41376109) are not in the files: buy them separately and solder them by hand, on the same side as the parts.
+- J2/J3 (HC-PZ254-11.5L-2x18PZ, C41376109) are only in the `with_headers` files. In the preview both must sit on
+  their 36 holes, on the same side as the parts. With the other pair, buy them separately (2 per cape) and solder them on that side.
 - If the form refuses Economic with the 3313 stackup, ask JLCPCB. Don't change the stackup.
-- Check the stock of U2 (C187932), J1 (C54408) and L1 (C964122) again.
+- Check the stock of U2 (C187932), J1 (C54408), L1 (C964122) and the headers again.
 
 ## Before paying
 

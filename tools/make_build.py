@@ -33,6 +33,9 @@ ROT_FIX = [
 ]
 
 
+HEADERS = {"J2", "J3"}               # a second BOM/CPL pair, *_with_headers.csv, has JLC fit them too
+
+
 def rot_fix(package):
     for pat, deg in ROT_FIX:
         if re.match(pat, package):
@@ -87,7 +90,9 @@ def fabrication():
     print("fabrication:", len(os.listdir(g)), "gerber/drill files, zip, IPC-D-356")
 
 
-def boms():
+def boms(fitted=frozenset()):
+    """fitted: parts of NOT_ASSEMBLED that JLC fits in this variant; its files get the suffix _with_headers"""
+    skip, sfx = NOT_ASSEMBLED - fitted, "_with_headers" if fitted else ""
     raw = os.path.join(ASM, "bom_raw.csv")
     run("kicad-cli", "sch", "export", "bom", "--fields",
         "Reference,Value,Footprint,MPN,MANUFACTURER,Manufacturer,LCSC,Digikey,Mouser,${DNP},${EXCLUDE_FROM_BOM}",
@@ -102,15 +107,18 @@ def boms():
             continue
         mfr = r["MFR1"] or r["MFR2"]
         full.setdefault((r["Value"], mfr, r["MPN"], fp, r["LCSC"], r["Digikey"], r["Mouser"]), []).append(ref)
-        if ref in NOT_ASSEMBLED or ref.startswith("TP"):
+        if ref in skip or ref.startswith("TP"):
             skipped.append(ref); continue
         jlc.setdefault((r["Value"], r["MPN"], fp, r["LCSC"]), []).append(ref)
-    path = os.path.join(ASM, f"{NAME}_bom_jlcpcb.csv")
+    path = os.path.join(ASM, f"{NAME}_bom_jlcpcb{sfx}.csv")
     with open(path, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["Comment", "Designator", "Footprint", "LCSC Part #", "Manufacturer Part", "Quantity"])
         for (val, mpn, fp, lcsc), refs in sorted(jlc.items(), key=lambda kv: nat(kv[1][0])):
             refs.sort(key=nat); w.writerow([val, ",".join(refs), fp, lcsc, mpn, len(refs)])
+    if fitted:
+        print("assembly: JLC BOM with headers", len(jlc), "lines; not assembled:", sorted(set(skipped), key=nat))
+        return {r for g in jlc.values() for r in g}
     path2 = os.path.join(ASM, f"{NAME}_bom_full.csv")
     with open(path2, "w", newline="") as f:
         w = csv.writer(f)
@@ -140,13 +148,13 @@ def pad_centres():
     return {r: ((e[0] + e[2]) / 2, (e[1] + e[3]) / 2) for r, e in ext.items()}
 
 
-def cpl(refs):
+def cpl(refs, sfx=""):
     raw = os.path.join(ASM, "pos_raw.csv")
     run("kicad-cli", "pcb", "export", "pos", "--format", "csv", "--units", "mm", "--side", "both", "-o", raw, PCB)
     rows = list(csv.DictReader(open(raw)))
     os.remove(raw)
     centres = pad_centres()
-    path = os.path.join(ASM, f"{NAME}_cpl_jlcpcb.csv")
+    path = os.path.join(ASM, f"{NAME}_cpl_jlcpcb{sfx}.csv")
     n, moved = 0, []
     with open(path, "w", newline="") as f:
         w = csv.writer(f)
@@ -195,6 +203,7 @@ if __name__ == "__main__":
     try:
         fabrication()
         cpl(boms())
+        cpl(boms(HEADERS), "_with_headers")
         drawing()
         docs(step="--no-step" not in sys.argv)
     finally:
